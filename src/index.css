@@ -435,6 +435,20 @@
 }
 
 
+/* Landing page — restore radii (overrides strict square-corner system for marketing pages) */
+.landing-scope *, .landing-scope *::before, .landing-scope *::after {
+  border-radius: revert !important;
+}
+.landing-scope .rounded-none { border-radius: 0 !important; }
+.landing-scope .rounded-sm { border-radius: 0.125rem !important; }
+.landing-scope .rounded { border-radius: 0.25rem !important; }
+.landing-scope .rounded-md { border-radius: 0.375rem !important; }
+.landing-scope .rounded-lg { border-radius: 0.5rem !important; }
+.landing-scope .rounded-xl { border-radius: 0.75rem !important; }
+.landing-scope .rounded-2xl { border-radius: 1rem !important; }
+.landing-scope .rounded-3xl { border-radius: 1.5rem !important; }
+.landing-scope .rounded-full { border-radius: 9999px !important; }
+
 /* Slim scrollbars for template thumbnails */
 .thumbnail-scroll {
   scrollbar-width: thin;

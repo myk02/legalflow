@@ -56,9 +56,9 @@ async function deriveKeyLegacy(keyMaterial: string): Promise<CryptoKey> {
  */
 export async function encrypt(plaintext: string): Promise<string> {
   const key = await deriveKeyV2(getEncryptionKeyMaterial());
-  const iv = crypto.getRandomValues(new Uint8Array(12)); // 96-bit IV for GCM
+  const iv = crypto.getRandomValues(new Uint8Array(12)) as Uint8Array<ArrayBuffer>; // 96-bit IV for GCM
   const encrypted = await crypto.subtle.encrypt(
-    { name: ALGORITHM, iv },
+    { name: ALGORITHM, iv: iv as unknown as BufferSource },
     key,
     encoder.encode(plaintext)
   );
@@ -119,9 +119,9 @@ async function decryptWith(
   data: Uint8Array
 ): Promise<string> {
   const decrypted = await crypto.subtle.decrypt(
-    { name: ALGORITHM, iv },
+    { name: ALGORITHM, iv: iv as unknown as BufferSource },
     key,
-    data
+    data as unknown as BufferSource
   );
   return new TextDecoder().decode(decrypted);
 }
