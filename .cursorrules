@@ -1,0 +1,122 @@
+# LegalFlow AI Agent Rules
+
+## CRITICAL: Environment Variable Protection
+
+**This is the highest-priority rule. Violating it will break the application.**
+
+### Protected Files (READ-ONLY)
+- `.env.local`, `.env.production`, `.env.development`, `.env.staging`, `.env.example`
+
+### Absolute Rules
+1. NEVER delete, remove, or unset any existing environment variable
+2. NEVER modify the value of any existing environment variable
+3. NEVER comment out an existing environment variable
+4. NEVER reorganize or reorder environment variables
+5. ONLY add new environment variables (append only)
+6. NEVER commit secret `.env` files to git — only `.env.example`
+7. When adding a new variable, also add it to `.env.example` with placeholder
+
+---
+
+## Code Review and Testing Workflow
+
+**Before committing any change, you MUST:**
+
+### 1. Self-Review
+- Read every file you modified — verify correctness
+- Check for regressions — ensure nothing is broken
+- Verify imports and TypeScript types
+- Check edge cases: null values, empty states, errors
+- Confirm the solution solves the actual problem
+
+### 2. Rapid Testing
+```bash
+npx tsc --noEmit    # TypeScript check
+npm run lint        # Linting
+npm test            # Tests (if they exist)
+```
+If any fails: fix immediately, re-run, iterate until all pass.
+
+### 3. Security Review
+- No hardcoded secrets or API keys in code
+- No `.env` files being committed
+- All Convex mutations use `requireStaff(ctx)` auth guards
+- User data filtered by `userId` — no cross-user leakage
+- Input validation on all mutation arguments
+- No `eval()`, `Function()`, or `innerHTML` with user input
+- Error messages don't leak sensitive info
+
+---
+
+## Commit and Deploy Workflow
+
+### Step 1: Commit to GitHub
+```bash
+git add -A
+git status
+git commit -m "type: description"
+git remote set-url origin https://github.com/garymike07/law.git
+git push origin main
+git remote set-url origin https://github.com/garymike07/law.git
+```
+**Types:** `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`
+
+### Step 2: Deploy Backend to Convex
+```bash
+$env:CONVEX_DEPLOY_KEY="YOUR_CONVEX_DEPLOY_KEY"
+npx convex deploy -y
+```
+
+### Step 3: Verify
+```bash
+npx convex env list
+```
+
+---
+
+## Quick Deploy (All-in-One)
+```bash
+npx tsc --noEmit && npm run lint
+git add -A && git commit -m "type: description"
+git remote set-url origin https://github.com/garymike07/law.git
+git push origin main
+git remote set-url origin https://github.com/garymike07/law.git
+$env:CONVEX_DEPLOY_KEY="YOUR_CONVEX_DEPLOY_KEY"
+npx convex deploy -y
+npx convex env list
+```
+
+---
+
+## Environment Variables Reference
+
+| Variable | Purpose | Where Set |
+|----------|---------|-----------|
+| `VITE_CLERK_PUBLISHABLE_KEY` | Clerk auth (frontend) | Vercel + `.env.local` |
+| `VITE_CONVEX_URL` | Convex backend URL | Vercel + `.env.local` |
+| `CONVEX_DEPLOY_KEY` | Convex deploy auth | Vercel + Convex dashboard |
+| `RESEND_API_KEY` | Transactional emails | Convex dashboard |
+| `MJ_APIKEY_PUBLIC` | Mailjet campaigns | Convex dashboard |
+| `MJ_APIKEY_PRIVATE` | Mailjet private key | Convex dashboard |
+| `OPENROUTER_API_KEY` | AI model access | Convex dashboard + Vercel |
+| `SENTRY_DSN` | Error tracking | Vercel + Convex dashboard |
+| `SENTRY_ORG` | Sentry org | Vercel |
+| `SENTRY_PROJECT` | Sentry project | Vercel |
+| `SENTRY_AUTH_TOKEN` | Sentry CI/CD auth | Vercel |
+
+### Deployment Targets
+- **Convex:** `https://confident-ibis-262.convex.cloud`
+- **Vercel:** `wrootmike-1269s-projects/law`
+- **GitHub:** `https://github.com/garymike07/law`
+
+---
+
+## Security Checklist (Before Every Commit)
+- [ ] No secrets, API keys, or tokens in committed code
+- [ ] No `.env` files staged for commit
+- [ ] All Convex mutations have auth guards (`requireStaff`, `requireUser`)
+- [ ] User data filtered by `userId`
+- [ ] Input validation on all mutations
+- [ ] No `eval()`, `Function()`, or `innerHTML` with user input
+- [ ] Error messages don't leak sensitive info
+- [ ] File uploads validate type and size

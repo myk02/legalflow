@@ -1,0 +1,12 @@
+/*
+ * Minimal Clerk overrides — sign-in / landing only.
+ * In-app account menu uses our Dialog (AccountMenu), not Clerk UserButton.
+ */
+
+.clerk-modal-backdrop,
+.cl-modalBackdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99998 !important;
+  background: rgba(0, 0, 0, 0.6) !important;
+}

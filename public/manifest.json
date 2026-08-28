@@ -1,0 +1,43 @@
+{
+  "name": "LegalFlow - Legal Practice Management",
+  "short_name": "LegalFlow",
+  "description": "Complete legal practice management system for modern law firms",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#3b82f6",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "business",
+    "productivity",
+    "legal"
+  ],
+  "shortcuts": [
+    {
+      "name": "New Matter",
+      "short_name": "Matter",
+      "description": "Create a new matter",
+      "url": "/matters/new"
+    },
+    {
+      "name": "Time Entry",
+      "short_name": "Time",
+      "description": "Log billable time",
+      "url": "/billing"
+    },
+    {
+      "name": "Calendar",
+      "short_name": "Calendar",
+      "description": "View calendar",
+      "url": "/calendar"
+    }
+  ]
+}

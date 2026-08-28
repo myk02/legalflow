@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LegalFlow - Legal Practice Management</title>
+    <meta name="description" content="Complete legal practice management system with mobile-optimized interface for modern law firms" />
+    <meta name="author" content="LegalFlow" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" href="/favicon.png">
+
+    <!-- Font loading performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- iOS & Android PWA Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="LegalFlow">
+    <link rel="apple-touch-icon" href="/favicon.png">
+    
+    <!-- Theme Color (brand gold) -->
+    <meta name="theme-color" content="#0f0f10" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <meta property="og:title" content="LegalFlow - Legal Practice Management" />
+    <meta property="og:description" content="Complete legal practice management system with mobile-optimized interface" />
+    <meta property="og:type" content="website" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@LegalFlow" />
+    <meta property="og:image" content="/og-image.png" />
+    <meta name="twitter:image" content="/og-image.png" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "LegalFlow",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "Practice management for Kenyan law firms—matters, documents, billing, payments, and clients in one place.",
+      "offers": {
+        "@type": "Offer",
+        "price": "1500",
+        "priceCurrency": "KES",
+        "description": "LegalFlow Pro monthly subscription"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "LegalFlow"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "Who is LegalFlow for?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Solo lawyers and small to mid-sized firms in Kenya that want one system for intake, matters, documents, billing, payments, and client communication."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Can we try it before subscribing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Start a trial, explore the workspace, and decide whether it fits how your firm operates."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Will it replace our spreadsheets and email threads?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "LegalFlow centralizes client records, matter status, tasks, deadlines, documents, billing, and client messages so less work lives in disconnected tools."
+        }
+      }, {
+        "@type": "Question",
+        "name": "Does the whole team use one workspace?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Multiple users can collaborate with assigned work, shared matter visibility, and firm-level settings."
+        }
+      }, {
+        "@type": "Question",
+        "name": "How do we get help with setup?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Email or call using the contact details in the footer for onboarding, migration, or billing questions."
+        }
+      }]
+    }
+    </script>
+
+    <!-- Content Security Policy -->
+    <meta http-equiv="Content-Security-Policy" content="
+      default-src 'self';
+      script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.clerk.accounts.dev https://*.clerk.accounts.com https://*.clerk.com https://js.paystack.co https://challenges.cloudflare.com;
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+      font-src 'self' https://fonts.gstatic.com;
+      img-src 'self' data: blob: https://*.clerk.com https://img.clerk.com https://*.paystack.com;
+      connect-src 'self' https://*.convex.cloud https://*.clerk.accounts.dev https://*.clerk.accounts.com https://*.clerk.com https://clerk-telemetry.com https://*.sentry.io https://api.paystack.co https://checkout.paystack.com https://js.paystack.co wss://ws.paystack.com wss://*.convex.cloud ws://127.0.0.1:*;
+      frame-src 'self' https://*.clerk.accounts.dev https://*.clerk.accounts.com https://*.clerk.com https://checkout.paystack.com https://js.paystack.co https://challenges.cloudflare.com;
+      worker-src 'self' blob:;
+    " />
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

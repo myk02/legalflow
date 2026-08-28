@@ -1,0 +1,385 @@
+/* =============================================================================
+   COMPACT DESIGN SYSTEM
+   Utility classes for creating dense, information-rich layouts while
+   maintaining accessibility and usability standards.
+   ============================================================================= */
+
+/* -----------------------------------------------------------------------------
+   SPACING TOKENS
+   ----------------------------------------------------------------------------- */
+
+/* Compact sections - reduced padding for main content areas */
+.compact-section {
+  @apply p-4 space-y-4;
+}
+
+@media (min-width: 768px) {
+  .compact-section {
+    @apply p-6 space-y-6;
+  }
+}
+
+/* Compact cards - reduced padding for card components */
+.compact-card {
+  @apply p-3 rounded-lg border bg-card;
+}
+
+@media (min-width: 768px) {
+  .compact-card {
+    @apply p-4;
+  }
+}
+
+/* Extra compact card variant for list items and dense displays */
+.compact-card-xs {
+  @apply p-2 rounded-md border bg-card;
+}
+
+@media (min-width: 768px) {
+  .compact-card-xs {
+    @apply p-3;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   LAYOUT UTILITIES
+   ----------------------------------------------------------------------------- */
+
+/* Dense grid - tighter spacing for grid layouts */
+.dense-grid {
+  @apply grid gap-3;
+}
+
+@media (min-width: 768px) {
+  .dense-grid {
+    @apply gap-4;
+  }
+}
+
+/* Compact meta - for metadata displays (labels, values, etc.) */
+.compact-meta {
+  @apply space-y-1 text-sm;
+}
+
+.compact-meta-row {
+  @apply flex items-center justify-between gap-2;
+}
+
+.compact-meta-label {
+  @apply text-muted-foreground font-medium min-w-0 shrink-0;
+}
+
+.compact-meta-value {
+  @apply text-foreground truncate;
+}
+
+/* Compact list - for lists with reduced spacing */
+.compact-list {
+  @apply space-y-2;
+}
+
+.compact-list-item {
+  @apply p-2 rounded-md hover:bg-accent/50 transition-colors;
+}
+
+@media (min-width: 768px) {
+  .compact-list {
+    @apply space-y-3;
+  }
+  
+  .compact-list-item {
+    @apply p-3;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   COMPONENT SIZES
+   ----------------------------------------------------------------------------- */
+
+/* Compact avatars */
+.avatar-compact {
+  @apply h-8 w-8 rounded-full;
+}
+
+.avatar-compact-sm {
+  @apply h-6 w-6 rounded-full;
+}
+
+/* Compact icons */
+.icon-compact {
+  @apply h-8 w-8;
+}
+
+.icon-compact-sm {
+  @apply h-6 w-6;
+}
+
+.icon-compact-xs {
+  @apply h-4 w-4;
+}
+
+/* Compact badges */
+.badge-compact {
+  @apply px-2 py-0.5 text-xs rounded-md font-medium;
+}
+
+.badge-compact-xs {
+  @apply px-1.5 py-0.5 text-[10px] rounded-sm font-medium;
+}
+
+/* -----------------------------------------------------------------------------
+   STAT & KPI COMPONENTS
+   ----------------------------------------------------------------------------- */
+
+/* Compact stat display */
+.compact-stat {
+  @apply flex flex-col gap-1;
+}
+
+.compact-stat-label {
+  @apply text-xs text-muted-foreground font-medium uppercase tracking-wide;
+}
+
+.compact-stat-value {
+  @apply text-xl font-semibold;
+}
+
+@media (min-width: 768px) {
+  .compact-stat-value {
+    @apply text-2xl;
+  }
+}
+
+.compact-stat-change {
+  @apply text-xs font-medium;
+}
+
+.compact-stat-change-positive {
+  @apply text-success;
+}
+
+.compact-stat-change-negative {
+  @apply text-danger;
+}
+
+/* Inline stat (horizontal layout) */
+.compact-stat-inline {
+  @apply flex items-center justify-between gap-2;
+}
+
+.compact-stat-inline .compact-stat-label {
+  @apply text-xs;
+}
+
+.compact-stat-inline .compact-stat-value {
+  @apply text-base font-semibold;
+}
+
+/* -----------------------------------------------------------------------------
+   DENSITY VARIANTS
+   ----------------------------------------------------------------------------- */
+
+/* Default density (current) */
+.density-default {
+  --spacing-unit: 1rem;
+}
+
+/* Compact density */
+.density-compact {
+  --spacing-unit: 0.75rem;
+}
+
+/* Comfortable density (for users who prefer more space) */
+.density-comfortable {
+  --spacing-unit: 1.25rem;
+}
+
+/* -----------------------------------------------------------------------------
+   TABLE UTILITIES
+   ----------------------------------------------------------------------------- */
+
+/* Compact table rows */
+.table-compact tbody tr {
+  @apply h-auto;
+}
+
+.table-compact td,
+.table-compact th {
+  @apply py-2 px-3;
+}
+
+@media (min-width: 768px) {
+  .table-compact td,
+  .table-compact th {
+    @apply py-3 px-4;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   FORM UTILITIES
+   ----------------------------------------------------------------------------- */
+
+/* Compact form layout */
+.form-compact {
+  @apply space-y-3;
+}
+
+@media (min-width: 768px) {
+  .form-compact {
+    @apply space-y-4;
+  }
+}
+
+.form-compact-row {
+  @apply grid gap-3;
+}
+
+@media (min-width: 768px) {
+  .form-compact-row {
+    @apply gap-4 grid-cols-2;
+  }
+}
+
+/* Compact form labels and inputs */
+.form-compact label {
+  @apply text-sm font-medium;
+}
+
+.form-compact input,
+.form-compact textarea,
+.form-compact select {
+  @apply text-sm;
+}
+
+/* -----------------------------------------------------------------------------
+   HEADER & NAVIGATION
+   ----------------------------------------------------------------------------- */
+
+/* Compact page header */
+.page-header-compact {
+  @apply flex items-center justify-between gap-4 pb-4 border-b;
+}
+
+@media (min-width: 768px) {
+  .page-header-compact {
+    @apply pb-6;
+  }
+}
+
+.page-title-compact {
+  @apply text-2xl font-semibold;
+}
+
+@media (min-width: 768px) {
+  .page-title-compact {
+    @apply text-3xl;
+  }
+}
+
+/* Compact section header */
+.section-header-compact {
+  @apply flex items-center justify-between gap-4 mb-3;
+}
+
+@media (min-width: 768px) {
+  .section-header-compact {
+    @apply mb-4;
+  }
+}
+
+.section-title-compact {
+  @apply text-lg font-semibold;
+}
+
+@media (min-width: 768px) {
+  .section-title-compact {
+    @apply text-xl;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   TIMELINE & ACTIVITY
+   ----------------------------------------------------------------------------- */
+
+/* Compact timeline */
+.timeline-compact {
+  @apply space-y-3 relative pl-6;
+}
+
+.timeline-compact::before {
+  @apply absolute left-2 top-0 bottom-0 w-px bg-border content-[''];
+}
+
+.timeline-compact-item {
+  @apply relative;
+}
+
+.timeline-compact-item::before {
+  @apply absolute -left-[1.3rem] top-1.5 h-2 w-2 rounded-full bg-primary content-[''];
+}
+
+/* -----------------------------------------------------------------------------
+   RESPONSIVE UTILITIES
+   ----------------------------------------------------------------------------- */
+
+/* Stack earlier on mobile for compact layouts */
+.compact-stack-mobile {
+  @apply flex flex-col gap-3;
+}
+
+@media (min-width: 640px) {
+  .compact-stack-mobile {
+    @apply flex-row gap-4;
+  }
+}
+
+/* Grid that collapses to single column on mobile */
+.compact-grid-responsive {
+  @apply grid grid-cols-1 gap-3;
+}
+
+@media (min-width: 640px) {
+  .compact-grid-responsive {
+    @apply grid-cols-2 gap-4;
+  }
+}
+
+@media (min-width: 1024px) {
+  .compact-grid-responsive {
+    @apply grid-cols-3;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   ACCESSIBILITY OVERRIDES
+   ----------------------------------------------------------------------------- */
+
+/* Ensure interactive elements maintain minimum touch target size */
+.compact-card button,
+.compact-list-item button,
+.form-compact button:not(.btn-sm) {
+  @apply min-h-[44px];
+}
+
+/* Allow small buttons only when explicitly requested */
+.btn-compact {
+  @apply px-3 py-1.5 text-sm min-h-[36px];
+}
+
+/* -----------------------------------------------------------------------------
+   ANIMATION & TRANSITIONS
+   ----------------------------------------------------------------------------- */
+
+/* Smooth transitions for compact layouts */
+.compact-transition {
+  @apply transition-all duration-200 ease-in-out;
+}
+
+/* Hover states for interactive compact elements */
+.compact-interactive:hover {
+  @apply bg-accent/50 scale-[1.01];
+}
+
+.compact-interactive:active {
+  @apply scale-[0.99];
+}

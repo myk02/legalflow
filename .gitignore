@@ -1,0 +1,74 @@
+# Dependencies
+node_modules/
+/.pnp
+.pnp.js
+
+# Testing
+/coverage
+
+# Production
+/dist
+/build
+
+# Misc
+.DS_Store
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.staging.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environment files (NEVER commit these)
+.env
+.env.*
+!.env.example
+
+# Build artifacts
+*.tsbuildinfo
+
+# Vercel
+.vercel
+
+# Sentry
+.env.sentry-build-plugin
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+tmp/
+tmp_*
+*.tmp
+*.temp
+
+# Lock files (keep package-lock.json, remove bun.lockb)
+bun.lockb
+
+# AI tool configs
+.factory/
+
+# Internal docs and notes
+docs/
+notes/
+
+# Markdown files (keep locally, not in git)
+*.md
+!README.md

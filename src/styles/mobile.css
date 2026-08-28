@@ -1,0 +1,228 @@
+/* Mobile-specific optimizations */
+
+/* Touch-friendly tap targets (minimum 44x44px) */
+.touch-manipulation {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Prevent double-tap zoom on buttons */
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+/* Safe area padding for iOS notch */
+.safe-area-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.safe-area-left {
+  padding-left: env(safe-area-inset-left);
+}
+
+.safe-area-right {
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Smooth scrolling for mobile */
+@media (max-width: 1024px) {
+  * {
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Optimize form inputs for mobile */
+  input,
+  textarea,
+  select {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+  
+  /* Better touch feedback */
+  button:active,
+  a:active,
+  [role="button"]:active {
+    opacity: 0.7;
+    transform: scale(0.98);
+    transition: all 0.1s ease;
+  }
+  
+  /* Mobile-optimized cards */
+  .card-mobile {
+    border-radius: 12px;
+    padding: 16px;
+  }
+  
+  /* Pull to refresh indicator */
+  .pull-to-refresh {
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    color: var(--muted-foreground);
+  }
+  
+  /* Mobile modal full screen */
+  .mobile-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: var(--background);
+  }
+  
+  /* Better touch scrolling */
+  .touch-scroll {
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+  
+  /* Optimize images for mobile */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  
+  /* Mobile-friendly table alternative */
+  .mobile-table-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+  }
+  
+  /* Swipe actions container */
+  .swipe-actions {
+    position: relative;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+  
+  /* Improve readability */
+  body {
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+  
+  /* Better tap highlights */
+  input[type="checkbox"],
+  input[type="radio"] {
+    min-width: 24px;
+    min-height: 24px;
+  }
+  
+  /* Mobile bottom navigation safe area */
+  .mobile-nav {
+    padding-bottom: max(env(safe-area-inset-bottom), 16px);
+  }
+  
+  /* Prevent text selection on double tap */
+  .no-select {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  
+  /* Mobile optimized spacing */
+  .mobile-spacing-tight {
+    padding: 12px;
+  }
+  
+  .mobile-spacing-normal {
+    padding: 16px;
+  }
+  
+  .mobile-spacing-loose {
+    padding: 24px;
+  }
+}
+
+/* Clerk mobile typography — layout/scroll handled in clerk-overrides.css */
+@media (max-width: 768px) {
+  .cl-headerTitle {
+    font-size: 1.5rem !important;
+    line-height: 1.2 !important;
+  }
+
+  .cl-headerSubtitle {
+    font-size: 0.75rem !important;
+    line-height: 1.3 !important;
+  }
+
+  .cl-formFieldInput {
+    font-size: 16px !important; /* prevents iOS zoom */
+    min-height: 44px !important;
+  }
+
+  .cl-formButtonPrimary,
+  .cl-socialButtonsBlockButton {
+    min-height: 44px !important;
+  }
+
+}
+
+/* Landscape mobile optimizations */
+@media (max-width: 1024px) and (orientation: landscape) {
+  .landscape-hide {
+    display: none;
+  }
+  
+  .landscape-compact {
+    padding: 8px;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 375px) {
+  /* Smaller text on very small screens */
+  h1 {
+    font-size: 1.5rem;
+  }
+  
+  h2 {
+    font-size: 1.25rem;
+  }
+  
+  /* Tighter spacing */
+  .xs-compact {
+    padding: 8px;
+    gap: 8px;
+  }
+}
+
+/* Reveal hover-only actions on touch devices (no hover capability) */
+@media (hover: none) {
+  .group .group-hover\:opacity-100 {
+    opacity: 1 !important;
+  }
+}
+
+/* Also reveal when navigating by keyboard */
+.group:focus-within .group-hover\:opacity-100 {
+  opacity: 1;
+}
+
+/* Tab bars: on narrow screens convert grid tab lists into a swipeable
+   horizontal strip so labels never crush. Desktop grids are untouched. */
+@media (max-width: 640px) {
+  [role="tablist"].grid {
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  [role="tablist"].grid::-webkit-scrollbar {
+    display: none;
+  }
+  [role="tablist"].grid > [role="tab"] {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}

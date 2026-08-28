@@ -1,0 +1,410 @@
+/* Modern Calendar Styling — Navy & Gold Legal Theme */
+
+.calendar-container {
+  --fc-border-color: var(--color-border);
+  --fc-button-bg-color: var(--color-accent);
+  --fc-button-border-color: var(--color-accent);
+  --fc-button-hover-bg-color: var(--color-accent-light);
+  --fc-button-hover-border-color: var(--color-accent-light);
+  --fc-button-active-bg-color: #0d2b25;
+  --fc-button-active-border-color: #0d2b25;
+  --fc-today-bg-color: transparent;
+  --fc-neutral-bg-color: var(--color-bg);
+  --fc-page-bg-color: var(--color-surface);
+  --fc-event-bg-color: var(--color-accent);
+  --fc-event-border-color: var(--color-accent);
+  --fc-event-text-color: #ffffff;
+  --fc-day-bg-color: var(--color-surface);
+}
+
+/* Dark mode support */
+.dark .calendar-container {
+  --fc-border-color: var(--color-border);
+  --fc-button-bg-color: var(--color-accent);
+  --fc-button-border-color: var(--color-accent);
+  --fc-button-hover-bg-color: var(--color-accent-light);
+  --fc-button-hover-border-color: var(--color-accent-light);
+  --fc-button-active-bg-color: #0d2b25;
+  --fc-button-active-border-color: #0d2b25;
+  --fc-today-bg-color: transparent;
+  --fc-neutral-bg-color: var(--color-bg);
+  --fc-page-bg-color: var(--color-surface);
+  --fc-event-bg-color: var(--color-accent);
+  --fc-event-border-color: var(--color-accent);
+  --fc-event-text-color: #ffffff;
+  --fc-day-bg-color: var(--color-surface);
+}
+
+/* Calendar Header Styling */
+.calendar-container .fc-toolbar-title {
+  font-family: "Fraunces", Georgia, serif;
+  font-optical-sizing: auto;
+  font-size: 1.375rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary) !important;
+}
+
+.calendar-container .fc-button {
+  padding: 0.5rem 1rem !important;
+  border-radius: 10px !important;
+  border: none !important;
+  background: linear-gradient(135deg, #d9be6b, #c8a951) !important;
+  color: #171204 !important;
+  font-family: "Outfit", sans-serif;
+  font-weight: 600 !important;
+  text-transform: capitalize !important;
+  transition: filter 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease !important;
+  box-shadow: 0 8px 22px -10px rgba(200, 169, 81, 0.65) !important;
+}
+
+.calendar-container .fc-button:hover {
+  background: linear-gradient(135deg, #d9be6b, #c8a951) !important;
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px -10px rgba(200, 169, 81, 0.75) !important;
+}
+
+.calendar-container .fc-button:not(:disabled).fc-button-active {
+  background: linear-gradient(120deg, #123c33, #0d2b25) !important;
+  color: #f4f1e6 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 2px 4px rgba(7, 26, 22, 0.4),
+    0 8px 22px -12px rgba(7, 26, 22, 0.55) !important;
+}
+
+.calendar-container .fc-button:focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25) !important;
+}
+
+/* Day Headers */
+.calendar-container .fc-col-header-cell {
+  padding: 0.75rem 0.5rem !important;
+  font-family: "Outfit", sans-serif;
+  font-weight: 600 !important;
+  font-size: 0.6875rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.11em !important;
+  color: var(--color-text-secondary) !important;
+  background: var(--color-bg) !important;
+  border: none !important;
+}
+
+/* Day Cells — Uniform Navy Theme */
+.calendar-container .fc-daygrid-day {
+  transition: background-color 0.2s !important;
+  min-height: 100px !important;
+  background-color: var(--color-surface) !important;
+}
+
+.calendar-container .fc-daygrid-day:hover {
+  background-color: rgba(16, 185, 129, 0.05) !important;
+  cursor: pointer;
+}
+
+.calendar-container .fc-daygrid-day-number {
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  padding: 0.5rem !important;
+  color: var(--color-text-primary) !important;
+}
+
+/* Today — subtle gold indicator, same base background */
+.calendar-container .fc-day-today {
+  background-color: var(--color-surface) !important;
+}
+
+.calendar-container .fc-day-today .fc-daygrid-day-number {
+  background: linear-gradient(135deg, #e9d18b, #c8a951) !important;
+  color: #171204 !important;
+  font-weight: 700 !important;
+  border-radius: 50% !important;
+  width: 2rem !important;
+  height: 2rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0.25rem !important;
+  box-shadow: 0 4px 14px -4px rgba(200, 169, 81, 0.65);
+}
+
+/* Weekend Styling — same as weekdays, fully uniform */
+.calendar-container .fc-day-sat,
+.calendar-container .fc-day-sun {
+  background-color: var(--color-surface) !important;
+}
+
+/* Past / other day states — keep uniform */
+.calendar-container .fc-day-past,
+.calendar-container .fc-day-future {
+  background-color: var(--color-surface) !important;
+}
+
+.calendar-container .fc-day-past .fc-daygrid-day-number,
+.calendar-container .fc-day-future .fc-daygrid-day-number {
+  color: var(--color-text-primary) !important;
+  opacity: 1 !important;
+}
+
+/* Other-month days (outside current month) — subtle muted */
+.calendar-container .fc-day-other .fc-daygrid-day-number {
+  color: var(--color-text-secondary) !important;
+  opacity: 0.5 !important;
+}
+
+.calendar-container .fc-day-other {
+  background-color: var(--color-bg) !important;
+}
+
+/* Event Styling — Navy & Gold Theme */
+.calendar-container .fc-event {
+  border-radius: 0.375rem !important;
+  padding: 0.375rem 0.5rem !important;
+  margin: 0.125rem 0.25rem !important;
+  border-left-width: 3px !important;
+  border-left-style: solid !important;
+  cursor: pointer !important;
+  transition: all 0.2s !important;
+  box-shadow: 0 1px 3px rgba(26, 39, 68, 0.12) !important;
+  font-weight: 500 !important;
+  font-size: 0.8125rem !important;
+  line-height: 1.25rem !important;
+  overflow: visible !important;
+}
+
+.calendar-container .fc-event:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 12px -2px rgba(0, 0, 0, 0.2) !important;
+  z-index: 100 !important;
+}
+
+.calendar-container .fc-event-title {
+  font-weight: 600 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.calendar-container .fc-event-time {
+  font-size: 0.75rem !important;
+  font-weight: 400 !important;
+  opacity: 0.9 !important;
+}
+
+/* Custom event content styling */
+.fc-event-content-custom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.125rem 0;
+}
+
+.fc-event-title-custom {
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  line-height: 1.2 !important;
+}
+
+.fc-event-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  margin-top: 0.125rem;
+}
+
+.fc-event-time-custom,
+.fc-event-client,
+.fc-event-location {
+  font-size: 0.75rem !important;
+  line-height: 1 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Month view - more compact */
+.calendar-container .fc-daygrid-event .fc-event-content-custom {
+  gap: 0;
+}
+
+.calendar-container .fc-daygrid-event .fc-event-details {
+  display: none; /* Hide details in month view for compact display */
+}
+
+/* Week/Day view - show all details */
+.calendar-container .fc-timegrid-event .fc-event-content-custom {
+  gap: 0.25rem;
+  padding: 0.25rem 0;
+}
+
+.calendar-container .fc-timegrid-event .fc-event-details {
+  display: flex;
+}
+
+/* Time Grid Styling */
+.calendar-container .fc-timegrid-slot {
+  height: 3rem !important;
+  border-color: var(--color-border) !important;
+}
+
+.calendar-container .fc-timegrid-slot-label {
+  font-size: 0.75rem !important;
+  color: var(--color-text-secondary) !important;
+  vertical-align: middle !important;
+}
+
+.calendar-container .fc-timegrid-event {
+  border-radius: 0.375rem !important;
+  border-left-width: 3px !important;
+  padding: 0.5rem !important;
+}
+
+/* Time Grid — uniform day column backgrounds */
+.calendar-container .fc-timegrid-col {
+  background-color: var(--color-surface) !important;
+}
+
+.calendar-container .fc-timegrid-col.fc-day-today {
+  background-color: var(--color-surface) !important;
+}
+
+.calendar-container .fc-timegrid-col.fc-day-sat,
+.calendar-container .fc-timegrid-col.fc-day-sun {
+  background-color: var(--color-surface) !important;
+}
+
+/* Now Indicator */
+.calendar-container .fc-timegrid-now-indicator-line {
+  border-color: var(--color-danger) !important;
+  border-width: 2px !important;
+}
+
+.calendar-container .fc-timegrid-now-indicator-arrow {
+  border-color: var(--color-danger) !important;
+  border-width: 5px !important;
+}
+
+/* More Link */
+.calendar-container .fc-daygrid-more-link {
+  color: var(--color-accent) !important;
+  font-weight: 600 !important;
+  font-size: 0.75rem !important;
+  padding: 0.125rem 0.25rem !important;
+  border-radius: 0.25rem !important;
+  transition: all 0.2s !important;
+}
+
+.calendar-container .fc-daygrid-more-link:hover {
+  background-color: rgba(16, 185, 129, 0.1) !important;
+  text-decoration: none !important;
+}
+
+/* Popover Styling */
+.calendar-container .fc-popover {
+  border-radius: 0.5rem !important;
+  box-shadow: 0 10px 15px -3px rgba(26, 39, 68, 0.1), 0 4px 6px -2px rgba(26, 39, 68, 0.05) !important;
+  border: 1px solid var(--color-border) !important;
+  background: var(--color-surface) !important;
+}
+
+.calendar-container .fc-popover-header {
+  background: var(--color-bg) !important;
+  padding: 0.75rem !important;
+  font-weight: 600 !important;
+  border-radius: 0.5rem 0.5rem 0 0 !important;
+}
+
+/* Month View Grid */
+.calendar-container .fc-daygrid {
+  border-radius: 0.5rem !important;
+  overflow: hidden;
+}
+
+/* Scrollbars */
+.calendar-container .fc-scroller::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.calendar-container .fc-scroller::-webkit-scrollbar-track {
+  background: var(--color-bg);
+  border-radius: 4px;
+}
+
+.calendar-container .fc-scroller::-webkit-scrollbar-thumb {
+  background: rgba(15, 118, 110, 0.35);
+  border-radius: 4px;
+}
+
+.calendar-container .fc-scroller::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 118, 110, 0.55);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 640px) {
+  .calendar-container .fc-toolbar-title {
+    font-size: 1.125rem !important;
+  }
+
+  .calendar-container .fc-daygrid-day-number {
+    font-size: 0.75rem !important;
+  }
+
+  .calendar-container .fc-event {
+    font-size: 0.75rem !important;
+    padding: 0.125rem 0.25rem !important;
+  }
+
+  .calendar-container .fc-daygrid-day {
+    min-height: 70px !important;
+  }
+}
+
+/* Animation for event creation/update */
+@keyframes eventPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.calendar-container .fc-event.fc-event-mirror {
+  animation: eventPulse 1s ease-in-out infinite;
+}
+
+/* Selection Styling */
+.calendar-container .fc-highlight {
+  background: rgba(16, 185, 129, 0.09) !important;
+  border-radius: 0.25rem;
+}
+
+/* Grid Lines */
+.calendar-container .fc-scrollgrid {
+  border-color: var(--color-border) !important;
+}
+
+.calendar-container td,
+.calendar-container th {
+  border-color: var(--color-border) !important;
+}
+
+/* Better spacing for month view */
+.calendar-container .fc-daygrid-event-harness {
+  margin-bottom: 2px !important;
+}
+
+.calendar-container .fc-daygrid-day-events {
+  margin: 2px !important;
+}
+
+/* Elevation on hover for better depth */
+.calendar-container .fc-daygrid-day-frame:hover {
+  box-shadow: inset 0 0 0 2px rgba(16, 185, 129, 0.16);
+  border-radius: 0.25rem;
+}
+
+

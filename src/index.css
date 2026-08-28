@@ -1,0 +1,455 @@
+@import './styles/mobile.css';
+@import './styles/compact.css';
+@import './styles/accessibility.css';
+@import './styles/clerk-overrides.css';
+@import './styles/dashboard.css';
+@import './styles/matters.css';
+
+/* LegalFlow Design System
+   - Clean SaaS aesthetic with warm gold accents
+   - DM Sans for UI, Playfair Display for landing hero
+   - Dark theme with premium card shadows
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Outfit:wght@300..800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand: 42 54% 55%;
+    --brand-light: 42 54% 65%;
+    --brand-dark: 42 54% 45%;
+
+    --color-accent: #C8A951;
+    --color-accent-light: #D9BE6B;
+    --color-accent-subtle: rgba(200, 169, 81, 0.12);
+
+    --color-primary: #0a0a0a;
+    --color-bg: #f5f5f5;
+    --color-surface: #ffffff;
+    --color-text-primary: #0a0a0a;
+    --color-text-secondary: #52525b;
+    --color-border: #e4e4e7;
+    --color-success: #16a34a;
+    --color-warning: #d97706;
+    --color-danger: #dc2626;
+    --color-info: #2563eb;
+    --color-sidebar-bg: #ffffff;
+    --color-sidebar-text: #71717a;
+    --color-sidebar-active: #0a0a0a;
+
+    --background: 0 0% 96%;
+    --foreground: 0 0% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 96%;
+    --secondary: 0 0% 92%;
+    --secondary-foreground: 0 0% 30%;
+    --muted: 0 0% 92%;
+    --muted-foreground: 0 0% 46%;
+    --accent: 42 54% 55%;
+    --accent-foreground: 0 0% 4%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 85%;
+    --input: 0 0% 85%;
+    --ring: 42 54% 55%;
+    --radius: 0.5rem;
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --danger: 0 72% 55%;
+    --danger-foreground: 0 0% 100%;
+    --info: 221 83% 60%;
+    --info-foreground: 0 0% 100%;
+    --metric-positive: 142 70% 45%;
+    --metric-negative: 0 72% 55%;
+    --metric-neutral: 0 0% 60%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 9%;
+    --sidebar-primary: 0 0% 9%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 95%;
+    --sidebar-accent-foreground: 0 0% 9%;
+    --sidebar-border: 0 0% 85%;
+    --sidebar-ring: 0 0% 9%;
+  }
+
+  .dark {
+    --brand: 42 54% 55%;
+    --brand-light: 42 54% 65%;
+    --brand-dark: 42 54% 45%;
+
+    --color-accent: #C8A951;
+    --color-accent-light: #D9BE6B;
+    --color-accent-subtle: rgba(200, 169, 81, 0.12);
+
+    --color-primary: #ededed;
+    --color-bg: #0a0a0a;
+    --color-surface: #0f0f0f;
+    --color-text-primary: #ededed;
+    --color-text-secondary: #a1a1aa;
+    --color-border: #262626;
+    --color-success: #22c55e;
+    --color-warning: #f59e0b;
+    --color-danger: #ef4444;
+    --color-info: #3b82f6;
+    --color-sidebar-bg: #0a0a0a;
+    --color-sidebar-text: #71717a;
+    --color-sidebar-active: #ededed;
+
+    --background: 0 0% 4%;
+    --foreground: 0 0% 93%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 93%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 93%;
+    --primary: 0 0% 93%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 240 5% 65%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 240 4% 46%;
+    --accent: 42 54% 55%;
+    --accent-foreground: 0 0% 4%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 42 54% 55%;
+    --radius: 0.5rem;
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --danger: 0 72% 55%;
+    --danger-foreground: 0 0% 100%;
+    --info: 221 83% 60%;
+    --info-foreground: 0 0% 100%;
+    --metric-positive: 142 70% 45%;
+    --metric-negative: 0 72% 55%;
+    --metric-neutral: 0 0% 60%;
+
+    --sidebar-background: 0 0% 4%;
+    --sidebar-foreground: 0 0% 93%;
+    --sidebar-primary: 0 0% 93%;
+    --sidebar-primary-foreground: 0 0% 4%;
+    --sidebar-accent: 0 0% 10%;
+    --sidebar-accent-foreground: 0 0% 93%;
+    --sidebar-border: 0 0% 12%;
+    --sidebar-ring: 0 0% 93%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  /* Square corners everywhere — override all rounded utilities */
+  /* DESIGN SYSTEM DECISION: LegalFlow uses a strict square-corner (minimal)
+     aesthetic. This intentionally neutralizes every rounded-* utility.
+     Do NOT remove this rule unless redesigning the whole product. */
+  *,
+  *::before,
+  *::after {
+    border-radius: 0 !important;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "DM Sans", system-ui, sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: hsl(var(--background));
+  }
+
+  /* DM Sans throughout the app — clean, modern SaaS */
+  h1, h2, h3, h4, h5, h6, p, span, div, li, a, label, input, textarea, button {
+    font-family: "DM Sans", system-ui, sans-serif;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  h2 {
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  h4 {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .text-label {
+    @apply text-xs font-medium uppercase tracking-wider text-text-secondary;
+  }
+
+  .text-value {
+    @apply text-2xl font-bold text-text-primary;
+  }
+
+  .text-caption {
+    @apply text-xs text-text-secondary;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Legal SaaS Icon Styles */
+  .icon-box {
+    @apply p-2.5 rounded-xl flex items-center justify-center transition-all duration-200;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .icon-box:hover {
+    @apply scale-105;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+
+
+  /* Status icons */
+  .icon-success { color: #4ade80; }
+  .icon-warning { color: #fbbf24; }
+  .icon-danger { color: #f87171; }
+  .icon-info { color: #60a5fa; }
+
+  /* Icon hover effect */
+  .icon-hover {
+    @apply transition-all duration-200;
+  }
+  .icon-hover:hover {
+    @apply scale-110;
+    filter: drop-shadow(0 0 6px currentColor);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" on, "lnum" on;
+  }
+
+  /* Legal SaaS Card Styles */
+  .legal-card {
+    @apply rounded-lg border border-border bg-white/90 backdrop-blur-sm;
+    @apply shadow-card hover:shadow-hover transition-shadow duration-200;
+    @apply bg-surface/95 dark:bg-surface/80;
+  }
+  
+  .legal-card-hover {
+    @apply hover:shadow-card-hover transition-shadow duration-200;
+  }
+
+  /* Grid utilities */
+  .auto-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  .dashboard-grid {
+    display: grid;
+    gap: 20px;
+  }
+
+  /* Stat card specific styles */
+  .stat-card {
+    @apply legal-card p-6;
+  }
+
+  .stat-label {
+    @apply text-label;
+  }
+
+  .stat-value {
+    @apply text-[1.8rem] font-bold text-text-primary;
+  }
+
+  .stat-trend {
+    @apply text-sm font-medium mt-1 flex items-center gap-1;
+  }
+
+  .stat-icon {
+    @apply text-accent absolute top-4 right-4 h-5 w-5;
+  }
+
+  /* Sidebar styles */
+  .sidebar-nav-item {
+    @apply flex items-center gap-3 px-4 py-3 text-sm font-medium transition-all duration-200;
+  }
+  
+  .sidebar-nav-item:hover, 
+  .sidebar-nav-item.active {
+    @apply bg-accent/10 text-sidebar-active;
+  }
+  
+  .sidebar-nav-item.active {
+    @apply border-l-4 border-accent;
+  }
+
+  /* Header styles */
+  .header-nav {
+    @apply h-16 border-b border-border/50 bg-background/95 backdrop-blur-sm;
+  }
+  
+  .header-search {
+    @apply relative flex-1 max-w-xl;
+  }
+  
+  .header-search input {
+    @apply w-full px-4 py-2 rounded-md border border-border/30 bg-background/50 text-text-primary placeholder-text-secondary/70 focus:outline-none focus:ring-2 focus:ring-accent/20;
+  }
+  
+  .header-search .search-icon {
+    @apply absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-text-secondary/50;
+  }
+
+  /* Button styles */
+  .btn-primary {
+    @apply bg-accent hover:bg-accent-light text-primary-foreground font-medium px-4 py-2 rounded transition-colors duration-200;
+  }
+  
+  .btn-secondary {
+    @apply border border-accent/20 hover:border-accent/30 bg-transparent hover:bg-accent/5 text-accent font-medium px-4 py-2 rounded transition-colors duration-200;
+  }
+  
+  .btn-icon {
+    @apply p-2 rounded hover:bg-accent/10 transition-colors duration-200;
+  }
+
+  /* Badge styles */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .badge-success {
+    @apply bg-success/10 text-success;
+  }
+  
+  .badge-warning {
+    @apply bg-warning/10 text-warning;
+  }
+  
+  .badge-danger {
+    @apply bg-danger/10 text-danger;
+  }
+
+  /* Table styles */
+  .table {
+    @apply w-full border-separate border-spacing-0;
+  }
+  
+  .table-header {
+    @apply px-6 py-3 text-left text-label font-medium bg-transparent;
+  }
+  
+  .table-row {
+    @apply px-6 py-4 border-t border-border/50 hover:bg-bg/50 transition-background duration-200;
+  }
+  
+  .table-cell {
+    @apply px-6 py-4 text-text-primary;
+  }
+
+  /* Chart container */
+  .chart-container {
+    @apply h-[300px] w-full;
+  }
+
+  /* Mobile optimizations */
+  @media (max-width: 640px) {
+    .container {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    
+    .dashboard-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .stat-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* Touch targets for mobile */
+  @media (max-width: 768px) {
+    button, a, [role="button"] {
+      min-height: 44px;
+    }
+  }
+
+  /* iOS Safe Area Support */
+  @supports (padding: max(0px)) {
+    .safe-area-bottom {
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+
+    .safe-area-top {
+      padding-top: max(1rem, env(safe-area-inset-top));
+    }
+  }
+
+  /* Reduced Motion Support */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Print Styles */
+  @media print {
+    .legal-card {
+      border: 1px solid #000;
+      background: white !important;
+    }
+  }
+}
+
+
+/* Slim scrollbars for template thumbnails */
+.thumbnail-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.45) transparent;
+}
+.thumbnail-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.thumbnail-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thumbnail-scroll::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.4);
+  border-radius: 999px;
+}
+.thumbnail-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.65);
+}
