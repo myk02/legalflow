@@ -52,13 +52,13 @@ export default function DocumentSharing({ clientId, matterId }: DocumentSharingP
   const [uploadDescription, setUploadDescription] = useState("");
 
   // Queries
-  const portalData = useQuery(api.portalEnhanced.getEnhancedPortalData, { clientId });
+  const portalData = useQuery(api.portal.getEnhancedPortalData, { clientId });
   const sharedDocuments = portalData?.sharedDocuments || [];
   const documents = portalData?.documents || [];
 
   // Mutations
-  const uploadDocument = useMutation(api.portalEnhanced.uploadClientDocument);
-  const generateUploadUrl = useMutation(api.portalEnhanced.generatePortalUploadUrl);
+  const uploadDocument = useMutation(api.portal.uploadClientDocument);
+  const generateUploadUrl = useMutation(api.portal.generatePortalUploadUrl);
 
   // Filter documents
   const filteredDocuments = documents.filter((doc) => {

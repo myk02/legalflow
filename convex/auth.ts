@@ -2,6 +2,7 @@ import { MutationCtx, QueryCtx, query } from "./_generated/server";
 import { Doc, Id } from "./_generated/dataModel";
 import { v } from "convex/values";
 import { evaluateAccess, AccessDecision } from "./accessPolicy";
+import { canAccessUser } from "./lib/firmScope";
 
 export type AuthCtx = MutationCtx | QueryCtx;
 
@@ -150,7 +151,8 @@ export async function assertMatterOwnership(ctx: AuthCtx, matterId: Id<"matters"
   if (!userId) throw new Error("Unauthorized");
 
   const matter = await ctx.db.get(matterId);
-  if (!matter || matter.userId !== userId) {
+  // Firm-aware: team members act on firm-owned rows, not just their own.
+  if (!matter || !(await canAccessUser(ctx, userId, matter.userId))) {
     throw new Error("Not authorized to access this matter");
   }
 
@@ -165,16 +167,16 @@ export async function assertDocumentOwnership(ctx: AuthCtx, documentId: Id<"docu
   const document = await ctx.db.get(documentId);
   if (!document) throw new Error("Document not found");
 
-  if (document.userId && document.userId !== userId) {
+  if (document.userId && !(await canAccessUser(ctx, userId, document.userId))) {
     throw new Error("Not authorized to access this document");
   }
 
   if (document.matterId) {
     const matter = await ctx.db.get(document.matterId);
-    if (!matter || matter.userId !== userId) {
+    if (!matter || !(await canAccessUser(ctx, userId, matter.userId))) {
       throw new Error("Not authorized to access this document");
     }
-  } else if (document.userId !== userId) {
+  } else if (!(await canAccessUser(ctx, userId, document.userId))) {
     throw new Error("Not authorized to access this document");
   }
 

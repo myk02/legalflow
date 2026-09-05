@@ -3,6 +3,7 @@ import { api } from "@convex/_generated/api";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Loader2, TrendingUp, Users, DollarSign, Clock } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
+import { StatCard } from "@/components/primitives";
 
 export function ReportsOverview() {
   const stats = useQuery(api.reports.getDashboardStats);
@@ -26,14 +27,8 @@ export function ReportsOverview() {
   return (
     <div className="space-y-2">
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-        {statCards.map(({ label, value, icon: Icon }) => (
-          <article key={label} className="legal-stat-card">
-            <div className="flex items-center gap-2 mb-1">
-              <Icon className="h-4 w-4" style={{ color: "var(--color-accent)" }} />
-              <p className="legal-stat-label mb-0">{label}</p>
-            </div>
-            <p className="legal-stat-value text-xl">{value}</p>
-          </article>
+        {statCards.map(({ label, value, icon }) => (
+          <StatCard key={label} icon={icon} label={label} value={value} />
         ))}
       </div>
 

@@ -16,7 +16,7 @@ export function ReportsFinancials() {
     if (!hasValidTrends || !hasValidStats) {
         return (
             <div className="flex h-[400px] items-center justify-center">
-                <Loader2 className="h-8 w-8 animate-spin" style={{ color: "var(--color-text-secondary)" }} />
+                <Loader2 className="h-8 w-8 animate-spin text-text-secondary" />
             </div>
         );
     }

@@ -6,7 +6,7 @@ const SENTRY_DSN = process.env.SENTRY_DSN || "https://a8f545a4150d3dd9265a820dee
 
 Sentry.init({
   dsn: SENTRY_DSN,
-  environment: process.env.VITE_APP_ENV || process.env.NODE_ENV || "development",
+  environment: process.env.APP_ENV || process.env.NODE_ENV || "development",
   enabled: process.env.NODE_ENV === "production" || process.env.SENTRY_DSN !== undefined,
 });
 

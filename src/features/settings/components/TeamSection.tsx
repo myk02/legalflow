@@ -305,7 +305,7 @@ export const TeamSection = () => {
           {activeTab === "members" && (
             <div className="flex items-center gap-3">
               <div className="relative">
-                <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4" style={{ color: "var(--color-text-secondary)" }} />
+                <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-text-secondary" />
                 <Input
                   type="search"
                   placeholder="Search members..."
@@ -339,11 +339,11 @@ export const TeamSection = () => {
           <div className="legal-panel legal-panel--static overflow-hidden">
             <div className="legal-panel-header">
               <div>
-                <h3 className="text-sm font-semibold flex items-center gap-3" style={{ color: "var(--color-text-primary)" }}>
-                  <Users className="h-4 w-4" style={{ color: "var(--color-text-secondary)" }} />
+                <h3 className="text-sm font-semibold flex items-center gap-3 text-text-primary">
+                  <Users className="h-4 w-4 text-text-secondary" />
                   Team Members
                 </h3>
-                <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>
+                <p className="text-xs mt-0.5 text-text-secondary">
                   People with access to this workspace.
                 </p>
               </div>
@@ -352,13 +352,13 @@ export const TeamSection = () => {
               {members === undefined ? (
                 <div className="flex items-center justify-center py-4">
                   <Loader2 className="h-5 w-5 animate-spin mr-2" />
-                  <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>Loading team...</p>
+                  <p className="text-sm text-text-secondary">Loading team...</p>
                 </div>
               ) : members.length === 0 ? (
                 <div className="py-4 text-center">
-                  <Users className="h-12 w-12 mx-auto mb-3 opacity-30" style={{ color: "var(--color-text-secondary)" }} />
-                  <p className="text-sm font-medium" style={{ color: "var(--color-text-primary)" }}>No team members yet</p>
-                  <p className="text-xs mt-1" style={{ color: "var(--color-text-secondary)" }}>Invite someone to collaborate.</p>
+                  <Users className="h-12 w-12 mx-auto mb-3 opacity-30 text-text-secondary" />
+                  <p className="text-sm font-medium text-text-primary">No team members yet</p>
+                  <p className="text-xs mt-1 text-text-secondary">Invite someone to collaborate.</p>
                   <Button size="sm" className="mt-4" onClick={() => setInviteDialogOpen(true)}>
                     <UserPlus className="h-4 w-4 mr-2" />
                     Invite member
@@ -366,16 +366,16 @@ export const TeamSection = () => {
                 </div>
               ) : filteredMembers.length === 0 ? (
                 <div className="py-4 text-center">
-                  <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>No members match your search.</p>
+                  <p className="text-sm text-text-secondary">No members match your search.</p>
                 </div>
               ) : (
                 <div className="overflow-x-auto">
                 <table className="w-full min-w-[560px]">
                   <thead>
                     <tr className="border-b border-[var(--color-border)]">
-                      <th className="text-left py-3 px-4 text-xs font-medium uppercase tracking-wide" style={{ color: "var(--color-text-secondary)" }}>Member</th>
-                      <th className="text-left py-3 px-4 text-xs font-medium uppercase tracking-wide" style={{ color: "var(--color-text-secondary)" }}>Role</th>
-                      <th className="text-left py-3 px-4 text-xs font-medium uppercase tracking-wide hidden md:table-cell" style={{ color: "var(--color-text-secondary)" }}>Last Active</th>
+                      <th className="text-left py-3 px-4 text-xs font-medium uppercase tracking-wide text-text-secondary">Member</th>
+                      <th className="text-left py-3 px-4 text-xs font-medium uppercase tracking-wide text-text-secondary">Role</th>
+                      <th className="text-left py-3 px-4 text-xs font-medium uppercase tracking-wide hidden md:table-cell text-text-secondary">Last Active</th>
                       <th className="w-48"></th>
                     </tr>
                   </thead>
@@ -392,7 +392,7 @@ export const TeamSection = () => {
                                 </AvatarFallback>
                               </Avatar>
                               <div className="min-w-0">
-                                <p className="text-sm font-medium flex items-center gap-3" style={{ color: "var(--color-text-primary)" }}>
+                                <p className="text-sm font-medium flex items-center gap-3 text-text-primary">
                                   {member.name || "Unnamed"}
                                   {member.role === "owner" && (
                                     <Badge variant="outline" className={`text-[10px] px-1.5 py-0 ${roleConfig.color}`}>
@@ -400,7 +400,7 @@ export const TeamSection = () => {
                                     </Badge>
                                   )}
                                 </p>
-                                <p className="text-xs flex items-center gap-1" style={{ color: "var(--color-text-secondary)" }}>
+                                <p className="text-xs flex items-center gap-1 text-text-secondary">
                                   <Mail className="h-3 w-3 shrink-0" />
                                   {member.email}
                                 </p>
@@ -427,11 +427,11 @@ export const TeamSection = () => {
                           </td>
                           <td className="py-3 px-4 hidden md:table-cell">
                             {member.lastActiveAt ? (
-                              <span className="text-xs" style={{ color: "var(--color-text-secondary)" }}>
+                              <span className="text-xs text-text-secondary">
                                 {formatRelative(member.lastActiveAt)}
                               </span>
                             ) : (
-                              <span className="text-xs" style={{ color: "var(--color-text-secondary)" }}>Never</span>
+                              <span className="text-xs text-text-secondary">Never</span>
                             )}
                           </td>
                           <td className="py-3 px-4">
@@ -474,9 +474,9 @@ export const TeamSection = () => {
           {pendingInvitations.length === 0 && expiredInvitations.length === 0 ? (
             <div className="legal-panel legal-panel--static overflow-hidden">
               <div className="legal-panel-body py-4 text-center">
-                <CalendarClock className="h-12 w-12 mx-auto mb-3 opacity-30" style={{ color: "var(--color-text-secondary)" }} />
-                <p className="text-sm font-medium" style={{ color: "var(--color-text-primary)" }}>No pending invitations</p>
-                <p className="text-xs mt-1" style={{ color: "var(--color-text-secondary)" }}>Invite someone to get started.</p>
+                <CalendarClock className="h-12 w-12 mx-auto mb-3 opacity-30 text-text-secondary" />
+                <p className="text-sm font-medium text-text-primary">No pending invitations</p>
+                <p className="text-xs mt-1 text-text-secondary">Invite someone to get started.</p>
               </div>
             </div>
           ) : (
@@ -485,20 +485,20 @@ export const TeamSection = () => {
                 <div className="legal-panel legal-panel--static overflow-hidden">
                   <div className="legal-panel-header">
                     <div>
-                      <h3 className="text-sm font-semibold flex items-center gap-3" style={{ color: "var(--color-text-primary)" }}>
-                        <Mail className="h-4 w-4" style={{ color: "var(--color-text-secondary)" }} />
+                      <h3 className="text-sm font-semibold flex items-center gap-3 text-text-primary">
+                        <Mail className="h-4 w-4 text-text-secondary" />
                         Pending
                         <Badge variant="secondary" className="font-normal">{pendingInvitations.length}</Badge>
                       </h3>
-                      <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>Invites waiting to be accepted.</p>
+                      <p className="text-xs mt-0.5 text-text-secondary">Invites waiting to be accepted.</p>
                     </div>
                   </div>
                   <div className="legal-panel-body pt-0">
                     <table className="w-full">
                       <thead>
                         <tr className="border-b border-[var(--color-border)]">
-                          <th className="text-left py-3 px-4 text-xs font-medium uppercase tracking-wide" style={{ color: "var(--color-text-secondary)" }}>Email</th>
-                          <th className="text-left py-3 px-4 text-xs font-medium uppercase tracking-wide hidden sm:table-cell" style={{ color: "var(--color-text-secondary)" }}>Details</th>
+                          <th className="text-left py-3 px-4 text-xs font-medium uppercase tracking-wide text-text-secondary">Email</th>
+                          <th className="text-left py-3 px-4 text-xs font-medium uppercase tracking-wide hidden sm:table-cell text-text-secondary">Details</th>
                           <th className="w-56"></th>
                         </tr>
                       </thead>
@@ -508,10 +508,10 @@ export const TeamSection = () => {
                           return (
                             <tr key={invitation._id} className="border-b border-[var(--color-border)] last:border-b-0 hover:bg-[var(--color-bg)]/50 transition-colors">
                               <td className="py-3 px-4">
-                                <p className="text-sm font-medium" style={{ color: "var(--color-text-primary)" }}>{invitation.email}</p>
+                                <p className="text-sm font-medium text-text-primary">{invitation.email}</p>
                               </td>
                               <td className="py-3 px-4 hidden sm:table-cell">
-                                <p className="text-xs" style={{ color: "var(--color-text-secondary)" }}>
+                                <p className="text-xs text-text-secondary">
                                   {invitation.role} role, sent {formatDate(invitation.invitedAt)}, expires {formatDate(invitation.expiresAt)}
                                 </p>
                               </td>
@@ -562,12 +562,12 @@ export const TeamSection = () => {
                 <div className="legal-panel legal-panel--static overflow-hidden">
                   <div className="legal-panel-header">
                     <div>
-                      <h3 className="text-sm font-semibold flex items-center gap-3" style={{ color: "var(--color-text-secondary)" }}>
+                      <h3 className="text-sm font-semibold flex items-center gap-3 text-text-secondary">
                         <Clock className="h-4 w-4" />
                         Expired
                         <Badge variant="outline" className="font-normal">{expiredInvitations.length}</Badge>
                       </h3>
-                      <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>Invites that have expired.</p>
+                      <p className="text-xs mt-0.5 text-text-secondary">Invites that have expired.</p>
                     </div>
                   </div>
                   <div className="legal-panel-body pt-0">
@@ -576,8 +576,8 @@ export const TeamSection = () => {
                         {expiredInvitations.map((invitation) => (
                           <tr key={invitation._id} className="border-b border-[var(--color-border)] last:border-b-0 opacity-60">
                             <td className="py-3 px-4">
-                              <p className="text-sm font-medium" style={{ color: "var(--color-text-secondary)" }}>{invitation.email}</p>
-                              <p className="text-xs" style={{ color: "var(--color-text-secondary)" }}>
+                              <p className="text-sm font-medium text-text-secondary">{invitation.email}</p>
+                              <p className="text-xs text-text-secondary">
                                 {invitation.role} role, expired {formatDate(invitation.expiresAt)}
                               </p>
                             </td>
@@ -624,8 +624,8 @@ export const TeamSection = () => {
                       {config.icon}
                     </div>
                     <div>
-                      <h3 className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>{config.label}</h3>
-                      <p className="text-xs" style={{ color: "var(--color-text-secondary)" }}>
+                      <h3 className="text-sm font-semibold text-text-primary">{config.label}</h3>
+                      <p className="text-xs text-text-secondary">
                         {key === "owner" && "Full access to all firm data and settings."}
                         {key === "admin" && "Manage clients, matters, billing, and team."}
                         {key === "member" && "Day-to-day case and client work."}
@@ -637,8 +637,8 @@ export const TeamSection = () => {
                 <div className="legal-panel-body pt-0">
                   <ul className="space-y-3">
                     {config.permissions.map((perm) => (
-                      <li key={perm} className="flex items-start gap-3 text-sm" style={{ color: "var(--color-text-secondary)" }}>
-                        <Shield className="h-4 w-4 mt-0.5 shrink-0" style={{ color: "var(--color-accent)" }} />
+                      <li key={perm} className="flex items-start gap-3 text-sm text-text-secondary">
+                        <Shield className="h-4 w-4 mt-0.5 shrink-0 text-accent" />
                         {perm}
                       </li>
                     ))}
@@ -716,7 +716,7 @@ export const TeamSection = () => {
                 rows={8}
                 className="font-mono text-sm"
               />
-              <p className="text-xs" style={{ color: "var(--color-text-secondary)" }}>
+              <p className="text-xs text-text-secondary">
                 Format: email, role (optional), message (optional)
               </p>
             </div>

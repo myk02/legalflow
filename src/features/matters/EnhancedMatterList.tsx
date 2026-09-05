@@ -125,7 +125,7 @@ export default function EnhancedMatterList() {
       <MotionConfig reducedMotion="user">
         <motion.div variants={containerVariants} initial="hidden" animate="show">
           <motion.div variants={itemVariants}>
-            <LegalToolbar search={search} onSearchChange={setSearch} searchPlaceholder="Search matters�">
+            <LegalToolbar search={search} onSearchChange={setSearch} searchPlaceholder="Search matters...">
               <Select value={filterStatus} onValueChange={setFilterStatus}>
                 <SelectTrigger className="w-full sm:w-[128px] h-9 border-[var(--color-border)] bg-[var(--color-surface)]">
                   <SelectValue placeholder="Status" />
@@ -176,8 +176,8 @@ export default function EnhancedMatterList() {
 
           {filteredMatters.length === 0 && viewMode !== "board" ? (
             <motion.section variants={itemVariants} className="legal-panel legal-panel--static legal-empty">
-              <Scale className="h-10 w-10 mx-auto mb-2 opacity-25" style={{ color: "var(--color-accent)" }} />
-              <p className="font-medium" style={{ color: "var(--color-text-primary)" }}>
+              <Scale className="h-10 w-10 mx-auto mb-2 opacity-25 text-accent" />
+              <p className="font-medium text-text-primary">
                 No matters yet
               </p>
               <p className="text-sm mt-1">Create a matter to start tracking a case.</p>
@@ -327,7 +327,7 @@ function TasksView({ tasks, matters, highlightTaskId }: { tasks: any; matters: a
     <LegalPageShell
       className="legal-emerald"
       title="Tasks"
-      description={`${overdue.length} overdue � ${upcoming.length} upcoming`}
+      description={`${overdue.length} overdue · ${upcoming.length} upcoming`}
       icon={CheckCircle2}
       headerActions={
         <Button size="sm" onClick={() => setCreateOpen(true)}>
@@ -386,8 +386,8 @@ function TasksView({ tasks, matters, highlightTaskId }: { tasks: any; matters: a
 
       {overdue.length === 0 && upcoming.length === 0 && (
         <section className="legal-panel legal-panel--static legal-empty">
-          <CheckCircle2 className="h-10 w-10 mx-auto mb-2 opacity-25" style={{ color: "var(--color-accent)" }} />
-          <p className="font-medium" style={{ color: "var(--color-text-primary)" }}>
+          <CheckCircle2 className="h-10 w-10 mx-auto mb-2 opacity-25 text-accent" />
+          <p className="font-medium text-text-primary">
             No pending tasks
           </p>
           <p className="text-sm mt-1">All tasks are completed or none have been created yet.</p>
@@ -411,8 +411,8 @@ function MatterRow({ matter, urgent }: { matter: Matter; urgent: boolean }) {
         <span className="legal-list-row-title block">{matter.title}</span>
         <span className="legal-list-row-meta block mt-0.5">
           {status}
-          {matter.caseNumber ? ` � #${matter.caseNumber}` : ""}
-          {matter.nextDeadline ? ` � Due ${format(new Date(matter.nextDeadline), "MMM d")}` : ""}
+          {matter.caseNumber ? ` · #${matter.caseNumber}` : ""}
+          {matter.nextDeadline ? ` · Due ${format(new Date(matter.nextDeadline), "MMM d")}` : ""}
         </span>
       </span>
       <span className="flex items-center gap-2 shrink-0">
@@ -420,7 +420,7 @@ function MatterRow({ matter, urgent }: { matter: Matter; urgent: boolean }) {
         <span className={`mx-priority mx-priority--${matter.priority}`}>
           {matter.priority}
         </span>
-        <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" style={{ color: "var(--color-accent)" }} />
+        <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 text-accent" />
       </span>
     </Link>
   );

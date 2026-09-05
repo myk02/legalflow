@@ -3,6 +3,7 @@ import { useQuery } from "convex/react";
 import { api } from "@convex/_generated/api";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Loader2, Briefcase } from "lucide-react";
+import { StatCard } from "@/components/primitives";
 import {
     PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, Legend,
     BarChart, Bar, XAxis, YAxis, CartesianGrid,
@@ -55,7 +56,7 @@ export function ReportsMatters() {
     if (!distribution) {
         return (
             <div className="flex h-[400px] items-center justify-center">
-                <Loader2 className="h-8 w-8 animate-spin" style={{ color: "var(--color-text-secondary)" }} />
+                <Loader2 className="h-8 w-8 animate-spin text-text-secondary" />
             </div>
         );
     }
@@ -65,7 +66,7 @@ export function ReportsMatters() {
     if (!metrics) {
         return (
             <div className="flex h-[200px] items-center justify-center">
-                <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>
+                <p className="text-sm text-text-secondary">
                     Unable to load matter statistics.
                 </p>
             </div>
@@ -78,41 +79,19 @@ export function ReportsMatters() {
         <div className="space-y-2">
             {/* KPI Cards */}
             <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-                <article className="legal-stat-card">
-                    <div className="flex items-center gap-2 mb-1">
-                        <Briefcase className="h-4 w-4" style={{ color: "var(--color-accent)" }} />
-                        <p className="legal-stat-label mb-0">Active Matters</p>
-                    </div>
-                    <p className="legal-stat-value text-xl">{metrics.activeMatters}</p>
-                </article>
-                <article className="legal-stat-card">
-                    <div className="flex items-center gap-2 mb-1">
-                        <Briefcase className="h-4 w-4" style={{ color: "var(--color-success)" }} />
-                        <p className="legal-stat-label mb-0">Closed Matters</p>
-                    </div>
-                    <p className="legal-stat-value text-xl">{metrics.closedMatters}</p>
-                </article>
-                <article className="legal-stat-card">
-                    <div className="flex items-center gap-2 mb-1">
-                        <Briefcase className="h-4 w-4" style={{ color: "var(--color-accent)" }} />
-                        <p className="legal-stat-label mb-0">Avg Resolution</p>
-                    </div>
-                    <p className="legal-stat-value text-xl">
-                        {metrics.avgResolutionDays !== null ? `${metrics.avgResolutionDays} days` : "N/A"}
-                    </p>
-                </article>
-                <article className="legal-stat-card">
-                    <div className="flex items-center gap-2 mb-1">
-                        <Briefcase className="h-4 w-4" style={{ color: "var(--color-accent)" }} />
-                        <p className="legal-stat-label mb-0">Upcoming Deadlines</p>
-                    </div>
-                    <p className="legal-stat-value text-xl">{metrics.mattersWithDeadlines}</p>
-                </article>
+                <StatCard icon={Briefcase} label="Active Matters" value={metrics.activeMatters} />
+                <StatCard icon={Briefcase} label="Closed Matters" value={metrics.closedMatters} tone="success" />
+                <StatCard
+                  icon={Briefcase}
+                  label="Avg Resolution"
+                  value={metrics.avgResolutionDays !== null ? `${metrics.avgResolutionDays} days` : "N/A"}
+                />
+                <StatCard icon={Briefcase} label="Upcoming Deadlines" value={metrics.mattersWithDeadlines} />
             </div>
 
             {!hasAnyData ? (
                 <div className="flex h-[200px] items-center justify-center">
-                    <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>
+                    <p className="text-sm text-text-secondary">
                         No matters found. Create a matter to see distribution data.
                     </p>
                 </div>
@@ -200,7 +179,7 @@ export function ReportsMatters() {
                             </ResponsiveContainer>
                         ) : (
                             <div className="flex h-full items-center justify-center">
-                                <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>No data available</p>
+                                <p className="text-sm text-text-secondary">No data available</p>
                             </div>
                         )}
                     </ChartCard>
@@ -247,7 +226,7 @@ export function ReportsMatters() {
                             </ResponsiveContainer>
                         ) : (
                             <div className="flex h-full items-center justify-center">
-                                <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>No data available</p>
+                                <p className="text-sm text-text-secondary">No data available</p>
                             </div>
                         )}
                     </ChartCard>
@@ -404,7 +383,7 @@ export function ReportsMatters() {
                             </ResponsiveContainer>
                         ) : (
                             <div className="flex h-full items-center justify-center">
-                                <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>No data available</p>
+                                <p className="text-sm text-text-secondary">No data available</p>
                             </div>
                         )}
                     </ChartCard>

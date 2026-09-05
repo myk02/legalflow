@@ -85,16 +85,16 @@ export const DesktopHeader = ({ onToggleSidebar, sidebarCollapsed }: DesktopHead
           aria-label="Notifications"
           onClick={() => navigate("/settings/notifications")}
         >
-          <Bell className="h-5 w-5" style={{ color: "var(--color-text-secondary)" }} />
+          <Bell className="h-5 w-5 text-text-secondary" />
         </button>
         <div className="h-8 w-px bg-[var(--color-border)]" />
         <div className="flex items-center gap-2">
           <AccountMenu avatarClassName="h-9 w-9 ring-2 ring-[var(--color-border)]" />
           <div className="hidden lg:block min-w-0 max-w-[140px]">
-            <p className="text-sm font-medium truncate" style={{ color: "var(--color-text-primary)" }}>
+            <p className="text-sm font-medium truncate text-text-primary">
               {displayName}
             </p>
-            <p className="text-xs truncate" style={{ color: "var(--color-text-secondary)" }}>
+            <p className="text-xs truncate text-text-secondary">
               {role}
             </p>
           </div>

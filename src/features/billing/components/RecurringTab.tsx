@@ -3,6 +3,7 @@ import { useQuery, useMutation } from "convex/react";
 import { api } from "@convex/_generated/api";
 import type { Doc, Id } from "@convex/_generated/dataModel";
 import { Card, CardContent } from "@/components/ui/card";
+import { EmptyState } from "@/components/primitives";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -77,12 +78,12 @@ export function RecurringTab() {
 
       {schedules.length === 0 ? (
         <Card className="legal-panel legal-panel--static">
-          <CardContent className="p-8 text-center">
-            <Repeat className="h-8 w-8 mx-auto mb-2 opacity-40" />
-            <p className="text-sm font-medium">No recurring invoices yet</p>
-            <p className="text-xs text-muted-foreground mt-1">
-              Use “Recurring” in the header to bill a standing fee automatically.
-            </p>
+          <CardContent className="p-6">
+            <EmptyState
+              icon={Repeat}
+              title="No recurring invoices yet"
+              description="Use “Recurring” in the header to bill a standing fee automatically."
+            />
           </CardContent>
         </Card>
       ) : (

@@ -1,4 +1,4 @@
-﻿import { useParams, useNavigate, Link, useSearchParams } from "react-router-dom";
+import { useParams, useNavigate, Link, useSearchParams } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "convex/react";
 import { api } from "@convex/_generated/api";
@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { format } from "date-fns";
 import LoadingSpinner from "@/components/LoadingSpinner";
+import { StatCard } from "@/components/primitives";
 import {
   Dialog,
   DialogContent,
@@ -280,14 +281,8 @@ const MatterDetail = () => {
           { label: "Unbilled", value: `KES ${unbilledAmount.toFixed(0)}`, icon: DollarSign },
           { label: "Documents", value: String(documents?.length || 0), icon: FileText },
           { label: "Open tasks", value: String(openTasks), icon: Calendar },
-        ].map(({ label, value, icon: Icon }) => (
-          <article key={label} className="legal-stat-card">
-            <div className="flex items-center gap-2 mb-1">
-              <Icon className="h-4 w-4" style={{ color: "var(--color-accent)" }} />
-              <p className="legal-stat-label mb-0">{label}</p>
-            </div>
-            <p className="legal-stat-value text-xl">{value}</p>
-          </article>
+        ].map(({ label, value, icon }) => (
+          <StatCard key={label} icon={icon} label={label} value={value} />
         ))}
       </div>
 
@@ -792,7 +787,7 @@ function StatusHistoryCard({
       </CardHeader>
       <CardContent>
         {!history ? null : history.length === 0 ? (
-          <p className="text-xs" style={{ color: "var(--color-text-secondary)" }}>
+          <p className="text-xs text-text-secondary">
             Status changes will be recorded here automatically.
           </p>
         ) : (
@@ -802,7 +797,7 @@ function StatusHistoryCard({
                 <span className="absolute -left-[5px] mt-1 h-2.5 w-2.5 rounded-full bg-primary/60" />
                 <p className="text-xs font-medium capitalize">
                   {(h.previousStatus || "created").replace(/[_-]/g, " ")}
-                  <span className="mx-1 text-muted-foreground">→</span>
+                  <span className="mx-1 text-muted-foreground">?</span>
                   {(h.newStatus || "").replace(/[_-]/g, " ")}
                 </p>
                 <p className="text-xs text-muted-foreground">

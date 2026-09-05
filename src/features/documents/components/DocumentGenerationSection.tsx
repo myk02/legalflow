@@ -440,10 +440,10 @@ export const DocumentGenerationSection = ({
               <Sparkles className="h-5 w-5 text-white" />
             </span>
             <div className="min-w-0">
-              <h2 className="text-lg font-bold tracking-tight" style={{ color: "var(--color-text-primary)" }}>
+              <h2 className="text-lg font-bold tracking-tight text-text-primary">
                 Generate a document with AI
               </h2>
-              <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>
+              <p className="text-xs mt-0.5 text-text-secondary">
                 {templates?.length ?? 0} professional templates · pick one, describe your case in a sentence, AI drafts it all.
               </p>
             </div>
@@ -576,8 +576,8 @@ export const DocumentGenerationSection = ({
           ) : filteredTemplates.length === 0 ? (
             <div className="py-16 text-center rounded-2xl" style={{ border: "1.5px dashed var(--color-border)", background: "var(--color-surface)" }}>
               <FileText className="h-10 w-10 mx-auto mb-3" style={{ color: "var(--color-text-secondary)", opacity: 0.25 }} />
-              <p className="text-sm font-bold" style={{ color: "var(--color-text-primary)" }}>No templates match “{searchQuery}”</p>
-              <p className="text-xs mt-1 mb-4" style={{ color: "var(--color-text-secondary)" }}>Try a different word, or clear your filters.</p>
+              <p className="text-sm font-bold text-text-primary">No templates match “{searchQuery}”</p>
+              <p className="text-xs mt-1 mb-4 text-text-secondary">Try a different word, or clear your filters.</p>
               <Button
                 variant="outline"
                 size="sm"
@@ -659,10 +659,10 @@ export const DocumentGenerationSection = ({
 
                     <div className="p-3 pt-2.5 space-y-2.5 flex-1 flex flex-col">
                       <div>
-                        <p className="text-sm font-bold leading-tight line-clamp-1 transition-colors group-hover:text-accent" style={{ color: "var(--color-text-primary)" }}>
+                        <p className="text-sm font-bold leading-tight line-clamp-1 transition-colors group-hover:text-accent text-text-primary">
                           {template.name}
                         </p>
-                        <p className="text-[11px] leading-snug line-clamp-2 mt-1 min-h-[28px]" style={{ color: "var(--color-text-secondary)" }}>
+                        <p className="text-[11px] leading-snug line-clamp-2 mt-1 min-h-[28px] text-text-secondary">
                           {template.description}
                         </p>
                       </div>
@@ -744,10 +744,10 @@ export const DocumentGenerationSection = ({
               <FileText className="h-[18px] w-[18px]" style={{ color: selectedTemplate.color || "#6366f1" }} />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-bold" style={{ color: "var(--color-text-primary)" }}>
+              <p className="text-sm font-bold text-text-primary">
                 {selectedTemplate.name}
               </p>
-              <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>
+              <p className="text-xs mt-0.5 text-text-secondary">
                 {selectedTemplate.description}
               </p>
             </div>
@@ -758,10 +758,10 @@ export const DocumentGenerationSection = ({
 
           <div className="space-y-3">
             <div>
-              <p className="text-lg font-bold tracking-tight" style={{ color: "var(--color-text-primary)" }}>
+              <p className="text-lg font-bold tracking-tight text-text-primary">
                 Describe your situation
               </p>
-              <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>
+              <p className="text-xs mt-0.5 text-text-secondary">
                 One or two sentences is enough — the AI fills in every detail using Kenyan legal standards.
               </p>
             </div>
@@ -816,7 +816,7 @@ export const DocumentGenerationSection = ({
             style={{ background: "var(--color-bg)", border: "1px solid var(--color-border)" }}
           >
             <div className="space-y-1.5">
-              <label className="text-xs font-bold flex items-center gap-1.5" style={{ color: "var(--color-text-secondary)" }}>
+              <label className="text-xs font-bold flex items-center gap-1.5 text-text-secondary">
                 Link a matter <span style={{ opacity: 0.55, fontWeight: 500 }}>(optional)</span>
               </label>
               <Select
@@ -837,7 +837,7 @@ export const DocumentGenerationSection = ({
               </Select>
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-bold flex items-center gap-1.5" style={{ color: "var(--color-text-secondary)" }}>
+              <label className="text-xs font-bold flex items-center gap-1.5 text-text-secondary">
                 Link a client <span style={{ opacity: 0.55, fontWeight: 500 }}>(optional)</span>
               </label>
               <Select
@@ -896,10 +896,10 @@ export const DocumentGenerationSection = ({
                 </span>
               </div>
               <div className="space-y-1.5">
-                <p className="text-base font-bold tracking-tight" style={{ color: "var(--color-text-primary)" }}>
+                <p className="text-base font-bold tracking-tight text-text-primary">
                   Drafting your {selectedTemplate?.name}…
                 </p>
-                <p className="text-xs max-w-md mx-auto leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
+                <p className="text-xs max-w-md mx-auto leading-relaxed text-text-secondary">
                   The AI is writing every section based on what you told it. This usually takes a few seconds.
                 </p>
               </div>
@@ -986,7 +986,7 @@ export const DocumentGenerationSection = ({
                     <RefreshCw className="h-4 w-4" />
                   </span>
                   <div className="flex-1 min-w-0 space-y-2">
-                    <p className="text-xs font-bold" style={{ color: "var(--color-text-primary)" }}>
+                    <p className="text-xs font-bold text-text-primary">
                       Not quite right? Tell the AI what to change.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-2">
@@ -1070,7 +1070,7 @@ export const DocumentGenerationSection = ({
         >
           <p className="text-[10px] font-black uppercase tracking-widest mb-2.5 flex items-center justify-between" style={{ color: "var(--color-text-secondary)", opacity: 0.7 }}>
             <span className="flex items-center gap-1.5">
-              <FileText className="h-3 w-3" style={{ color: "var(--color-accent)" }} />
+              <FileText className="h-3 w-3 text-accent" />
               Recently generated
             </span>
             <span>{generatedDocs.length} saved</span>
@@ -1087,10 +1087,10 @@ export const DocumentGenerationSection = ({
                 >
                   <span className="flex items-center gap-2 min-w-0">
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md" style={{ background: "rgba(184,149,42,0.10)" }}>
-                      <FileText className="h-3.5 w-3.5" style={{ color: "var(--color-accent)" }} />
+                      <FileText className="h-3.5 w-3.5 text-accent" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-xs font-bold truncate" style={{ color: "var(--color-text-primary)" }}>
+                      <span className="block text-xs font-bold truncate text-text-primary">
                         {doc.documentName}
                       </span>
                       <span className="block text-[10px]" style={{ color: "var(--color-text-secondary)", opacity: 0.6 }}>

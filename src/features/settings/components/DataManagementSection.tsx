@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Data export — working CSV exports; danger zone for bulk delete (guarded on backend).
  */
 
@@ -40,7 +40,7 @@ export const DataManagementSection = () => {
       return `"${cell.replace(/"/g, '""')}"`;
     };
     const rows = data.map((row) => headers.map((h) => escapeCell(row[h])).join(","));
-    return [headers.map(escapeCell).join(","), ...rows].join("\r\n");
+    return [headers.map(escapeCell).join(","), ...rows].join(String.fromCharCode(13, 10));
   };
 
   const downloadCSV = (csv: string, filename: string) => {
@@ -101,8 +101,8 @@ export const DataManagementSection = () => {
       <div className="legal-panel legal-panel--static overflow-hidden">
         <div className="legal-panel-header">
           <div>
-            <h3 className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Export data</h3>
-            <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>Download CSV files you can open in Excel or Google Sheets.</p>
+            <h3 className="text-sm font-semibold text-text-primary">Export data</h3>
+            <p className="text-xs mt-0.5 text-text-secondary">Download CSV files you can open in Excel or Google Sheets.</p>
           </div>
         </div>
         <div className="legal-panel-body pt-0">
@@ -113,8 +113,8 @@ export const DataManagementSection = () => {
                   <div className="flex items-center gap-3">
                     <div className="icon-box"><Users className="h-5 w-5" /></div>
                     <div>
-                      <p className="text-sm font-medium" style={{ color: "var(--color-text-primary)" }}>Clients</p>
-                      <p className="text-xs" style={{ color: "var(--color-text-secondary)" }}>Name, email, phone, and intake date</p>
+                      <p className="text-sm font-medium text-text-primary">Clients</p>
+                      <p className="text-xs text-text-secondary">Name, email, phone, and intake date</p>
                     </div>
                   </div>
                 </td>
@@ -129,8 +129,8 @@ export const DataManagementSection = () => {
                   <div className="flex items-center gap-3">
                     <div className="icon-box"><Briefcase className="h-5 w-5" /></div>
                     <div>
-                      <p className="text-sm font-medium" style={{ color: "var(--color-text-primary)" }}>Matters</p>
-                      <p className="text-xs" style={{ color: "var(--color-text-secondary)" }}>Case list with key fields</p>
+                      <p className="text-sm font-medium text-text-primary">Matters</p>
+                      <p className="text-xs text-text-secondary">Case list with key fields</p>
                     </div>
                   </div>
                 </td>
@@ -152,7 +152,7 @@ export const DataManagementSection = () => {
               <AlertTriangle className="h-4 w-4" />
               Danger zone
             </h3>
-            <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>
+            <p className="text-xs mt-0.5 text-text-secondary">
               Permanently delete all clients, matters, documents, billing records, and settings.
             </p>
           </div>

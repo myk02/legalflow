@@ -82,7 +82,7 @@ export const QuickAddForm = ({ clients = [], matters = [], onAdd }: QuickAddForm
       <div className="legal-panel-header">
         <div className="flex items-center gap-2">
           <div className="p-1.5 rounded-md" style={{ background: "var(--color-accent-subtle)" }}>
-            <Plus className="h-4 w-4" style={{ color: "var(--color-accent)" }} />
+            <Plus className="h-4 w-4 text-accent" />
           </div>
           <h3 className="legal-panel-title">Quick add</h3>
         </div>

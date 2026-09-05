@@ -1,4 +1,4 @@
-﻿import { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useQuery } from "convex/react";
 import { api } from "@convex/_generated/api";
 import { Card, CardContent } from "@/components/ui/card";
@@ -126,7 +126,7 @@ export function AdvancedSearch() {
       )}
 
       {searchQuery.length > 0 && searchQuery.length < 2 && (
-        <p className="text-sm text-center py-4" style={{ color: "var(--color-text-secondary)" }}>
+        <p className="text-sm text-center py-4 text-text-secondary">
           Type at least 2 characters to search
         </p>
       )}

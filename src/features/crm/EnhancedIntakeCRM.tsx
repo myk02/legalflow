@@ -39,7 +39,6 @@ import {
   BarChart3,
 } from "lucide-react";
 import { toast } from "@/components/ui/sonner";
-import { CompactCard } from "@/components/compact";
 import { format } from "date-fns";
 import { motion, MotionConfig, type Variants } from "framer-motion";
 import { AddLeadDialog } from "@/components/crm/AddLeadDialog";
@@ -692,7 +691,7 @@ interface LeadCardProps {
 
 function LeadCard({ lead, score, priority, suggestion, onStatusChange, onConvert }: LeadCardProps) {
   return (
-    <CompactCard className="hover:shadow-md transition-shadow cursor-pointer">
+    <Card className="hover:shadow-md transition-shadow cursor-pointer">
       <div className="space-y-2">
         {/* Header with score */}
         <div className="flex items-start justify-between">
@@ -760,7 +759,7 @@ function LeadCard({ lead, score, priority, suggestion, onStatusChange, onConvert
           </Select>
         </div>
       </div>
-    </CompactCard>
+    </Card>
   );
 }
 

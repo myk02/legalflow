@@ -1,4 +1,4 @@
-﻿import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useQuery, useMutation, useAction } from "convex/react";
 import { api } from "@convex/_generated/api";
@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { format } from "date-fns";
 import LoadingSpinner from "@/components/LoadingSpinner";
+import { StatCard } from "@/components/primitives";
 
 const ClientDetail = () => {
   const { id } = useParams();
@@ -64,7 +65,7 @@ const ClientDetail = () => {
   if (!client) {
     return (
       <div className="legal-page legal-empty">
-        <p className="font-medium" style={{ color: "var(--color-text-primary)" }}>
+        <p className="font-medium text-text-primary">
           Client not found
         </p>
         <Button variant="link" onClick={() => navigate("/clients")}>
@@ -139,7 +140,7 @@ const ClientDetail = () => {
       headerActions={
         <div className="flex items-center gap-2 text-sm">
           <Globe className="h-4 w-4 opacity-60" />
-          <span className="text-xs" style={{ color: "var(--color-text-secondary)" }}>
+          <span className="text-xs text-text-secondary">
             Portal
           </span>
           <Switch checked={client.portalAccess} onCheckedChange={handlePortalToggle} />
@@ -153,14 +154,8 @@ const ClientDetail = () => {
       }
     >
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-        {statCards.map(({ label, value, icon: Icon }) => (
-          <article key={label} className="legal-stat-card">
-            <div className="flex items-center gap-2 mb-1">
-              <Icon className="h-4 w-4" style={{ color: "var(--color-accent)" }} />
-              <p className="legal-stat-label mb-0">{label}</p>
-            </div>
-            <p className="legal-stat-value text-xl">{value}</p>
-          </article>
+        {statCards.map(({ label, value, icon }) => (
+          <StatCard key={label} icon={icon} label={label} value={value} />
         ))}
       </div>
 
@@ -213,7 +208,7 @@ const ClientDetail = () => {
                   </CardHeader>
                   <CardContent className="p-0">
                     {!matters?.length ? (
-                      <p className="p-2 text-sm text-center" style={{ color: "var(--color-text-secondary)" }}>
+                      <p className="p-2 text-sm text-center text-text-secondary">
                         No matters yet
                       </p>
                     ) : (
@@ -310,7 +305,7 @@ const ClientDetail = () => {
                         </div>
                         <p className="legal-list-row-title w-full">{comm.subject}</p>
                         {comm.content && (
-                          <p className="text-xs line-clamp-2" style={{ color: "var(--color-text-secondary)" }}>
+                          <p className="text-xs line-clamp-2 text-text-secondary">
                             {comm.content}
                           </p>
                         )}
@@ -330,8 +325,8 @@ const ClientDetail = () => {
 function Row({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div className="flex justify-between gap-2 py-0.5">
-      <span style={{ color: "var(--color-text-secondary)" }}>{label}</span>
-      <span className="font-medium text-right" style={{ color: "var(--color-text-primary)" }}>
+      <span className="text-text-secondary">{label}</span>
+      <span className="font-medium text-right text-text-primary">
         {value}
       </span>
     </div>
@@ -360,7 +355,7 @@ function Panel({
 
 function Empty({ icon: Icon, text }: { icon: typeof Mail; text: string }) {
   return (
-    <div className="p-8 text-center" style={{ color: "var(--color-text-secondary)" }}>
+    <div className="p-8 text-center text-text-secondary">
       <Icon className="h-8 w-8 mx-auto mb-2 opacity-40" />
       <p className="text-sm">{text}</p>
     </div>

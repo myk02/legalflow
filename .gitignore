@@ -72,3 +72,4 @@ notes/
 # Markdown files (keep locally, not in git)
 *.md
 !README.md
+.env*

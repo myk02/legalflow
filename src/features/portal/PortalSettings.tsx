@@ -23,8 +23,8 @@ interface PortalSettingsProps {
 
 export default function PortalSettings({ clientId }: PortalSettingsProps) {
   const { toast } = useToast();
-  const portalAccess = useQuery(api.portalEnhanced.getClientPortalAccess, { clientId });
-  const updatePreferences = useMutation(api.portalEnhanced.updatePortalPreferences);
+  const portalAccess = useQuery(api.portal.getClientPortalAccess, { clientId });
+  const updatePreferences = useMutation(api.portal.updatePortalPreferences);
 
   const prefs = portalAccess?.preferences;
   const [emailNotifications, setEmailNotifications] = useState(true);

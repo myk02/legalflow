@@ -22,25 +22,25 @@ export const execute = query({
 
     switch (report.dataSource) {
       case "matters":
-        data = await ctx.db.query("matters").filter((q) => q.eq(q.field("userId"), identity.subject)).collect();
+        data = await ctx.db.query("matters").withIndex("by_user", (q) => q.eq("userId", identity.subject)).collect();
         break;
       case "clients":
-        data = await ctx.db.query("clients").filter((q) => q.eq(q.field("userId"), identity.subject)).collect();
+        data = await ctx.db.query("clients").withIndex("by_user", (q) => q.eq("userId", identity.subject)).collect();
         break;
       case "timeEntries":
-        data = await ctx.db.query("timeEntries").filter((q) => q.eq(q.field("userId"), identity.subject)).collect();
+        data = await ctx.db.query("timeEntries").withIndex("by_user", (q) => q.eq("userId", identity.subject)).collect();
         break;
       case "invoices":
-        data = await ctx.db.query("invoices").filter((q) => q.eq(q.field("userId"), identity.subject)).collect();
+        data = await ctx.db.query("invoices").withIndex("by_user", (q) => q.eq("userId", identity.subject)).collect();
         break;
       case "payments":
-        data = await ctx.db.query("payments").filter((q) => q.eq(q.field("userId"), identity.subject)).collect();
+        data = await ctx.db.query("payments").withIndex("by_user", (q) => q.eq("userId", identity.subject)).collect();
         break;
       case "tasks":
-        data = await ctx.db.query("tasks").filter((q) => q.eq(q.field("userId"), identity.subject)).collect();
+        data = await ctx.db.query("tasks").withIndex("by_user", (q) => q.eq("userId", identity.subject)).collect();
         break;
       case "documents":
-        data = await ctx.db.query("documents").filter((q) => q.eq(q.field("userId"), identity.subject)).collect();
+        data = await ctx.db.query("documents").withIndex("by_user", (q) => q.eq("userId", identity.subject)).collect();
         break;
       default:
         throw new Error("Invalid data source");

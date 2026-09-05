@@ -19,8 +19,8 @@ export function SettingsSectionLayout({
   return (
     <div className={cn("space-y-3", className)}>
       <header className="border-b border-[var(--color-border)] pb-4">
-        <h2 className="text-2xl font-semibold" style={{ color: "var(--color-text-primary)" }}>{title}</h2>
-        <p className="text-sm mt-1" style={{ color: "var(--color-text-secondary)" }}>{description}</p>
+        <h2 className="text-2xl font-semibold text-text-primary">{title}</h2>
+        <p className="text-sm mt-1 text-text-secondary">{description}</p>
       </header>
       <div className="space-y-3">{children}</div>
       {footer}

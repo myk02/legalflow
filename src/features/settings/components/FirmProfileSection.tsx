@@ -88,7 +88,7 @@ export const FirmProfileSection = () => {
   const TableRow = ({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) => (
     <tr className="border-b border-[var(--color-border)] last:border-b-0">
       <td className="py-3 px-4 w-1/3 align-top">
-        <label className="text-sm font-medium" style={{ color: "var(--color-text-primary)" }}>
+        <label className="text-sm font-medium text-text-primary">
           {label}
           {required && <span className="text-[var(--color-danger)] ml-1">*</span>}
         </label>
@@ -105,8 +105,8 @@ export const FirmProfileSection = () => {
       <div className="legal-panel legal-panel--static overflow-hidden">
         <div className="legal-panel-header">
           <div>
-            <h3 className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Business information</h3>
-            <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>Legal name, contact details, and address.</p>
+            <h3 className="text-sm font-semibold text-text-primary">Business information</h3>
+            <p className="text-xs mt-0.5 text-text-secondary">Legal name, contact details, and address.</p>
           </div>
         </div>
         <div className="legal-panel-body pt-0">
@@ -159,8 +159,8 @@ export const FirmProfileSection = () => {
       <div className="legal-panel legal-panel--static overflow-hidden">
         <div className="legal-panel-header">
           <div>
-            <h3 className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Practice areas</h3>
-            <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>Areas of law your firm handles.</p>
+            <h3 className="text-sm font-semibold text-text-primary">Practice areas</h3>
+            <p className="text-xs mt-0.5 text-text-secondary">Areas of law your firm handles.</p>
           </div>
         </div>
         <div className="legal-panel-body pt-0">
@@ -173,7 +173,7 @@ export const FirmProfileSection = () => {
       </div>
 
       <div className="flex items-center justify-between gap-3 pt-2">
-        <p className="text-sm" style={{ color: "var(--color-text-secondary)" }} aria-live="polite">{saveStatus}</p>
+        <p className="text-sm text-text-secondary" aria-live="polite">{saveStatus}</p>
         <Button onClick={handleSave} disabled={isSaving || !isDirty}>
           {isSaving ? (
             <><Loader2 className="h-4 w-4 mr-2 animate-spin" />Saving...</>

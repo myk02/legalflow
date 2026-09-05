@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Sparkles, Activity } from "lucide-react";
@@ -36,7 +36,7 @@ export function AIAgentButton({ variant = "default" }: AIAgentButtonProps) {
           className="relative p-2 rounded-full hover:bg-[var(--color-bg)] transition-colors"
           aria-label="Open AI assistant"
         >
-          <Sparkles className="h-5 w-5" style={{ color: "var(--color-text-secondary)" }} />
+          <Sparkles className="h-5 w-5 text-text-secondary" />
           {hasAlerts && (
             <span className="absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-[9px] font-bold text-destructive-foreground">
               {alertCount > 9 ? "9+" : alertCount}

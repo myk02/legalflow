@@ -137,10 +137,10 @@ const OnboardingFlow = () => {
           <div className="inline-flex items-center justify-center h-16 w-16 rounded-2xl mb-4" style={{ backgroundColor: "var(--color-accent)" }}>
             <Scale className="h-8 w-8 text-white" />
           </div>
-          <h1 className="text-3xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+          <h1 className="text-3xl font-bold text-text-primary">
             Welcome to LegalSuite
           </h1>
-          <p className="text-lg mt-2" style={{ color: "var(--color-text-secondary)" }}>
+          <p className="text-lg mt-2 text-text-secondary">
             Let's set up your firm profile to get started
           </p>
         </div>
@@ -160,7 +160,7 @@ const OnboardingFlow = () => {
 
         <Card className="border-[var(--color-border)] bg-[var(--color-surface)]">
           <CardHeader>
-            <h2 className="text-xl font-semibold" style={{ color: "var(--color-text-primary)" }}>
+            <h2 className="text-xl font-semibold text-text-primary">
               {step === 1 && "Firm Name & Contact"}
               {step === 2 && "Practice Areas"}
               {step === 3 && "Invite Your Team (optional)"}
@@ -177,7 +177,7 @@ const OnboardingFlow = () => {
             {step === 1 && (
               <>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium" style={{ color: "var(--color-text-primary)" }}>
+                  <label className="text-sm font-medium text-text-primary">
                     Firm Name <span className="text-[var(--color-danger)]">*</span>
                   </label>
                   <Input
@@ -187,7 +187,7 @@ const OnboardingFlow = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium" style={{ color: "var(--color-text-primary)" }}>
+                  <label className="text-sm font-medium text-text-primary">
                     Email <span className="text-[var(--color-danger)]">*</span>
                   </label>
                   <Input
@@ -198,7 +198,7 @@ const OnboardingFlow = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium" style={{ color: "var(--color-text-primary)" }}>
+                  <label className="text-sm font-medium text-text-primary">
                     Phone
                   </label>
                   <Input
@@ -209,7 +209,7 @@ const OnboardingFlow = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium" style={{ color: "var(--color-text-primary)" }}>
+                  <label className="text-sm font-medium text-text-primary">
                     Website
                   </label>
                   <Input
@@ -224,10 +224,10 @@ const OnboardingFlow = () => {
 
             {step === 2 && (
               <div className="space-y-2">
-                <label className="text-sm font-medium" style={{ color: "var(--color-text-primary)" }}>
+                <label className="text-sm font-medium text-text-primary">
                   Practice Areas
                 </label>
-                <p className="text-xs" style={{ color: "var(--color-text-secondary)" }}>
+                <p className="text-xs text-text-secondary">
                   Add the areas of law your firm specializes in. You can add more later.
                 </p>
                 <PracticeAreasInput
@@ -241,12 +241,12 @@ const OnboardingFlow = () => {
             {step === 3 && (
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
-                  <Users className="h-4 w-4" style={{ color: "var(--color-accent)" }} />
-                  <label className="text-sm font-medium" style={{ color: "var(--color-text-primary)" }}>
+                  <Users className="h-4 w-4 text-accent" />
+                  <label className="text-sm font-medium text-text-primary">
                     Team member emails
                   </label>
                 </div>
-                <p className="text-xs" style={{ color: "var(--color-text-secondary)" }}>
+                <p className="text-xs text-text-secondary">
                   One email per line (or comma-separated). Each colleague receives an invitation
                   to join your firm workspace. You can also invite them later under Settings → Team.
                 </p>
@@ -263,10 +263,10 @@ const OnboardingFlow = () => {
             {step === 4 && (
               <div className="space-y-2">
                 <div className="rounded-lg p-2" style={{ backgroundColor: "var(--color-border)" }}>
-                  <h3 className="text-sm font-semibold mb-2" style={{ color: "var(--color-text-primary)" }}>
+                  <h3 className="text-sm font-semibold mb-2 text-text-primary">
                     Firm Details
                   </h3>
-                  <div className="space-y-2 text-sm" style={{ color: "var(--color-text-secondary)" }}>
+                  <div className="space-y-2 text-sm text-text-secondary">
                     <p><span className="font-medium">Name:</span> {firm.name}</p>
                     <p><span className="font-medium">Email:</span> {firm.email}</p>
                     {firm.phone && <p><span className="font-medium">Phone:</span> {firm.phone}</p>}
@@ -277,7 +277,7 @@ const OnboardingFlow = () => {
 
                 {practiceAreas.length > 0 && (
                   <div className="rounded-lg p-2" style={{ backgroundColor: "var(--color-border)" }}>
-                    <h3 className="text-sm font-semibold mb-2" style={{ color: "var(--color-text-primary)" }}>
+                    <h3 className="text-sm font-semibold mb-2 text-text-primary">
                       Practice Areas
                     </h3>
                     <div className="flex flex-wrap gap-2">
@@ -332,7 +332,7 @@ const OnboardingFlow = () => {
           </CardContent>
         </Card>
 
-        <p className="text-center text-sm mt-6" style={{ color: "var(--color-text-secondary)" }}>
+        <p className="text-center text-sm mt-6 text-text-secondary">
           You can always update your firm profile later in Settings.
         </p>
       </div>

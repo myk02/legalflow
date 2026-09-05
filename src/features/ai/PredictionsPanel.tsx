@@ -1,11 +1,11 @@
-﻿import { useQuery } from "convex/react";
+import { useQuery } from "convex/react";
 import { api } from "@convex/_generated/api";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { AlertTriangle, TrendingUp, TrendingDown, Users, Briefcase, DollarSign, ArrowRight, Clock } from "lucide-react";
 import { Link } from "react-router-dom";
-import { CompactBadge } from "@/components/compact";
+import { Badge } from "@/components/ui/badge";
 
 export function PredictionsPanel() {
   const deadlineRisks = useQuery(api.aiAgent.predictions.predictDeadlineRisks);
@@ -103,9 +103,9 @@ export function PredictionsPanel() {
             <CardTitle className="legal-panel-title flex items-center gap-2">
               <AlertTriangle className="h-5 w-5 text-red-500" />
               Deadline Risk Predictions
-              <CompactBadge variant="danger" size="xs">
+              <Badge variant="danger">
                 {deadlineRisks.length}
-              </CompactBadge>
+              </Badge>
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
@@ -118,9 +118,9 @@ export function PredictionsPanel() {
                   <div className="flex-1">
                     <div className="font-medium text-sm mb-1">{risk.matterTitle}</div>
                     <div className="flex items-center gap-2">
-                      <CompactBadge variant={getRiskBadgeVariant(risk.riskLevel)} size="xs">
+                      <Badge variant={getRiskBadgeVariant(risk.riskLevel)}>
                         {risk.riskScore}% Risk
-                      </CompactBadge>
+                      </Badge>
                       <span className="text-xs text-muted-foreground">
                         {risk.riskLevel.toUpperCase()}
                       </span>
@@ -170,9 +170,9 @@ export function PredictionsPanel() {
             <CardTitle className="legal-panel-title flex items-center gap-2">
               <Users className="h-5 w-5 text-orange-500" />
               Client Churn Risk
-              <CompactBadge variant="warning" size="xs">
+              <Badge variant="warning">
                 {churnRisks.length}
-              </CompactBadge>
+              </Badge>
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
@@ -185,9 +185,9 @@ export function PredictionsPanel() {
                   <div className="flex-1">
                     <div className="font-medium text-sm mb-1">{risk.clientName}</div>
                     <div className="flex items-center gap-2">
-                      <CompactBadge variant={getRiskBadgeVariant(risk.churnLevel)} size="xs">
+                      <Badge variant={getRiskBadgeVariant(risk.churnLevel)}>
                         {risk.churnRisk}% Churn Risk
-                      </CompactBadge>
+                      </Badge>
                       <span className="text-xs text-muted-foreground">
                         {risk.daysSinceLastContact} days since contact
                       </span>
@@ -221,7 +221,7 @@ export function PredictionsPanel() {
                   <div className="pt-2 border-t">
                     <div className="text-xs font-medium mb-1">Suggested Actions:</div>
                     <div className="text-xs text-muted-foreground">
-                      → {risk.suggestedActions[0]}
+                      ? {risk.suggestedActions[0]}
                     </div>
                   </div>
                 )}

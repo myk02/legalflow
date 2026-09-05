@@ -28,10 +28,10 @@ export default function AppointmentScheduler({ clientId }: AppointmentSchedulerP
   const [notes, setNotes] = useState("");
   const [isBooked, setIsBooked] = useState(false);
 
-  const appointmentTypes = useQuery(api.portalEnhanced.getAppointmentTypes);
-  const bookAppointment = useMutation(api.portalEnhanced.bookAppointment);
+  const appointmentTypes = useQuery(api.portal.getAppointmentTypes);
+  const bookAppointment = useMutation(api.portal.bookAppointment);
 
-  const portalData = useQuery(api.portalEnhanced.getEnhancedPortalData, { clientId });
+  const portalData = useQuery(api.portal.getEnhancedPortalData, { clientId });
   const matters = portalData?.matters || [];
   const [selectedMatter, setSelectedMatter] = useState<Id<"matters"> | undefined>(undefined);
 

@@ -1,24 +1,36 @@
 import { v } from "convex/values";
 import { mutation, query } from "./_generated/server";
-import { requireStaff } from "./auth";
+import { requireStaff, getAuthUserId } from "./auth";
+import { canAccessUser } from "./lib/firmScope";
+import { resolveTemplate } from "./templateEngine";
 
-const interpolate = (content: string, vars: Record<string, any>) =>
-  content.replace(/\{\{\s*(\w+)\s*\}\}/g, (_, k) => (vars[k] ?? ""));
+/**
+ * CANONICAL comms module (Phase 3d).
+ * - Reads: list / getByClient / getByMatter / getRecent.
+ * - System writes: create (called by email actions + document delivery).
+ * - Manual writes live in communicationLog.ts (session-derived sentBy form API).
+ * - Template rendering uses templateEngine.resolveTemplate (conditionals +
+ *   variables). The old local interpolate was a naive subset — removed.
+ */
+
+const renderVars = (vars: Record<string, unknown>): Record<string, string> =>
+  Object.fromEntries(Object.entries(vars).map(([k, val]) => [k, String(val ?? "")]));
 
 export const list = query({
   args: {},
   handler: async (ctx) => {
     await requireStaff(ctx);
-    return await ctx.db.query("communicationLog").order("desc").collect();
+    return await ctx.db.query("communicationLog").order("desc").take(200);
   },
 });
 
 export const getByClient = query({
   args: { clientId: v.id("clients") },
   handler: async (ctx, args) => {
-    const auth = await requireStaff(ctx);
+    await requireStaff(ctx);
+    const userId = await getAuthUserId(ctx);
     const client = await ctx.db.get(args.clientId);
-    if (!client || client.userId !== auth.identity.subject) {
+    if (!client || !(await canAccessUser(ctx, userId, client.userId))) {
       throw new Error("Client not found");
     }
     return await ctx.db
@@ -32,9 +44,10 @@ export const getByClient = query({
 export const getByMatter = query({
   args: { matterId: v.id("matters") },
   handler: async (ctx, args) => {
-    const auth = await requireStaff(ctx);
+    await requireStaff(ctx);
+    const userId = await getAuthUserId(ctx);
     const matter = await ctx.db.get(args.matterId);
-    if (!matter || matter.userId !== auth.identity.subject) {
+    if (!matter || !(await canAccessUser(ctx, userId, matter.userId))) {
       throw new Error("Matter not found");
     }
     return await ctx.db
@@ -102,10 +115,13 @@ export const sendFromTemplate = mutation({
     const auth = await requireStaff(ctx);
     const tpl = await ctx.db.get(args.templateId);
     if (!tpl) throw new Error("Template not found");
-    const subject = interpolate(tpl.subject ?? "", args.variables);
-    const content = interpolate(tpl.body ?? "", args.variables);
+    const vars = renderVars(args.variables);
+    const subject = resolveTemplate(tpl.subject ?? "", vars);
+    const content = resolveTemplate(tpl.body ?? "", vars);
 
-    // Log as sent; integrate provider later
+    // NOTE: logs intent only — mutations cannot reach the network.
+    // Delivery must go through the email actions (Resend). Status stays
+    // "queued" until an email action sends and flips it via updateStatus.
     const commId = await ctx.db.insert("communicationLog", {
       clientId: args.clientId,
       matterId: args.matterId,
@@ -115,7 +131,7 @@ export const sendFromTemplate = mutation({
       sentBy: args.sentBy,
       sentTo: args.to,
       sentDate: Date.now(),
-      status: "sent",
+      status: "queued",
       automationRuleId: undefined,
     });
 
@@ -144,8 +160,8 @@ export const bulkSendFromTemplate = mutation({
     if (!tpl) throw new Error("Template not found");
 
     for (const r of args.recipients) {
-      const subject = interpolate(tpl.subject ?? "", r.variables);
-      const content = interpolate(tpl.body ?? "", r.variables);
+      const subject = resolveTemplate(tpl.subject ?? "", renderVars(r.variables));
+      const content = resolveTemplate(tpl.body ?? "", renderVars(r.variables));
       await ctx.db.insert("communicationLog", {
         clientId: r.clientId,
         matterId: r.matterId,
@@ -155,7 +171,7 @@ export const bulkSendFromTemplate = mutation({
         sentBy: args.sentBy,
         sentTo: r.to,
         sentDate: Date.now(),
-        status: "sent",
+        status: "queued",
         automationRuleId: args.automationRuleId,
       });
     }

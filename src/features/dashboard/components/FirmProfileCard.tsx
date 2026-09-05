@@ -1,4 +1,4 @@
-﻿import { useQuery } from "convex/react";
+import { useQuery } from "convex/react";
 import { api } from "@convex/_generated/api";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -21,7 +21,7 @@ export const FirmProfileCard = () => {
       <Card className="border-[var(--color-border)] bg-[var(--color-surface)]">
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-lg font-semibold" style={{ color: "var(--color-text-primary)" }}>
+            <h3 className="text-lg font-semibold text-text-primary">
               Firm Profile
             </h3>
             <Button size="sm" variant="outline" asChild>
@@ -33,7 +33,7 @@ export const FirmProfileCard = () => {
           </div>
         </CardHeader>
         <CardContent>
-          <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>
+          <p className="text-sm text-text-secondary">
             Add your firm's name, contact details, and practice areas to personalize your dashboard.
           </p>
         </CardContent>
@@ -45,7 +45,7 @@ export const FirmProfileCard = () => {
     <Card className="border-[var(--color-border)] bg-[var(--color-surface)]">
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-lg font-semibold" style={{ color: "var(--color-text-primary)" }}>
+          <h3 className="text-lg font-semibold text-text-primary">
             Firm Profile
           </h3>
           <Button size="sm" variant="outline" asChild>
@@ -59,17 +59,17 @@ export const FirmProfileCard = () => {
       <CardContent className="space-y-2">
         {settings.firmName && (
           <div className="flex items-start gap-2">
-            <Building2 className="h-5 w-5 mt-0.5 shrink-0" style={{ color: "var(--color-accent)" }} />
+            <Building2 className="h-5 w-5 mt-0.5 shrink-0 text-accent" />
             <div>
-              <p className="text-sm font-medium" style={{ color: "var(--color-text-primary)" }}>{settings.firmName}</p>
+              <p className="text-sm font-medium text-text-primary">{settings.firmName}</p>
             </div>
           </div>
         )}
 
         {settings.firmEmail && (
           <div className="flex items-start gap-2">
-            <Mail className="h-5 w-5 mt-0.5 shrink-0" style={{ color: "var(--color-text-secondary)" }} />
-            <a href={`mailto:${settings.firmEmail}`} className="text-sm hover:underline" style={{ color: "var(--color-text-secondary)" }}>
+            <Mail className="h-5 w-5 mt-0.5 shrink-0 text-text-secondary" />
+            <a href={`mailto:${settings.firmEmail}`} className="text-sm hover:underline text-text-secondary">
               {settings.firmEmail}
             </a>
           </div>
@@ -77,8 +77,8 @@ export const FirmProfileCard = () => {
 
         {settings.firmPhone && (
           <div className="flex items-start gap-2">
-            <Phone className="h-5 w-5 mt-0.5 shrink-0" style={{ color: "var(--color-text-secondary)" }} />
-            <a href={`tel:${settings.firmPhone}`} className="text-sm hover:underline" style={{ color: "var(--color-text-secondary)" }}>
+            <Phone className="h-5 w-5 mt-0.5 shrink-0 text-text-secondary" />
+            <a href={`tel:${settings.firmPhone}`} className="text-sm hover:underline text-text-secondary">
               {settings.firmPhone}
             </a>
           </div>
@@ -86,8 +86,8 @@ export const FirmProfileCard = () => {
 
         {settings.firmWebsite && (
           <div className="flex items-start gap-2">
-            <Globe className="h-5 w-5 mt-0.5 shrink-0" style={{ color: "var(--color-text-secondary)" }} />
-            <a href={settings.firmWebsite} target="_blank" rel="noopener noreferrer" className="text-sm hover:underline" style={{ color: "var(--color-text-secondary)" }}>
+            <Globe className="h-5 w-5 mt-0.5 shrink-0 text-text-secondary" />
+            <a href={settings.firmWebsite} target="_blank" rel="noopener noreferrer" className="text-sm hover:underline text-text-secondary">
               {settings.firmWebsite}
             </a>
           </div>
@@ -95,14 +95,14 @@ export const FirmProfileCard = () => {
 
         {settings.firmAddress && (
           <div className="flex items-start gap-2">
-            <MapPin className="h-5 w-5 mt-0.5 shrink-0" style={{ color: "var(--color-text-secondary)" }} />
-            <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>{settings.firmAddress}</p>
+            <MapPin className="h-5 w-5 mt-0.5 shrink-0 text-text-secondary" />
+            <p className="text-sm text-text-secondary">{settings.firmAddress}</p>
           </div>
         )}
 
         {settings.practiceAreas && settings.practiceAreas.length > 0 && (
           <div className="flex items-start gap-2">
-            <Briefcase className="h-5 w-5 mt-0.5 shrink-0" style={{ color: "var(--color-text-secondary)" }} />
+            <Briefcase className="h-5 w-5 mt-0.5 shrink-0 text-text-secondary" />
             <div className="flex flex-wrap gap-2">
               {settings.practiceAreas.map((area) => (
                 <span

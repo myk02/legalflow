@@ -79,7 +79,7 @@ export const UnbilledTimeTab = ({
         <CardContent className="p-2">
           <div className="flex flex-col sm:flex-row gap-2">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4" style={{ color: "var(--color-text-secondary)" }} />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-text-secondary" />
               <Input
                 placeholder="Search time entries..."
                 value={searchQuery}
@@ -115,8 +115,8 @@ export const UnbilledTimeTab = ({
           {filteredEntries.length === 0 ? (
             <div className="p-12 text-center">
               <Clock className="h-12 w-12 mx-auto mb-3" style={{ color: "var(--color-text-secondary)", opacity: 0.5 }} />
-              <p className="font-medium" style={{ color: "var(--color-text-secondary)" }}>No unbilled time entries</p>
-              <p className="text-sm mt-1" style={{ color: "var(--color-text-secondary)" }}>
+              <p className="font-medium text-text-secondary">No unbilled time entries</p>
+              <p className="text-sm mt-1 text-text-secondary">
                 Time entries will appear here once you track billable hours
               </p>
             </div>
@@ -128,7 +128,7 @@ export const UnbilledTimeTab = ({
                   checked={selectedEntries.size === filteredEntries.length && filteredEntries.length > 0}
                   onCheckedChange={selectAll}
                 />
-                <span className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>
+                <span className="text-sm font-semibold text-text-primary">
                   Select All ({selectedEntries.size} of {filteredEntries.length} selected)
                 </span>
               </div>
@@ -152,8 +152,8 @@ export const UnbilledTimeTab = ({
                       onClick={(e) => e.stopPropagation()}
                     />
                     <div className="flex-1 min-w-0 space-y-2">
-                      <p className="font-semibold text-sm sm:text-base" style={{ color: "var(--color-text-primary)" }}>{entry.description}</p>
-                      <div className="flex flex-wrap gap-2 text-xs sm:text-sm" style={{ color: "var(--color-text-secondary)" }}>
+                      <p className="font-semibold text-sm sm:text-base text-text-primary">{entry.description}</p>
+                      <div className="flex flex-wrap gap-2 text-xs sm:text-sm text-text-secondary">
                         <div className="flex items-center gap-1.5">
                           <Briefcase className="h-3.5 w-3.5" />
                           <span>{getMatterTitle(entry.matterId)}</span>
@@ -165,10 +165,10 @@ export const UnbilledTimeTab = ({
                       </div>
                     </div>
                     <div className="text-right flex-shrink-0">
-                      <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>
+                      <p className="text-sm text-text-secondary">
                         {(entry.duration / 60).toFixed(1)}h @ KES {entry.billableRate.toLocaleString()}
                       </p>
-                      <p className="font-bold text-base" style={{ color: "var(--color-text-primary)" }}>KES {amount.toLocaleString()}</p>
+                      <p className="font-bold text-base text-text-primary">KES {amount.toLocaleString()}</p>
                     </div>
                   </div>
                 );

@@ -127,7 +127,7 @@ const InviteAcceptPage = () => {
       <div className="flex items-center justify-center min-h-screen bg-[var(--color-bg)]">
         <Card className="max-w-md w-full">
           <CardHeader className="text-center">
-            <LogIn className="h-12 w-12 mx-auto mb-4" style={{ color: "var(--color-accent)" }} />
+            <LogIn className="h-12 w-12 mx-auto mb-4 text-accent" />
             <CardTitle>Sign In to Accept Invitation</CardTitle>
             <CardDescription>
               You have been invited to join a firm as <strong>{inviteInfo.email}</strong> with the role of <strong>{inviteInfo.role}</strong>.
@@ -150,7 +150,7 @@ const InviteAcceptPage = () => {
     <div className="flex items-center justify-center min-h-screen bg-[var(--color-bg)]">
       <Card className="max-w-md w-full">
         <CardHeader className="text-center">
-          <CheckCircle2 className="h-12 w-12 mx-auto mb-4" style={{ color: "var(--color-accent)" }} />
+          <CheckCircle2 className="h-12 w-12 mx-auto mb-4 text-accent" />
           <CardTitle>Accept Invitation</CardTitle>
           <CardDescription>
             You have been invited to join the firm as <strong>{inviteInfo.email}</strong> with the role of <strong>{inviteInfo.role}</strong>.

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Integrations — Gmail (Clerk) + client email workspace with AI drafts.
  */
 
@@ -113,8 +113,8 @@ export const IntegrationsSection = () => {
           <div className="flex items-center gap-3">
             <div className="icon-box"><Mail className="h-5 w-5" /></div>
             <div>
-              <h3 className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Gmail</h3>
-              <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>Send client emails from your Google account.</p>
+              <h3 className="text-sm font-semibold text-text-primary">Gmail</h3>
+              <p className="text-xs mt-0.5 text-text-secondary">Send client emails from your Google account.</p>
             </div>
           </div>
           {gmailLoading ? (
@@ -131,14 +131,14 @@ export const IntegrationsSection = () => {
               <tr className="border-b border-[var(--color-border)] last:border-b-0">
                 <td className="py-3 px-4">
                   {gmailLoading ? (
-                    <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>Checking Gmail connection…</p>
+                    <p className="text-sm text-text-secondary">Checking Gmail connection…</p>
                   ) : gmailConnected ? (
                     <div className="flex items-center justify-between gap-3">
                       <div>
-                        <p className="text-sm font-medium" style={{ color: "var(--color-text-primary)" }}>Sending as</p>
-                        <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>{gmailUser}</p>
+                        <p className="text-sm font-medium text-text-primary">Sending as</p>
+                        <p className="text-sm text-text-secondary">{gmailUser}</p>
                         {gmailStatus?.viaClerk && (
-                          <p className="text-xs mt-1 flex items-center gap-1" style={{ color: "var(--color-text-secondary)" }}>
+                          <p className="text-xs mt-1 flex items-center gap-1 text-text-secondary">
                             <Shield className="h-3 w-3" />Linked via your Clerk Google sign-in
                           </p>
                         )}
@@ -187,17 +187,17 @@ export const IntegrationsSection = () => {
                       </Alert>
                       {hasGoogleLinked ? (
                         <div className="rounded-lg border p-3 space-y-3">
-                          <p className="text-sm font-medium flex items-center gap-3" style={{ color: "var(--color-text-primary)" }}>
-                            <Link2 className="h-4 w-4" style={{ color: "var(--color-text-secondary)" }} />Google account on your profile
+                          <p className="text-sm font-medium flex items-center gap-3 text-text-primary">
+                            <Link2 className="h-4 w-4 text-text-secondary" />Google account on your profile
                           </p>
-                          <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>{googleEmail}</p>
+                          <p className="text-sm text-text-secondary">{googleEmail}</p>
                           <Button onClick={handleConnectClerk} disabled={isConnecting || isReauthorizing}>
                             {isConnecting ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" />Connecting…</> : "Connect Gmail"}
                           </Button>
                         </div>
                       ) : (
                         <div className="rounded-lg border border-dashed p-3 space-y-3">
-                          <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>Link Google (with permission to send email), then connect Gmail.</p>
+                          <p className="text-sm text-text-secondary">Link Google (with permission to send email), then connect Gmail.</p>
                           <Button onClick={handleLinkGoogleAccount} disabled={isReauthorizing || isConnecting}>
                             {isReauthorizing ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" />Opening Google…</> : "Link Google account"}
                           </Button>
@@ -269,7 +269,7 @@ function AppPasswordFallback() {
   return (
     <div className="legal-panel legal-panel--static overflow-hidden">
       <div className="legal-panel-body">
-        <p className="text-xs mb-3" style={{ color: "var(--color-text-secondary)" }}>Use a Google App Password only if Clerk Google connection is not available.</p>
+        <p className="text-xs mb-3 text-text-secondary">Use a Google App Password only if Clerk Google connection is not available.</p>
         <div className="space-y-3">
           <input type="email" placeholder="Gmail address" value={email} onChange={(e) => setEmail(e.target.value)} className="flex h-10 w-full rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-sm" />
           <input type="password" placeholder="16-character app password" value={password} onChange={(e) => setPassword(e.target.value)} className="flex h-10 w-full rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-sm" />

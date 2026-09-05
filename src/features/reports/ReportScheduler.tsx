@@ -88,11 +88,11 @@ export function ReportScheduler() {
       <LegalPageShell
         className="legal-emerald"
         title="Schedule report"
-        description="Loading…"
+        description="Loading..."
         icon={Calendar}
         back={{ label: "Reports", href: "/reports/library" }}
       >
-        <p style={{ color: "var(--color-text-secondary)" }}>Loading…</p>
+        <p className="text-text-secondary">Loading...</p>
       </LegalPageShell>
     );
   }

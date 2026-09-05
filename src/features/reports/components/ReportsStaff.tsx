@@ -11,7 +11,7 @@ export function ReportsStaff() {
     if (!metrics) {
         return (
             <div className="flex h-[400px] items-center justify-center">
-                <Loader2 className="h-8 w-8 animate-spin" style={{ color: "var(--color-text-secondary)" }} />
+                <Loader2 className="h-8 w-8 animate-spin text-text-secondary" />
             </div>
         );
     }
@@ -26,10 +26,10 @@ export function ReportsStaff() {
                     <table className="w-full text-sm text-left">
                         <thead style={{ backgroundColor: "var(--color-bg)" }}>
                             <tr>
-                                <th className="h-12 px-4 font-medium align-middle" style={{ color: "var(--color-text-secondary)" }}>Attorney</th>
-                                <th className="h-12 px-4 font-medium align-middle text-right" style={{ color: "var(--color-text-secondary)" }}>Billable Hours</th>
-                                <th className="h-12 px-4 font-medium align-middle text-right" style={{ color: "var(--color-text-secondary)" }}>Billable Value</th>
-                                <th className="h-12 px-4 font-medium align-middle text-right" style={{ color: "var(--color-text-secondary)" }}>Efficiency</th>
+                                <th className="h-12 px-4 font-medium align-middle text-text-secondary">Attorney</th>
+                                <th className="h-12 px-4 font-medium align-middle text-right text-text-secondary">Billable Hours</th>
+                                <th className="h-12 px-4 font-medium align-middle text-right text-text-secondary">Billable Value</th>
+                                <th className="h-12 px-4 font-medium align-middle text-right text-text-secondary">Efficiency</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -41,23 +41,23 @@ export function ReportsStaff() {
                                                 <AvatarImage src={`https://api.dicebear.com/7.x/initials/svg?seed=${attorney.name}`} />
                                                 <AvatarFallback><User className="h-4 w-4" /></AvatarFallback>
                                             </Avatar>
-                                            <span className="font-medium" style={{ color: "var(--color-text-primary)" }}>{attorney.name}</span>
+                                            <span className="font-medium text-text-primary">{attorney.name}</span>
                                         </div>
                                     </td>
-                                    <td className="p-2 align-middle text-right font-medium" style={{ color: "var(--color-text-primary)" }}>
+                                    <td className="p-2 align-middle text-right font-medium text-text-primary">
                                         {attorney.hours.toFixed(1)}
                                     </td>
-                                    <td className="p-2 align-middle text-right" style={{ color: "var(--color-text-primary)" }}>
+                                    <td className="p-2 align-middle text-right text-text-primary">
                                         KES {attorney.value.toLocaleString()}
                                     </td>
-                                    <td className="p-2 align-middle text-right" style={{ color: "var(--color-text-secondary)" }}>
+                                    <td className="p-2 align-middle text-right text-text-secondary">
                                         N/A
                                     </td>
                                 </tr>
                             ))}
                             {metrics.length === 0 && (
                                 <tr>
-                                    <td colSpan={4} className="p-2 text-center" style={{ color: "var(--color-text-secondary)" }}>
+                                    <td colSpan={4} className="p-2 text-center text-text-secondary">
                                         No data available
                                     </td>
                                 </tr>

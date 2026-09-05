@@ -2,6 +2,7 @@ import { v } from "convex/values";
 import { mutation, query } from "./_generated/server";
 import { api, internal } from "./_generated/api";
 import { requireStaff, requireActiveStaff, getAuthUserId } from "./auth";
+import { canAccessUser } from "./lib/firmScope";
 import { auditServerEvent } from "./lib/serverAudit";
 import { emailConfig } from "./email/config";
 
@@ -29,26 +30,28 @@ export const recordPayment = mutation({
     },
     handler: async (ctx, args) => {
         await requireActiveStaff(ctx);
-        const identity = await ctx.auth.getUserIdentity();
-        const userId = identity?.subject || "system";
+        // requireActiveStaff guarantees an authenticated staff identity —
+        // no "system" fallback: unattributed money movement must fail loudly.
+        const userId = await getAuthUserId(ctx);
+        if (!userId) throw new Error("Unauthorized");
 
-        // Ownership guard: only record payments against invoices you own.
+        // Ownership guard: only record payments against invoices in your firm.
         if (args.invoiceId) {
             const invoice = await ctx.db.get(args.invoiceId);
             if (!invoice) {
                 throw new Error("Invoice not found");
             }
-            if (invoice.userId !== userId) {
+            if (!(await canAccessUser(ctx, userId, invoice.userId))) {
                 throw new Error("Not authorized to record a payment on this invoice");
             }
         }
 
-        // Ownership guard: client must belong to the caller.
+        // Ownership guard: client must belong to the caller's firm.
         const client = await ctx.db.get(args.clientId);
         if (!client) {
             throw new Error("Client not found");
         }
-        if (client.userId !== userId) {
+        if (!(await canAccessUser(ctx, userId, client.userId))) {
             throw new Error("Not authorized to record a payment for this client");
         }
 

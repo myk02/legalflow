@@ -1,5 +1,6 @@
-﻿import { useState, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { Card, CardContent } from "@/components/ui/card";
+import { EmptyState } from "@/components/primitives";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -169,9 +170,9 @@ export const InvoicesTab = ({
             <div className="flex items-start gap-2">
               <AlertCircle className="h-5 w-5 mt-0.5 text-amber-500 shrink-0" />
               <div className="flex-1">
-                <p className="font-medium" style={{ color: "var(--color-text-primary)" }}>No payment methods configured</p>
-                <p className="text-sm mt-1" style={{ color: "var(--color-text-secondary)" }}>
-                  Set up payment methods in <a href="/settings/subscription" className="underline" style={{ color: "var(--color-accent)" }}>Settings ? Subscription & billing</a> so clients can see payment instructions on invoices.
+                <p className="font-medium text-text-primary">No payment methods configured</p>
+                <p className="text-sm mt-1 text-text-secondary">
+                  Set up payment methods in <a href="/settings/subscription" className="underline text-accent">Settings ? Subscription & billing</a> so clients can see payment instructions on invoices.
                 </p>
               </div>
             </div>
@@ -199,7 +200,7 @@ export const InvoicesTab = ({
           )}
           <div className="flex flex-col sm:flex-row gap-2">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4" style={{ color: "var(--color-text-secondary)" }} />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-text-secondary" />
               <Input
                 placeholder="Search invoices..."
                 value={searchQuery}
@@ -228,14 +229,16 @@ export const InvoicesTab = ({
       <div className="space-y-2">
         {sortedInvoices.length === 0 ? (
           <Card className="legal-panel legal-panel--static">
-            <CardContent className="p-12 text-center">
-              <FileText className="h-12 w-12 mx-auto mb-3" style={{ color: "var(--color-text-secondary)", opacity: 0.5 }} />
-              <p className="font-medium" style={{ color: "var(--color-text-secondary)" }}>No invoices found</p>
-              <p className="text-sm mt-1" style={{ color: "var(--color-text-secondary)" }}>
-                {searchQuery || statusFilter !== "all" 
-                  ? "Try adjusting your filters"
-                  : "Create your first invoice from unbilled time"}
-              </p>
+            <CardContent className="p-6">
+              <EmptyState
+                icon={FileText}
+                title="No invoices found"
+                description={
+                  searchQuery || statusFilter !== "all"
+                    ? "Try adjusting your filters"
+                    : "Create your first invoice from unbilled time"
+                }
+              />
             </CardContent>
           </Card>
         ) : (
@@ -274,17 +277,17 @@ export const InvoicesTab = ({
                     <div className="flex-1 space-y-2">
                       {/* Invoice Number and Status */}
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h3 className="font-bold text-lg" style={{ color: "var(--color-text-primary)" }}>{invoice.invoiceNumber}</h3>
+                        <h3 className="font-bold text-lg text-text-primary">{invoice.invoiceNumber}</h3>
                         <Badge style={{ backgroundColor: colors.bg, color: colors.text, fontWeight: 600 }}>
                           {invoice.status.toUpperCase()}
                         </Badge>
                       </div>
 
                       {/* Client and Date Info */}
-                      <div className="flex flex-wrap gap-2 text-sm" style={{ color: "var(--color-text-secondary)" }}>
+                      <div className="flex flex-wrap gap-2 text-sm text-text-secondary">
                         <div className="flex items-center gap-2">
                           <DollarSign className="h-4 w-4" />
-                          <span className="font-medium" style={{ color: "var(--color-text-primary)" }}>
+                          <span className="font-medium text-text-primary">
                             {getClientName(invoice.clientId)}
                           </span>
                         </div>
@@ -302,8 +305,8 @@ export const InvoicesTab = ({
                     {/* Amount and Actions */}
                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2">
                       <div className="text-left sm:text-right">
-                        <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>Amount</p>
-                        <p className="text-2xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+                        <p className="text-sm text-text-secondary">Amount</p>
+                        <p className="text-2xl font-bold text-text-primary">
                           KES {invoice.total.toLocaleString()}
                         </p>
                       </div>
@@ -374,8 +377,8 @@ export const InvoicesTab = ({
           {hasNoPaymentMethods ? (
             <div className="py-4 text-center">
               <CreditCard className="h-10 w-10 mx-auto mb-3" style={{ color: "var(--color-text-secondary)", opacity: 0.5 }} />
-              <p className="font-medium" style={{ color: "var(--color-text-primary)" }}>No payment methods set up</p>
-              <p className="text-sm mt-1 mb-4" style={{ color: "var(--color-text-secondary)" }}>
+              <p className="font-medium text-text-primary">No payment methods set up</p>
+              <p className="text-sm mt-1 mb-4 text-text-secondary">
                 Configure payment methods in Settings first.
               </p>
               <Button asChild>
@@ -394,15 +397,15 @@ export const InvoicesTab = ({
                     checked={selectedPaymentMethodIds.includes(method._id)}
                     onCheckedChange={() => togglePaymentMethod(method._id)}
                   />
-                  <div className="h-9 w-9 rounded-lg bg-[var(--color-bg)] flex items-center justify-center shrink-0" style={{ color: "var(--color-text-secondary)" }}>
+                  <div className="h-9 w-9 rounded-lg bg-[var(--color-bg)] flex items-center justify-center shrink-0 text-text-secondary">
                     {getMethodIcon(method.type ?? "")}
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <p className="font-medium text-sm" style={{ color: "var(--color-text-primary)" }}>{method.displayName ?? ""}</p>
+                      <p className="font-medium text-sm text-text-primary">{method.displayName ?? ""}</p>
                       {method.isDefault && <Badge variant="secondary" className="text-xs">Default</Badge>}
                     </div>
-                    <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>
+                    <p className="text-xs mt-0.5 text-text-secondary">
                       {method.details && method.details.length > 0 && method.details[0].value}
                       {method.details && method.details.length > 1 && ` · ${method.details.length - 1} more`}
                     </p>

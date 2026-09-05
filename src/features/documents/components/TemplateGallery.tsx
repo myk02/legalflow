@@ -230,11 +230,11 @@ export const TemplateGallery = ({
           <div className="flex flex-col gap-4">
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle className="text-xl font-black tracking-tight flex items-center gap-2" style={{ color: "var(--color-text-primary)" }}>
-                  <Sparkles className="h-5 w-5" style={{ color: "var(--color-accent)" }} />
+                <CardTitle className="text-xl font-black tracking-tight flex items-center gap-2 text-text-primary">
+                  <Sparkles className="h-5 w-5 text-accent" />
                   Gallery
                 </CardTitle>
-                <CardDescription className="text-xs font-medium" style={{ color: "var(--color-text-secondary)" }}>
+                <CardDescription className="text-xs font-medium text-text-secondary">
                   {filteredTemplates.length} professional legal assets available.
                 </CardDescription>
               </div>
@@ -404,7 +404,7 @@ export const TemplateGallery = ({
                       >
                         <div className="text-[9px] leading-relaxed text-gray-700 font-serif line-clamp-[10] whitespace-pre-wrap opacity-80">
                           {template.templateContent?.slice(0, 350)}
-                          {(template.templateContent?.length || 0) > 350 ? "…" : ""}
+                          {(template.templateContent?.length || 0) > 350 ? "..." : ""}
                         </div>
                       </div>
                     </div>
@@ -418,7 +418,7 @@ export const TemplateGallery = ({
                           <Icon className="h-4 w-4" style={{ color: template.color || "var(--color-accent)" }} />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <CardTitle className="text-sm font-bold leading-tight line-clamp-1 group-hover:text-accent transition-colors" style={{ color: "var(--color-text-primary)" }}>
+                          <CardTitle className="text-sm font-bold leading-tight line-clamp-1 group-hover:text-accent transition-colors text-text-primary">
                             {template.name}
                           </CardTitle>
                           <p className="text-[10px] leading-tight mt-0.5 text-gray-500 line-clamp-1">
@@ -508,11 +508,11 @@ export const TemplateGallery = ({
             </DialogTitle>
             <DialogDescription className="flex items-center gap-2 text-xs">
               <span>{previewTemplate?.practiceArea}</span>
-              <span>•</span>
+              <span>Â·</span>
               <span>{previewTemplate?.category}</span>
               {previewTemplate?.estimatedTime && (
                 <>
-                  <span>•</span>
+                  <span>Â·</span>
                   <span>{previewTemplate.estimatedTime} min</span>
                 </>
               )}
@@ -555,7 +555,7 @@ export const TemplateGallery = ({
                 </div>
               )}
 
-              {/* Full Template Preview — styled as a real legal document */}
+              {/* Full Template Preview â€” styled as a real legal document */}
               <div>
                 <h4 className="text-xs font-semibold uppercase tracking-widest text-gray-500 mb-3">
                   Full Document Preview

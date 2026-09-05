@@ -66,7 +66,7 @@ export function PracticeGuide() {
       <header className="legal-panel-header flex-col items-start gap-1 sm:flex-row sm:items-center">
         <div>
           <h2 className="legal-panel-title">Explore your practice</h2>
-          <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>
+          <p className="text-xs mt-0.5 text-text-secondary">
             Jump to any area of LegalSuite — same sections as the sidebar
           </p>
         </div>

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Payment Methods Configuration Section
  * Flexible system supporting any payment type with custom key-value detail fields
  */
@@ -317,8 +317,8 @@ export const PaymentMethodsSection = () => {
       <div className="legal-panel legal-panel--static overflow-hidden">
         <div className="legal-panel-header">
           <div>
-            <h3 className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Payment methods</h3>
-            <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>Payment instructions shown on client invoices.</p>
+            <h3 className="text-sm font-semibold text-text-primary">Payment methods</h3>
+            <p className="text-xs mt-0.5 text-text-secondary">Payment instructions shown on client invoices.</p>
           </div>
           <Button onClick={() => { resetForm(); handleTypeChange("bank_transfer"); setDialogOpen(true); }} size="sm">
             <Plus className="h-4 w-4 mr-2" />Add method
@@ -328,10 +328,10 @@ export const PaymentMethodsSection = () => {
           {!paymentMethods || paymentMethods.length === 0 ? (
             <div className="text-center py-10 rounded-lg border border-dashed">
               <div className="h-12 w-12 rounded-full bg-[var(--color-bg)] flex items-center justify-center mx-auto mb-3">
-                <CreditCard className="h-6 w-6" style={{ color: "var(--color-text-secondary)" }} />
+                <CreditCard className="h-6 w-6 text-text-secondary" />
               </div>
-              <p className="text-sm font-medium" style={{ color: "var(--color-text-primary)" }}>No payment methods yet</p>
-              <p className="text-xs mt-1" style={{ color: "var(--color-text-secondary)" }}>Add payment instructions for client invoices.</p>
+              <p className="text-sm font-medium text-text-primary">No payment methods yet</p>
+              <p className="text-xs mt-1 text-text-secondary">Add payment instructions for client invoices.</p>
             </div>
           ) : (
             <table className="w-full">
@@ -348,10 +348,10 @@ export const PaymentMethodsSection = () => {
                         </div>
                         <div>
                           <div className="flex items-center gap-3">
-                            <p className="font-medium text-sm" style={{ color: "var(--color-text-primary)" }}>{method.displayName}</p>
+                            <p className="font-medium text-sm text-text-primary">{method.displayName}</p>
                             {method.isDefault && <Badge variant="secondary" className="font-normal">Default</Badge>}
                           </div>
-                          <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>
+                          <p className="text-xs mt-0.5 text-text-secondary">
                             {getMethodLabel(method.type)}
                             {method.details && method.details.length > 0 && ` · ${getDetailSummary(method.details)}`}
                           </p>
@@ -402,7 +402,7 @@ export const PaymentMethodsSection = () => {
                     onClick={() => handleTypeChange(type.id)}
                   >
                     <div style={{ color: type.color }}>{type.icon}</div>
-                    <span className="text-xs font-medium" style={{ color: "var(--color-text-primary)" }}>{type.label}</span>
+                    <span className="text-xs font-medium text-text-primary">{type.label}</span>
                   </button>
                 ))}
               </div>

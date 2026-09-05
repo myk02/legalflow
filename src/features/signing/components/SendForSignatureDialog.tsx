@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from "@/components/ui/dialog";
+import { AppDialog, AppButton } from "@/components/primitives";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -10,8 +10,8 @@ import type { Doc } from "@convex/_generated/dataModel";
 import { Search } from "lucide-react";
 
 interface Props {
-  isOpen: boolean;
-  onClose: () => void;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
   documents: Doc<"documents">[];
   generatedDocuments?: Doc<"generatedDocuments">[];
   matters: Doc<"matters">[];
@@ -28,7 +28,7 @@ interface Props {
   }) => void | Promise<void>;
 }
 
-export const SendForSignatureDialog = ({ isOpen, onClose, documents, generatedDocuments = [], matters, clients, onSubmit }: Props) => {
+export const SendForSignatureDialog = ({ open, onOpenChange, documents, generatedDocuments = [], matters, clients, onSubmit }: Props) => {
   const [step, setStep] = useState<"document" | "recipient" | "review">("document");
   const [selectedDocId, setSelectedDocId] = useState<string>("");
   const [selectedKind, setSelectedKind] = useState<"documents" | "generated">("documents");
@@ -98,15 +98,35 @@ export const SendForSignatureDialog = ({ isOpen, onClose, documents, generatedDo
     }
   };
 
+  const handleOpenChange = (next: boolean) => {
+    if (!next) reset();
+    onOpenChange(next);
+  };
+
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => { if (!open) { reset(); onClose(); } }}>
-      <DialogContent className="max-w-lg">
-        <DialogHeader>
-          <DialogTitle>Send for Signature</DialogTitle>
-          <DialogDescription>
-            Choose a document and recipient for electronic signature.
-          </DialogDescription>
-        </DialogHeader>
+    <AppDialog
+      open={open}
+      onOpenChange={handleOpenChange}
+      title="Send for Signature"
+      description="Choose a document and recipient for electronic signature."
+      wide
+      footer={
+        step === "recipient" ? (
+          <>
+            <Button variant="outline" onClick={() => setStep("document")}>Back</Button>
+            <AppButton
+              onClick={handleSubmit}
+              disabled={!recipientName || !recipientEmail}
+              loading={submitting}
+            >
+              {submitting ? "Sending..." : "Send for Signature"}
+            </AppButton>
+          </>
+        ) : step === "document" ? (
+          <Button variant="outline" onClick={() => handleOpenChange(false)}>Cancel</Button>
+        ) : null
+      }
+    >
 
         {step === "document" && (
           <div className="space-y-3">
@@ -221,25 +241,6 @@ export const SendForSignatureDialog = ({ isOpen, onClose, documents, generatedDo
             </div>
           </div>
         )}
-
-        <DialogFooter className="flex justify-between">
-          {step === "recipient" ? (
-            <>
-              <Button variant="outline" onClick={() => setStep("document")}>Back</Button>
-              <Button
-                onClick={handleSubmit}
-                disabled={!recipientName || !recipientEmail || submitting}
-              >
-                {submitting ? "Sending..." : "Send for Signature"}
-              </Button>
-            </>
-          ) : step === "document" ? (
-            <DialogClose asChild>
-              <Button variant="outline">Cancel</Button>
-            </DialogClose>
-          ) : null}
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    </AppDialog>
   );
 };
