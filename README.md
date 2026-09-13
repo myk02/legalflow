@@ -1,6 +1,13 @@
 # LegalFlow — Legal Practice Management Platform
 
+[![Live app](https://img.shields.io/badge/live-law--ten--iota.vercel.app-brightgreen)](https://law-ten-iota.vercel.app)
+![React](https://img.shields.io/badge/react-18-blue)
+![Convex](https://img.shields.io/badge/backend-convex-orange)
+![M-Pesa](https://img.shields.io/badge/payments-M--Pesa-green)
+
 A full-featured, modern legal practice management SaaS for law firms to manage cases, clients, billing, documents, scheduling, communications, reporting, and compliance — all from a single real-time web application.
+
+**Live:** [law-ten-iota.vercel.app](https://law-ten-iota.vercel.app)
 
 ## Tech Stack
 
@@ -112,3 +119,7 @@ Server-side variables go in Convex dashboard > Environment Variables.
 **Frontend:** Connect repo to Vercel, add `VITE_*` env vars, deploy.
 
 **Backend:** `npx convex deploy -y`
+
+---
+
+Built by [Mike Waitindi](https://mikeships.vercel.app).
