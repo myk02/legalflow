@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, Suspense } from "react";
+﻿import { useState, useEffect, Suspense, lazy } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@clerk/clerk-react";
 import { useQuery, useMutation } from "convex/react";
@@ -15,7 +15,8 @@ import {
 } from "./layout/navData";
 import LoadingSpinner from "./LoadingSpinner";
 import RouteErrorBoundary from "@/components/RouteErrorBoundary";
-import VoiceAssistant from "@/components/ui/voice-assistant";
+// 350-line voice assistant ships in its own chunk — only loaded with the shell.
+const VoiceAssistant = lazy(() => import("@/components/ui/voice-assistant"));
 
 const EnhancedLayout = () => {
   const location = useLocation();
@@ -185,7 +186,9 @@ const EnhancedLayout = () => {
         <MobileNav items={mobileSidebarContent} allItems={mobileSidebarContent} />
       </div>
 
-      <VoiceAssistant />
+      <Suspense fallback={null}>
+        <VoiceAssistant />
+      </Suspense>
     </div>
   );
 };

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Subscription & Billing Settings Section
  * Manages user's LegalFlow subscription, Paystack payments, and billing history
  */
@@ -13,7 +13,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { SettingsSectionLayout } from "./SettingsSectionLayout";
-import { PaymentMethodsSection } from "./PaymentMethodsSection";
 import { useToast } from "@/hooks/use-toast";
 import { usePaystackCheckout, type SubscriptionPlan, type PaymentMethod } from "@/hooks/usePaystackCheckout";
 import {
@@ -125,8 +124,8 @@ export const SubscriptionSettingsSection = () => {
       <div className="legal-panel legal-panel--static overflow-hidden">
         <div className="legal-panel-header">
           <div>
-            <h3 className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Current plan</h3>
-            <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>
+            <h3 className="text-sm font-semibold text-text-primary">Current plan</h3>
+            <p className="text-xs mt-0.5 text-text-secondary">
               {isSubscribed
                 ? cancelAtPeriodEnd
                   ? "Cancelled — access until period end"
@@ -216,34 +215,34 @@ export const SubscriptionSettingsSection = () => {
       {/* Billing Summary */}
       <div className="legal-panel legal-panel--static overflow-hidden">
         <div className="legal-panel-header">
-          <h3 className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Billing summary</h3>
+          <h3 className="text-sm font-semibold text-text-primary">Billing summary</h3>
         </div>
         <div className="legal-panel-body pt-0">
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="rounded-lg border border-[var(--color-border)] p-3">
               <div className="flex items-center gap-3 mb-2">
-                <CreditCard className="h-4 w-4" style={{ color: "var(--color-accent)" }} />
-                <p className="text-xs font-medium uppercase tracking-wide" style={{ color: "var(--color-text-secondary)" }}>Total paid</p>
+                <CreditCard className="h-4 w-4 text-accent" />
+                <p className="text-xs font-medium uppercase tracking-wide text-text-secondary">Total paid</p>
               </div>
-              <p className="text-2xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+              <p className="text-2xl font-bold text-text-primary">
                 KES {totalPaid.toLocaleString()}
               </p>
             </div>
             <div className="rounded-lg border border-[var(--color-border)] p-3">
               <div className="flex items-center gap-3 mb-2">
                 <AlertCircle className="h-4 w-4" style={{ color: "var(--color-warning)" }} />
-                <p className="text-xs font-medium uppercase tracking-wide" style={{ color: "var(--color-text-secondary)" }}>Outstanding</p>
+                <p className="text-xs font-medium uppercase tracking-wide text-text-secondary">Outstanding</p>
               </div>
-              <p className="text-2xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+              <p className="text-2xl font-bold text-text-primary">
                 KES {totalOutstanding.toLocaleString()}
               </p>
             </div>
             <div className="rounded-lg border border-[var(--color-border)] p-3">
               <div className="flex items-center gap-3 mb-2">
                 <Download className="h-4 w-4" style={{ color: "var(--color-success)" }} />
-                <p className="text-xs font-medium uppercase tracking-wide" style={{ color: "var(--color-text-secondary)" }}>Invoices</p>
+                <p className="text-xs font-medium uppercase tracking-wide text-text-secondary">Invoices</p>
               </div>
-              <p className="text-2xl font-bold" style={{ color: "var(--color-text-primary)" }}>
+              <p className="text-2xl font-bold text-text-primary">
                 {invoices?.length ?? 0}
               </p>
             </div>
@@ -276,7 +275,7 @@ export const SubscriptionSettingsSection = () => {
                   }`}
                 >
                   <div className="mb-1 flex items-center justify-between">
-                    <span className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>
+                    <span className="text-sm font-semibold text-text-primary">
                       {option.label}
                     </span>
                     {selectedPlan === option.id && (
@@ -284,14 +283,14 @@ export const SubscriptionSettingsSection = () => {
                     )}
                   </div>
                   <div className="flex items-baseline gap-1">
-                    <span className="text-lg font-bold" style={{ color: "var(--color-text-primary)" }}>
+                    <span className="text-lg font-bold text-text-primary">
                       {option.price}
                     </span>
-                    <span className="text-xs" style={{ color: "var(--color-text-secondary)" }}>
+                    <span className="text-xs text-text-secondary">
                       {option.period}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs" style={{ color: "var(--color-text-secondary)" }}>
+                  <p className="mt-1 text-xs text-text-secondary">
                     {option.note}
                   </p>
                 </button>
@@ -353,7 +352,7 @@ export const SubscriptionSettingsSection = () => {
             </Button>
 
             {!isProcessing && (
-              <p className="text-center text-xs" style={{ color: "var(--color-text-secondary)" }}>
+              <p className="text-center text-xs text-text-secondary">
                 {selectedMethod === "mpesa"
                   ? "You'll enter your Safaricom number and approve the prompt on your phone."
                   : "Secure checkout via Paystack. Card subscriptions renew automatically."}
@@ -361,7 +360,7 @@ export const SubscriptionSettingsSection = () => {
             )}
 
             {!isProcessing && (
-              <div className="flex items-center justify-center gap-3 text-sm" style={{ color: "var(--color-text-secondary)" }}>
+              <div className="flex items-center justify-center gap-3 text-sm text-text-secondary">
                 <Lock className="h-3.5 w-3.5" />
                 <span>Secure checkout via Paystack</span>
               </div>
@@ -410,7 +409,9 @@ export const SubscriptionSettingsSection = () => {
         </AlertDialogContent>
       </AlertDialog>
 
-      <PaymentMethodsSection />
+      <p className="text-sm text-muted-foreground">
+        Accepted client payment methods (bank transfer, M-Pesa, cards) are managed under Settings → Billing.
+      </p>
     </SettingsSectionLayout>
   );
 };

@@ -45,10 +45,10 @@ export const AppointmentListView = ({ events, onSelectEvent }: AppointmentListVi
   return (
     <div className="legal-panel legal-panel--static legal-list-panel">
       <div className="flex items-center justify-between border-b px-3 py-2" style={{ borderColor: "var(--color-border)" }}>
-        <h3 className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>
+        <h3 className="text-sm font-semibold text-text-primary">
           Upcoming appointments
         </h3>
-        <span className="text-xs tabular-nums" style={{ color: "var(--color-text-secondary)" }}>
+        <span className="text-xs tabular-nums text-text-secondary">
           {upcoming.length} shown
         </span>
       </div>
@@ -93,7 +93,7 @@ export const AppointmentListView = ({ events, onSelectEvent }: AppointmentListVi
                           </div>
 
                           {/* Time */}
-                          <div className="flex items-center gap-1.5 text-xs" style={{ color: "var(--color-text-secondary)" }}>
+                          <div className="flex items-center gap-1.5 text-xs text-text-secondary">
                             <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden />
                             {event.start.toLocaleTimeString([], { hour: "numeric", minute: "2-digit", hour12: true })}
                             {" – "}
@@ -102,16 +102,16 @@ export const AppointmentListView = ({ events, onSelectEvent }: AppointmentListVi
 
                           {/* Client / matter / location */}
                           {(event.resource?.clientName || event.resource?.matterTitle || event.resource?.location) && (
-                            <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs" style={{ color: "var(--color-text-secondary)" }}>
+                            <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-text-secondary">
                               {event.resource?.clientName && (
                                 <span className="inline-flex min-w-0 items-center gap-1">
-                                  <User className="h-3 w-3 shrink-0" style={{ color: "var(--color-accent)" }} aria-hidden />
+                                  <User className="h-3 w-3 shrink-0 text-accent" aria-hidden />
                                   <span className="truncate">{event.resource.clientName}</span>
                                 </span>
                               )}
                               {event.resource?.matterTitle && (
                                 <span className="inline-flex min-w-0 items-center gap-1">
-                                  <Briefcase className="h-3 w-3 shrink-0" style={{ color: "var(--color-accent)" }} aria-hidden />
+                                  <Briefcase className="h-3 w-3 shrink-0 text-accent" aria-hidden />
                                   <span className="truncate">{event.resource.matterTitle}</span>
                                 </span>
                               )}
@@ -124,7 +124,7 @@ export const AppointmentListView = ({ events, onSelectEvent }: AppointmentListVi
                             </div>
                           )}
                         </div>
-                        <ChevronRight className="mt-1 h-4 w-4 shrink-0" style={{ color: "var(--color-text-secondary)" }} aria-hidden />
+                        <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-text-secondary" aria-hidden />
                       </button>
                     </li>
                   );

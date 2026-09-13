@@ -3,6 +3,13 @@ import { mutation, query } from "./_generated/server";
 import { Id } from "./_generated/dataModel";
 import { requireStaff } from "./auth";
 
+/**
+ * Manual comms-log form API (session-derived `sentBy`).
+ * Canonical reads + system writes live in communications.ts;
+ * this module stays for the client-detail log form (different writer
+ * contract: no caller-supplied sentBy). Do not add a third writer.
+ */
+
 export const create = mutation({
     args: {
         clientId: v.optional(v.id("clients")),

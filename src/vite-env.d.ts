@@ -4,10 +4,9 @@
 interface ImportMetaEnv {
   readonly VITE_CLERK_PUBLISHABLE_KEY?: string;
   readonly VITE_CONVEX_URL?: string;
-  readonly VITE_EXA_API_KEY?: string;
-  readonly VITE_GOOGLE_CLIENT_ID?: string;
   readonly VITE_APP_VERSION?: string;
   readonly VITE_GIT_SHA?: string;
+  readonly VITE_RUNTIME_ENV?: string;
 }
 
 interface ImportMeta {

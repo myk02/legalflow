@@ -20,8 +20,8 @@ export const AppearanceSection = () => {
       <div className="legal-panel legal-panel--static overflow-hidden">
         <div className="legal-panel-header">
           <div>
-            <h3 className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Theme</h3>
-            <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>Select a theme for the interface.</p>
+            <h3 className="text-sm font-semibold text-text-primary">Theme</h3>
+            <p className="text-xs mt-0.5 text-text-secondary">Select a theme for the interface.</p>
           </div>
         </div>
         <div className="legal-panel-body pt-0">
@@ -47,8 +47,8 @@ export const AppearanceSection = () => {
                           <Icon className={cn("h-5 w-5", isActive ? "text-[var(--color-accent)]" : "text-[var(--color-text-secondary)]")} />
                         </div>
                         <div>
-                          <span className="text-sm font-medium" style={{ color: "var(--color-text-primary)" }}>{option.label}</span>
-                          <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>{option.description}</p>
+                          <span className="text-sm font-medium text-text-primary">{option.label}</span>
+                          <p className="text-xs mt-0.5 text-text-secondary">{option.description}</p>
                         </div>
                         {isActive && (
                           <div className="ml-auto">

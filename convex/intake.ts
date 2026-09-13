@@ -138,10 +138,38 @@ export const convertLead = mutation({
       description: lead.details,
     });
 
+    // Seed tasks from the practice-area matter template so a converted
+    // lead arrives as a staffed matter, not an empty shell.
+    let seededTasks = 0;
+    const matterTemplate = await ctx.db
+      .query("matterTemplates")
+      .withIndex("by_practice_area", (q) => q.eq("practiceArea", args.practiceArea))
+      .first();
+    if (matterTemplate) {
+      for (const t of matterTemplate.taskTemplates) {
+        await ctx.db.insert("tasks", {
+          userId: userId!,
+          matterId,
+          assignedTo: args.assignedAttorneyId,
+          title: t.title,
+          description: t.description,
+          dueDate: Date.now() + t.daysFromStart * 24 * 60 * 60 * 1000,
+          priority: t.priority,
+          status: "pending",
+          createdBy: userId!,
+          createdDate: Date.now(),
+        });
+        seededTasks++;
+      }
+      await ctx.db.patch(matterTemplate._id, {
+        usageCount: matterTemplate.usageCount + 1,
+      });
+    }
+
     const conflictsFound: Array<{ type: string; description: string; relatedClientId?: any; relatedMatterId?: any; severity: string; }> = [];
     const existingSameEmail = (await ctx.db.query("clients")
-      .withIndex("by_user", (q) => q.eq("userId", userId!))
-      .filter(q => q.eq(q.field("email"), (lead.email ?? "").toLowerCase())).collect())
+      .withIndex("by_email", (q) => q.eq("email", (lead.email ?? "").toLowerCase()))
+      .collect())
       .filter((client) => client._id !== clientId);
     if (existingSameEmail.length > 0) {
       conflictsFound.push({ type: "same_email", description: `Existing client with email ${lead.email}`, severity: "medium" });
@@ -187,6 +215,7 @@ export const convertLead = mutation({
 
     const engTemplates = await ctx.db
       .query("documentTemplates")
+      .withIndex("by_category", (q) => q.eq("category", "letter"))
       .collect();
     const engagementTemplate = engTemplates.find(t => t.isActive && t.category === "letter" && /engagement/i.test(t.name ?? ""));
     let engagementDocId: any | undefined = undefined;
@@ -251,7 +280,7 @@ export const convertLead = mutation({
       conflictCheckId,
     });
 
-    return { clientId, matterId, conflictCheckId, conflictStatus: status };
+    return { clientId, matterId, conflictCheckId, conflictStatus: status, seededTasks };
   },
 });
 

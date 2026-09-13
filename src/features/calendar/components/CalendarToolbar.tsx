@@ -85,8 +85,7 @@ export const CalendarToolbar = ({
         <div className="grid gap-2 sm:grid-cols-2 lg:w-auto lg:min-w-[24rem] lg:max-w-md lg:flex-1">
           <div className="relative">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2"
-              style={{ color: "var(--color-text-secondary)" }}
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary"
             />
             <input
               type="search"

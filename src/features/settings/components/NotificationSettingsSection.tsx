@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Notification Settings — persisted via Convex only.
  * Includes both firm-wide notification settings and per-user granular preferences.
  */
@@ -132,8 +132,8 @@ export const NotificationSettingsSection = () => {
       <div className="legal-panel legal-panel--static overflow-hidden mb-6">
         <div className="legal-panel-header">
           <div>
-            <h3 className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Firm-wide email & alerts</h3>
-            <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>Global notification settings for the firm.</p>
+            <h3 className="text-sm font-semibold text-text-primary">Firm-wide email & alerts</h3>
+            <p className="text-xs mt-0.5 text-text-secondary">Global notification settings for the firm.</p>
           </div>
         </div>
         <div className="legal-panel-body pt-0">
@@ -149,10 +149,10 @@ export const NotificationSettingsSection = () => {
                           <Icon className="h-4 w-4" aria-hidden />
                         </div>
                         <div>
-                          <label htmlFor={option.id} className="text-sm font-medium cursor-pointer" style={{ color: "var(--color-text-primary)" }}>
+                          <label htmlFor={option.id} className="text-sm font-medium cursor-pointer text-text-primary">
                             {option.title}
                           </label>
-                          <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>{option.description}</p>
+                          <p className="text-xs mt-0.5 text-text-secondary">{option.description}</p>
                         </div>
                       </div>
                     </td>
@@ -175,8 +175,8 @@ export const NotificationSettingsSection = () => {
       <div className="legal-panel legal-panel--static overflow-hidden mb-6">
         <div className="legal-panel-header">
           <div>
-            <h3 className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Notification categories</h3>
-            <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>Toggle individual notification types on or off.</p>
+            <h3 className="text-sm font-semibold text-text-primary">Notification categories</h3>
+            <p className="text-xs mt-0.5 text-text-secondary">Toggle individual notification types on or off.</p>
           </div>
         </div>
         <div className="legal-panel-body pt-0">
@@ -192,10 +192,10 @@ export const NotificationSettingsSection = () => {
                           <Icon className="h-4 w-4" aria-hidden />
                         </div>
                         <div>
-                          <label htmlFor={cat.id} className="text-sm font-medium cursor-pointer" style={{ color: "var(--color-text-primary)" }}>
+                          <label htmlFor={cat.id} className="text-sm font-medium cursor-pointer text-text-primary">
                             {cat.title}
                           </label>
-                          <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>{cat.description}</p>
+                          <p className="text-xs mt-0.5 text-text-secondary">{cat.description}</p>
                         </div>
                       </div>
                     </td>
@@ -218,8 +218,8 @@ export const NotificationSettingsSection = () => {
       <div className="legal-panel legal-panel--static overflow-hidden">
         <div className="legal-panel-header">
           <div>
-            <h3 className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>AI-powered templates</h3>
-            <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>Use AI to generate personalized, professional email content.</p>
+            <h3 className="text-sm font-semibold text-text-primary">AI-powered templates</h3>
+            <p className="text-xs mt-0.5 text-text-secondary">Use AI to generate personalized, professional email content.</p>
           </div>
           <div className="flex items-center gap-3">
             <Sparkles className="h-4 w-4" style={{ color: "var(--color-primary)" }} />
@@ -231,7 +231,7 @@ export const NotificationSettingsSection = () => {
           </div>
         </div>
         <div className="legal-panel-body pt-0">
-          <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>
+          <p className="text-sm text-text-secondary">
             When enabled, emails are generated using AI for a more personalized and professional tone.
             If AI generation fails, a static template is used as a fallback.
           </p>

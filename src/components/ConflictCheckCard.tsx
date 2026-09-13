@@ -138,12 +138,12 @@ export function ConflictCheckCard({
       </CardHeader>
       <CardContent className="space-y-2">
         {!checks ? null : !latest ? (
-          <p className="text-xs" style={{ color: "var(--color-text-secondary)" }}>
+          <p className="text-xs text-text-secondary">
             No checks yet. Run one to screen against existing clients and opposing parties.
           </p>
         ) : (
           <>
-            <p className="text-xs" style={{ color: "var(--color-text-secondary)" }}>
+            <p className="text-xs text-text-secondary">
               Last checked {format(new Date(latest.performedDate), "MMM d, yyyy 'at' h:mm a")} ·{" "}
               {latest.checkType.replace(/_/g, " ")}
             </p>
@@ -169,7 +169,7 @@ export function ConflictCheckCard({
                       >
                         {c.severity}
                       </Badge>
-                      <span style={{ color: "var(--color-text-primary)" }}>{c.description}</span>
+                      <span className="text-text-primary">{c.description}</span>
                     </li>
                   ))}
                 </ul>

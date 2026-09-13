@@ -14,6 +14,7 @@ import {
 import { format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 import LoadingSpinner from "@/components/LoadingSpinner";
+import { StatCard } from "@/components/primitives";
 
 interface PaymentPortalProps {
   clientId: Id<"clients">;
@@ -24,8 +25,8 @@ export default function PaymentPortal({ clientId }: PaymentPortalProps) {
   const [payingInvoiceId, setPayingInvoiceId] = useState<string | null>(null);
   const navigate = useNavigate();
 
-  const portalData = useQuery(api.portalEnhanced.getEnhancedPortalData, { clientId });
-  const ensureToken = useMutation(api.portalEnhanced.ensureInvoiceTokenForClient);
+  const portalData = useQuery(api.portal.getEnhancedPortalData, { clientId });
+  const ensureToken = useMutation(api.portal.ensureInvoiceTokenForClient);
   const invoices = portalData?.invoices || [];
 
   const unpaidInvoices = invoices.filter(
@@ -77,14 +78,8 @@ export default function PaymentPortal({ clientId }: PaymentPortalProps) {
             value: `KES ${(totalOutstanding + totalPaid).toLocaleString()}`,
             icon: DollarSign,
           },
-        ].map(({ label, value, icon: Icon }) => (
-          <article key={label} className="legal-stat-card">
-            <div className="flex items-center gap-2 mb-1">
-              <Icon className="h-4 w-4" style={{ color: "var(--color-accent)" }} />
-              <p className="legal-stat-label mb-0">{label}</p>
-            </div>
-            <p className="legal-stat-value text-xl">{value}</p>
-          </article>
+        ].map(({ label, value, icon }) => (
+          <StatCard key={label} icon={icon} label={label} value={value} />
         ))}
       </div>
 

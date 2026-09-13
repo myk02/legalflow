@@ -296,14 +296,14 @@ export const DocumentUploadSection = ({
           >
             <div className="relative z-10 flex flex-col items-center gap-3 sm:gap-3">
               <div className="h-16 w-16 sm:h-20 sm:w-20 rounded-xl sm:rounded-2xl flex items-center justify-center" style={{ background: "rgba(184, 149, 42, 0.1)" }}>
-                <FileUp className="h-6 w-6 sm:h-8 sm:w-8" style={{ color: "var(--color-accent)" }} />
+                <FileUp className="h-6 w-6 sm:h-8 sm:w-8 text-accent" />
               </div>
 
               <div className="space-y-3 sm:space-y-3">
                 <h2 className="legal-page-title text-xl sm:text-2xl">
                   {dragActive ? "Drop files here" : "Upload documents"}
                 </h2>
-                <p className="max-w-xs mx-auto text-xs sm:text-sm font-medium px-4" style={{ color: "var(--color-text-secondary)" }}>
+                <p className="max-w-xs mx-auto text-xs sm:text-sm font-medium px-4 text-text-secondary">
                   Drag and drop files here, or browse to select them.
                 </p>
               </div>
@@ -323,7 +323,7 @@ export const DocumentUploadSection = ({
                 </Button>
 
                 <div className="h-10 sm:h-12 px-3 sm:px-4 rounded-xl flex items-center gap-3 sm:gap-3" style={{ background: "var(--color-bg)", border: "1px solid var(--color-border)" }}>
-                  <Label htmlFor="auto-analyze" className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest" style={{ color: "var(--color-text-secondary)" }}>Analyze on upload</Label>
+                  <Label htmlFor="auto-analyze" className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-text-secondary">Analyze on upload</Label>
                   <Switch
                     id="auto-analyze"
                     checked={autoAnalyze}
@@ -354,7 +354,7 @@ export const DocumentUploadSection = ({
       {uploadingFiles.length > 0 && (
         <div className="space-y-3">
           <div className="flex items-center justify-between gap-2 px-2">
-            <h3 className="text-lg font-semibold tracking-tight" style={{ color: "var(--color-text-primary)" }}>Pending uploads</h3>
+            <h3 className="text-lg font-semibold tracking-tight text-text-primary">Pending uploads</h3>
             <div className="flex items-center gap-2">
               <Badge variant="outline" className="rounded-full px-2 text-[10px]" style={{ borderColor: "var(--color-border)", color: "var(--color-text-secondary)" }}>{uploadingFiles.length} item{uploadingFiles.length !== 1 ? 's' : ''}</Badge>
               {pendingCount > 1 && (
@@ -388,7 +388,7 @@ export const DocumentUploadSection = ({
                         {getFileIcon(uploadFile.file.type)}
                       </div>
                       <div className="space-y-0.5 min-w-0">
-                        <p className="font-bold text-base leading-tight truncate" style={{ color: "var(--color-text-primary)" }}>{uploadFile.file.name}</p>
+                        <p className="font-bold text-base leading-tight truncate text-text-primary">{uploadFile.file.name}</p>
                         <p className="text-[9px] font-bold uppercase tracking-widest" style={{ color: "var(--color-text-secondary)", opacity: 0.4 }}>
                           {(uploadFile.file.size / 1024 / 1024).toFixed(2)} MB
                         </p>
@@ -497,7 +497,7 @@ export const DocumentUploadSection = ({
 
                   {uploadFile.status === "uploading" && (
                     <div className="mt-6 pt-6 flex flex-col items-center gap-3 py-2" style={{ borderTop: "1px solid var(--color-border)" }}>
-                      <div className="flex items-center gap-3 font-bold uppercase text-[9px] tracking-widest" style={{ color: "var(--color-accent)" }}>
+                      <div className="flex items-center gap-3 font-bold uppercase text-[9px] tracking-widest text-accent">
                         <Loader2 className="h-3 w-3 animate-spin" />
                         Uploading...
                       </div>
@@ -508,7 +508,7 @@ export const DocumentUploadSection = ({
                     <div className="mt-6 pt-6 space-y-3" style={{ borderTop: "1px solid var(--color-border)" }}>
                       {uploadFile.analyzing ? (
                         <div className="flex flex-col items-center gap-2">
-                          <div className="flex items-center gap-3 font-bold uppercase text-[9px] tracking-widest" style={{ color: "var(--color-accent)" }}>
+                          <div className="flex items-center gap-3 font-bold uppercase text-[9px] tracking-widest text-accent">
                             <Loader2 className="h-3 w-3 animate-spin" />
                             AI analyzing — extracting parties, deadlines, risks &amp; compliance…
                           </div>

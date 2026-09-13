@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { format } from "date-fns";
 import LoadingSpinner from "@/components/LoadingSpinner";
+import { StatCard } from "@/components/primitives";
 
 interface PortalDashboardProps {
   clientId: Id<"clients">;
@@ -43,7 +44,7 @@ function MatterProgress({
   matterId: Id<"matters">;
   status?: string;
 }) {
-  const tasks = useQuery(api.portalEnhanced.getMatterTasks, { clientId, matterId });
+  const tasks = useQuery(api.portal.getMatterTasks, { clientId, matterId });
 
   const progress = useMemo(() => {
     if (status === "closed") return 100;
@@ -57,7 +58,7 @@ function MatterProgress({
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between text-sm">
-        <span style={{ color: "var(--color-text-secondary)" }}>
+        <span className="text-text-secondary">
           {tasks && tasks.length > 0
             ? `${tasks.filter((t) => t.status === "completed").length} of ${tasks.length} milestones complete`
             : "Stage"}
@@ -70,7 +71,7 @@ function MatterProgress({
 }
 
 export default function PortalDashboard({ clientId, onNavigate }: PortalDashboardProps) {
-  const portalData = useQuery(api.portalEnhanced.getEnhancedPortalData, { clientId });
+  const portalData = useQuery(api.portal.getEnhancedPortalData, { clientId });
 
   if (!portalData) {
     return <LoadingSpinner />;
@@ -137,14 +138,8 @@ export default function PortalDashboard({ clientId, onNavigate }: PortalDashboar
       </div>
 
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-        {stats.map(({ label, value, icon: Icon }) => (
-          <article key={label} className="legal-stat-card">
-            <div className="flex items-center gap-2 mb-1">
-              <Icon className="h-4 w-4" style={{ color: "var(--color-accent)" }} />
-              <p className="legal-stat-label mb-0">{label}</p>
-            </div>
-            <p className="legal-stat-value text-xl">{value}</p>
-          </article>
+        {stats.map(({ label, value, icon }) => (
+          <StatCard key={label} icon={icon} label={label} value={value} />
         ))}
       </div>
 
@@ -152,7 +147,7 @@ export default function PortalDashboard({ clientId, onNavigate }: PortalDashboar
         <Card className="legal-panel legal-panel--static border-0 shadow-none lg:col-span-2">
           <CardHeader>
             <CardTitle className="legal-panel-title flex items-center gap-2 text-base">
-              <Briefcase className="h-5 w-5" style={{ color: "var(--color-accent)" }} />
+              <Briefcase className="h-5 w-5 text-accent" />
               Your cases
             </CardTitle>
           </CardHeader>
@@ -170,11 +165,11 @@ export default function PortalDashboard({ clientId, onNavigate }: PortalDashboar
                     >
                       <div className="flex items-start justify-between mb-3">
                         <div>
-                          <h4 className="font-semibold" style={{ color: "var(--color-text-primary)" }}>
+                          <h4 className="font-semibold text-text-primary">
                             {matter.title}
                           </h4>
                           {matter.caseNumber && (
-                            <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>
+                            <p className="text-sm text-text-secondary">
                               {matter.caseNumber}
                             </p>
                           )}
@@ -189,7 +184,7 @@ export default function PortalDashboard({ clientId, onNavigate }: PortalDashboar
                         status={matter.status}
                       />
                       {matter.nextDeadline && (
-                        <div className="mt-3 flex items-center gap-2 text-sm" style={{ color: "var(--color-text-secondary)" }}>
+                        <div className="mt-3 flex items-center gap-2 text-sm text-text-secondary">
                           <Clock className="h-4 w-4" />
                           <span>Next event: {format(matter.nextDeadline, "MMM d, yyyy")}</span>
                         </div>
@@ -223,7 +218,7 @@ export default function PortalDashboard({ clientId, onNavigate }: PortalDashboar
         <Card className="legal-panel legal-panel--static border-0 shadow-none">
           <CardHeader>
             <CardTitle className="legal-panel-title flex items-center gap-2 text-base">
-              <Bell className="h-5 w-5" style={{ color: "var(--color-accent)" }} />
+              <Bell className="h-5 w-5 text-accent" />
               Recent updates
             </CardTitle>
           </CardHeader>
@@ -246,10 +241,10 @@ export default function PortalDashboard({ clientId, onNavigate }: PortalDashboar
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-medium">{update.title}</p>
-                        <p className="text-sm line-clamp-2" style={{ color: "var(--color-text-secondary)" }}>
+                        <p className="text-sm line-clamp-2 text-text-secondary">
                           {update.description}
                         </p>
-                        <p className="text-xs mt-1" style={{ color: "var(--color-text-secondary)" }}>
+                        <p className="text-xs mt-1 text-text-secondary">
                           {format(update.date, "MMM d, h:mm a")}
                         </p>
                       </div>
@@ -275,7 +270,7 @@ export default function PortalDashboard({ clientId, onNavigate }: PortalDashboar
                 className="legal-btn-outline h-auto py-5 flex-col gap-2"
                 onClick={() => onNavigate?.(tab)}
               >
-                <Icon className="h-6 w-6" style={{ color: "var(--color-accent)" }} />
+                <Icon className="h-6 w-6 text-accent" />
                 <span className="text-xs font-medium">{label}</span>
               </Button>
             ))}

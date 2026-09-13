@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { useUser } from "@clerk/clerk-react";
 import { useQuery } from "convex/react";
 import { api } from "@convex/_generated/api";
@@ -44,6 +44,7 @@ import {
 import { format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 import LoadingSpinner from "@/components/LoadingSpinner";
+import { StatCard } from "@/components/primitives";
 import EmptyState from "@/components/EmptyState";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import ProfileStatusBadge from "@/components/ProfileStatusBadge";
@@ -64,7 +65,7 @@ const ClientPortal = () => {
   const [messageMatterId, setMessageMatterId] = useState<string>("");
 
   // Load all data
-  const portalData = useQuery(api.portal.getClientPortalData);
+  const portalData = useQuery(api.portal.getPortalData, {});
 
   // Find current client by email
   const client = portalData?.status === "ok" ? portalData.client : null;
@@ -317,15 +318,8 @@ const ClientPortal = () => {
           { label: "Documents", value: String(clientDocuments.length), meta: "Available for download", icon: FileText },
           { label: "Total Billed", value: `KES ${totalBilled.toLocaleString()}`, meta: `KES ${totalPaid.toLocaleString()} paid`, icon: DollarSign },
           { label: "Outstanding", value: `KES ${totalOutstanding.toLocaleString()}`, meta: `${clientInvoices.filter((inv) => inv.status === "sent" || inv.status === "overdue").length} invoices`, icon: AlertCircle },
-        ].map(({ label, value, meta, icon: Icon }) => (
-          <article key={label} className="legal-stat-card">
-            <div className="flex items-center gap-2 mb-1">
-              <Icon className="h-4 w-4" style={{ color: "var(--color-accent)" }} />
-              <p className="legal-stat-label mb-0">{label}</p>
-            </div>
-            <p className="legal-stat-value text-xl tabular-nums">{value}</p>
-            <p className="legal-stat-meta">{meta}</p>
-          </article>
+        ].map(({ label, value, meta, icon }) => (
+          <StatCard key={label} icon={icon} label={label} value={value} subtext={meta} />
         ))}
       </section>
 

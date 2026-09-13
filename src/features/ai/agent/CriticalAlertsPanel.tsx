@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CompactBadge } from "@/components/compact";
+import { Badge } from "@/components/ui/badge";
 import { AlertTriangle, Clock, Users, Calendar, DollarSign, Briefcase, FileText, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -53,9 +53,9 @@ export function CriticalAlertsPanel({ data }: CriticalAlertsPanelProps) {
           <AlertTriangle className="h-5 w-5 text-red-500" />
           Critical Alerts
           {alerts.length > 0 && (
-            <CompactBadge variant="danger" size="xs">
+            <Badge variant="danger">
               {alerts.length}
-            </CompactBadge>
+            </Badge>
           )}
         </CardTitle>
       </CardHeader>
@@ -81,7 +81,7 @@ export function CriticalAlertsPanel({ data }: CriticalAlertsPanelProps) {
                     <div className="flex items-center gap-2 mb-1">
                       <div className="font-medium text-sm">{alert.title}</div>
                       {alert.severity && (
-                        <CompactBadge 
+                        <Badge 
                           variant={
                             alert.severity === "critical" ? "danger" :
                             alert.severity === "high" ? "danger" :
@@ -90,7 +90,7 @@ export function CriticalAlertsPanel({ data }: CriticalAlertsPanelProps) {
                           size="xs"
                         >
                           {alert.severity.toUpperCase()}
-                        </CompactBadge>
+                        </Badge>
                       )}
                     </div>
                     <p className="text-xs text-muted-foreground mb-2">
@@ -110,14 +110,14 @@ export function CriticalAlertsPanel({ data }: CriticalAlertsPanelProps) {
                     )}
                   </div>
                   {alert.count && (
-                    <CompactBadge 
+                    <Badge 
                       variant={
                         alert.severity === "critical" || alert.severity === "high" ? "danger" : "warning"
                       } 
                       size="xs"
                     >
                       {alert.count}
-                    </CompactBadge>
+                    </Badge>
                   )}
                 </div>
               </div>

@@ -106,9 +106,11 @@ export default {
         },
       },
       borderRadius: {
-        lg: "0.75rem",
-        md: "0.5rem",
-        sm: "0.375rem",
+        // Square-corner system (see src/index.css base layer):
+        // radius utilities are neutralized globally; tokens stay 0.
+        lg: "0px",
+        md: "0px",
+        sm: "0px",
         none: "0px",
       },
       keyframes: {

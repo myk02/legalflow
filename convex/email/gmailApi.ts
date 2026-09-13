@@ -23,7 +23,7 @@ export async function sendGmailApiMessage(
     options.html,
   ].filter((line): line is string => line !== null);
 
-  const raw = Buffer.from(lines.join("\r\n"), "utf-8")
+  const raw = Buffer.from(lines.join(String.fromCharCode(13, 10)), "utf-8")
     .toString("base64")
     .replace(/\+/g, "-")
     .replace(/\//g, "_")

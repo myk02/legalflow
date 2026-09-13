@@ -19,7 +19,7 @@ export default function PortalSignIn() {
       <Card className="w-full max-w-md legal-panel legal-panel--static border shadow-sm">
         <CardContent className="p-8 text-center space-y-6">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[var(--color-accent)]/10">
-            <Scale className="h-7 w-7" style={{ color: "var(--color-accent)" }} />
+            <Scale className="h-7 w-7 text-accent" />
           </div>
 
           <div className="space-y-2">
@@ -32,15 +32,15 @@ export default function PortalSignIn() {
 
           <ul className="text-left text-sm space-y-2.5 mx-auto max-w-xs">
             <li className="flex items-center gap-2.5">
-              <MessageSquare className="h-4 w-4 shrink-0" style={{ color: "var(--color-accent)" }} />
+              <MessageSquare className="h-4 w-4 shrink-0 text-accent" />
               Secure messaging with your attorney
             </li>
             <li className="flex items-center gap-2.5">
-              <FileText className="h-4 w-4 shrink-0" style={{ color: "var(--color-accent)" }} />
+              <FileText className="h-4 w-4 shrink-0 text-accent" />
               Live case updates and shared documents
             </li>
             <li className="flex items-center gap-2.5">
-              <CalendarClock className="h-4 w-4 shrink-0" style={{ color: "var(--color-accent)" }} />
+              <CalendarClock className="h-4 w-4 shrink-0 text-accent" />
               Self-schedule meetings and calls
             </li>
           </ul>

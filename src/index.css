@@ -222,7 +222,7 @@
 
   /* Legal SaaS Icon Styles */
   .icon-box {
-    @apply p-2.5 rounded-xl flex items-center justify-center transition-all duration-200;
+    @apply p-2.5 rounded-none flex items-center justify-center transition-all duration-200;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
   }
@@ -255,9 +255,7 @@
 
   /* Legal SaaS Card Styles */
   .legal-card {
-    @apply rounded-lg border border-border bg-white/90 backdrop-blur-sm;
-    @apply shadow-card hover:shadow-hover transition-shadow duration-200;
-    @apply bg-surface/95 dark:bg-surface/80;
+    @apply rounded-none border border-border bg-card shadow-card backdrop-blur-sm transition-shadow duration-200 hover:shadow-hover;
   }
   
   .legal-card-hover {
@@ -321,29 +319,29 @@
   }
   
   .header-search input {
-    @apply w-full px-4 py-2 rounded-md border border-border/30 bg-background/50 text-text-primary placeholder-text-secondary/70 focus:outline-none focus:ring-2 focus:ring-accent/20;
+    @apply w-full px-4 py-2 rounded-none border border-border/30 bg-background/50 text-text-primary placeholder-text-secondary focus:outline-none focus:ring-2 focus:ring-accent/20;
   }
   
   .header-search .search-icon {
-    @apply absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-text-secondary/50;
+    @apply absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-text-secondary opacity-50;
   }
 
   /* Button styles */
   .btn-primary {
-    @apply bg-accent hover:bg-accent-light text-primary-foreground font-medium px-4 py-2 rounded transition-colors duration-200;
+    @apply bg-accent hover:bg-accent-light text-primary-foreground font-medium px-4 py-2 rounded-none transition-colors duration-200;
   }
   
   .btn-secondary {
-    @apply border border-accent/20 hover:border-accent/30 bg-transparent hover:bg-accent/5 text-accent font-medium px-4 py-2 rounded transition-colors duration-200;
+    @apply border border-accent/20 hover:border-accent/30 bg-transparent hover:bg-accent/5 text-accent font-medium px-4 py-2 rounded-none transition-colors duration-200;
   }
   
   .btn-icon {
-    @apply p-2 rounded hover:bg-accent/10 transition-colors duration-200;
+    @apply p-2 rounded-none hover:bg-accent/10 transition-colors duration-200;
   }
 
   /* Badge styles */
   .badge {
-    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-none text-xs font-medium;
   }
   
   .badge-success {
@@ -368,7 +366,7 @@
   }
   
   .table-row {
-    @apply px-6 py-4 border-t border-border/50 hover:bg-bg/50 transition-background duration-200;
+    @apply px-6 py-4 border-t border-border/50 hover:bg-muted transition-background duration-200;
   }
   
   .table-cell {

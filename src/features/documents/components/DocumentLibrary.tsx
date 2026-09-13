@@ -204,7 +204,7 @@ export const DocumentLibrary = ({
     <div className="space-y-2">
       <div className="grid grid-cols-1 gap-2 md:grid-cols-12">
         <div className="relative md:col-span-5">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" style={{ color: "var(--color-text-secondary)" }} />
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary" />
           <Input
             placeholder="Search documents, matters, clients, or tags"
             value={searchTerm}
@@ -272,15 +272,15 @@ export const DocumentLibrary = ({
 
       {!documents ? (
         <div className="flex justify-center py-4">
-          <FileText className="h-6 w-6 animate-pulse" style={{ color: "var(--color-accent)" }} />
+          <FileText className="h-6 w-6 animate-pulse text-accent" />
         </div>
       ) : documentCount === 0 ? (
         <div className="rounded-lg p-10 text-center" style={{ border: "1px dashed var(--color-border)" }}>
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-lg" style={{ background: "rgba(184, 149, 42, 0.1)" }}>
-            <FileText className="h-7 w-7" style={{ color: "var(--color-accent)" }} />
+            <FileText className="h-7 w-7 text-accent" />
           </div>
-          <h3 className="mb-2 text-lg font-semibold" style={{ color: "var(--color-text-primary)" }}>No documents yet</h3>
-          <p className="mx-auto mb-6 max-w-sm text-sm" style={{ color: "var(--color-text-secondary)" }}>
+          <h3 className="mb-2 text-lg font-semibold text-text-primary">No documents yet</h3>
+          <p className="mx-auto mb-6 max-w-sm text-sm text-text-secondary">
             Upload the first matter file to start building the library.
           </p>
           <Button className="legal-btn-primary border-0" onClick={onUploadClick}>
@@ -291,7 +291,7 @@ export const DocumentLibrary = ({
       ) : filteredDocuments.length === 0 ? (
         <div className="rounded-lg p-10 text-center" style={{ border: "1px dashed var(--color-border)" }}>
           <Search className="mx-auto mb-4 h-8 w-8" style={{ color: "var(--color-text-secondary)", opacity: 0.4 }} />
-          <p className="mb-5 text-sm font-medium" style={{ color: "var(--color-text-secondary)" }}>No matching documents</p>
+          <p className="mb-5 text-sm font-medium text-text-secondary">No matching documents</p>
           <Button variant="outline" className="legal-btn-outline" onClick={resetFilters}>
             Reset filters
           </Button>
@@ -322,10 +322,10 @@ export const DocumentLibrary = ({
                       <FileTypeIcon fileType={doc.fileType} />
                     </span>
                     <span className="min-w-0">
-                      <span className="block truncate text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>
+                      <span className="block truncate text-sm font-semibold text-text-primary">
                         {fileName}
                       </span>
-                      <span className="mt-1 flex flex-wrap items-center gap-2 text-xs" style={{ color: "var(--color-text-secondary)" }}>
+                      <span className="mt-1 flex flex-wrap items-center gap-2 text-xs text-text-secondary">
                         <span className="inline-flex items-center gap-1">
                           <Calendar className="h-3.5 w-3.5" />
                           {format(new Date(doc.uploadDate), "MMM d, yyyy")}
@@ -342,8 +342,8 @@ export const DocumentLibrary = ({
 
                   <div className="min-w-0 text-sm">
                     {doc.matterId ? (
-                      <span className="inline-flex max-w-full items-center gap-1.5 truncate font-medium" style={{ color: "var(--color-text-primary)" }}>
-                        <Briefcase className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--color-accent)" }} />
+                      <span className="inline-flex max-w-full items-center gap-1.5 truncate font-medium text-text-primary">
+                        <Briefcase className="h-3.5 w-3.5 shrink-0 text-accent" />
                         <span className="truncate">{getMatterTitle(doc.matterId)}</span>
                       </span>
                     ) : (
@@ -353,11 +353,11 @@ export const DocumentLibrary = ({
                     )}
                   </div>
 
-                  <div className="text-xs font-medium" style={{ color: "var(--color-text-secondary)" }}>
+                  <div className="text-xs font-medium text-text-secondary">
                     {getFileTypeLabel(doc.fileType)}
                   </div>
 
-                  <div className="text-xs font-medium" style={{ color: "var(--color-text-secondary)" }}>
+                  <div className="text-xs font-medium text-text-secondary">
                     v{doc.version}
                   </div>
 

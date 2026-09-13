@@ -16,7 +16,7 @@ interface EmptyStateProps {
 const EmptyState = ({ icon: Icon, title, description, action, className }: EmptyStateProps) => {
   return (
     <div className={cn("flex flex-col items-center justify-center py-12 text-center", className)}>
-      <div className="rounded-full bg-muted p-2 mb-4">
+      <div className="bg-muted p-2 mb-4">
         <Icon className="h-8 w-8 text-muted-foreground" />
       </div>
       <h3 className="text-lg font-semibold text-foreground mb-2">{title}</h3>

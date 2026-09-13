@@ -187,7 +187,7 @@ export const FolderTreeView = ({ onFolderSelect, currentFolderId }: FolderTreeVi
     return (
         <div className="space-y-2">
             <div className="flex items-center justify-between mb-3">
-                <h3 className="font-semibold text-sm" style={{ color: "var(--color-text-primary)" }}>Folders</h3>
+                <h3 className="font-semibold text-sm text-text-primary">Folders</h3>
                 <Button
                     size="sm"
                     variant="outline"

@@ -37,7 +37,7 @@ const statusColorMap: Record<string, string> = {
 };
 
 export default function PortalCases({ clientId }: PortalCasesProps) {
-  const portalData = useQuery(api.portalEnhanced.getEnhancedPortalData, { clientId });
+  const portalData = useQuery(api.portal.getEnhancedPortalData, { clientId });
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [expandedId, setExpandedId] = useState<string | null>(null);

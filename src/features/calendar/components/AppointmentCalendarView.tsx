@@ -145,7 +145,7 @@ export const AppointmentCalendarView = ({
           <div className="legal-panel-body py-2">
             <div className="flex items-start gap-2">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" style={{ color: "var(--color-warning)" }} />
-              <p className="text-sm" style={{ color: "var(--color-text-primary)" }}>
+              <p className="text-sm text-text-primary">
                 <span className="font-semibold">
                   {conflicts.length} scheduling conflict{conflicts.length > 1 ? "s" : ""}:
                 </span>{" "}
@@ -223,7 +223,7 @@ export const AppointmentCalendarView = ({
           {/* Type legend */}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t px-2 py-2" style={{ borderColor: "var(--color-border)" }}>
             {Object.entries(EVENT_TYPE_COLORS).map(([type, colors]) => (
-              <span key={type} className="flex items-center gap-1.5 text-xs capitalize" style={{ color: "var(--color-text-secondary)" }}>
+              <span key={type} className="flex items-center gap-1.5 text-xs capitalize text-text-secondary">
                 <span className="h-2.5 w-2.5" style={{ backgroundColor: colors.bg }} aria-hidden />
                 {type.replace(/_/g, " ")}
               </span>

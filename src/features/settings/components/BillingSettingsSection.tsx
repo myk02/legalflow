@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Billing Settings Section
  */
 
@@ -81,8 +81,8 @@ export const BillingSettingsSection = () => {
   const TableRow = ({ label, children, note }: { label: string; children: React.ReactNode; note?: string }) => (
     <tr className="border-b border-[var(--color-border)] last:border-b-0">
       <td className="py-3 px-4 w-1/3 align-top">
-        <label className="text-sm font-medium" style={{ color: "var(--color-text-primary)" }}>{label}</label>
-        {note && <p className="text-xs mt-1" style={{ color: "var(--color-text-secondary)" }}>{note}</p>}
+        <label className="text-sm font-medium text-text-primary">{label}</label>
+        {note && <p className="text-xs mt-1 text-text-secondary">{note}</p>}
       </td>
       <td className="py-3 px-4">{children}</td>
     </tr>
@@ -95,7 +95,7 @@ export const BillingSettingsSection = () => {
     >
       <div className="legal-panel legal-panel--static overflow-hidden">
         <div className="legal-panel-header">
-          <h3 className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Rates & currency</h3>
+          <h3 className="text-sm font-semibold text-text-primary">Rates & currency</h3>
         </div>
         <div className="legal-panel-body pt-0">
           <table className="w-full">
@@ -127,8 +127,8 @@ export const BillingSettingsSection = () => {
       <div className="legal-panel legal-panel--static overflow-hidden">
         <div className="legal-panel-header">
           <div>
-            <h3 className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Invoice defaults</h3>
-            <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>Applied to newly generated invoices.</p>
+            <h3 className="text-sm font-semibold text-text-primary">Invoice defaults</h3>
+            <p className="text-xs mt-0.5 text-text-secondary">Applied to newly generated invoices.</p>
           </div>
         </div>
         <div className="legal-panel-body pt-0">

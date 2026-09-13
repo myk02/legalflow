@@ -19,7 +19,7 @@ import type { Id } from "@convex/_generated/dataModel";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { LegalPageShell } from "@/components/layout/LegalPageShell";
-import { useToast } from "@/components/ui/use-toast";
+import { useToast } from "@/hooks/use-toast";
 
 const containerVariants: Variants = {
   hidden: {},
@@ -397,8 +397,8 @@ const SigningPage = () => {
       </MotionConfig>
 
       <SendForSignatureDialog
-        isOpen={sendDialogOpen}
-        onClose={() => setSendDialogOpen(false)}
+        open={sendDialogOpen}
+        onOpenChange={setSendDialogOpen}
         documents={(documents || []).filter((d) => !d.isFolder)}
         generatedDocuments={generatedDocuments || []}
         matters={matters || []}

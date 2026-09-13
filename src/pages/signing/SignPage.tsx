@@ -7,7 +7,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import { useToast } from "@/components/ui/use-toast";
+import { useToast } from "@/hooks/use-toast";
+import { AppDialog, AppButton } from "@/components/primitives";
 import { SignaturePad } from "@/features/signing/components/SignaturePad";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import {
@@ -391,43 +392,29 @@ const SignPage = () => {
           </CardContent>
         </Card>
 
-        {showDeclineDialog && (
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Decline signature"
-            className="fixed inset-0 bg-black/50 flex items-center justify-center p-3 z-50"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) setShowDeclineDialog(false);
-            }}
-            onKeyDown={(e) => {
-              if (e.key === "Escape") setShowDeclineDialog(false);
-            }}
-          >
-            <Card className="max-w-md w-full" tabIndex={-1} autoFocus>
-              <CardHeader>
-                <CardTitle>Decline Signature</CardTitle>
-                <CardDescription>Let the sender know why (optional).</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <Textarea
-                  value={declineReason}
-                  onChange={(e) => setDeclineReason(e.target.value)}
-                  rows={4}
-                  placeholder="Reason for declining..."
-                />
-                <div className="flex justify-end gap-3">
-                  <Button variant="outline" onClick={() => setShowDeclineDialog(false)}>
-                    Cancel
-                  </Button>
-                  <Button onClick={handleDecline} disabled={submitting}>
-                    Confirm Decline
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        )}
+        <AppDialog
+          open={showDeclineDialog}
+          onOpenChange={setShowDeclineDialog}
+          title="Decline Signature"
+          description="Let the sender know why (optional)."
+          footer={
+            <>
+              <Button variant="outline" onClick={() => setShowDeclineDialog(false)}>
+                Cancel
+              </Button>
+              <AppButton onClick={handleDecline} loading={submitting}>
+                Confirm Decline
+              </AppButton>
+            </>
+          }
+        >
+          <Textarea
+            value={declineReason}
+            onChange={(e) => setDeclineReason(e.target.value)}
+            rows={4}
+            placeholder="Reason for declining..."
+          />
+        </AppDialog>
       </div>
     </div>
   );

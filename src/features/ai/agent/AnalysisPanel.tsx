@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Users, Briefcase, Calendar, CheckSquare, DollarSign, FileText, UserPlus, Activity, TrendingUp, Clock } from "lucide-react";
-import { CompactBadge } from "@/components/compact";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
@@ -90,7 +90,7 @@ export function AnalysisPanel({ data }: AnalysisPanelProps) {
                   {Object.entries(modules.matters.byStatus).map(([status, count]: [string, any]) => (
                     <div key={status} className="flex items-center justify-between text-sm">
                       <span className="capitalize">{status.replace('_', ' ')}</span>
-                      <CompactBadge variant="default" size="xs">{count}</CompactBadge>
+                      <Badge variant="default">{count}</Badge>
                     </div>
                   ))}
                 </div>
@@ -181,7 +181,7 @@ export function AnalysisPanel({ data }: AnalysisPanelProps) {
                   {modules.activity.mostUsedPages.slice(0, 5).map((page: any, i: number) => (
                     <div key={i} className="flex items-center justify-between text-sm">
                       <span>{page.page}</span>
-                      <CompactBadge variant="default" size="xs">{page.count}</CompactBadge>
+                      <Badge variant="default">{page.count}</Badge>
                     </div>
                   ))}
                 </div>
@@ -232,9 +232,9 @@ function AnalysisSection({ title, icon, metrics }: AnalysisSectionProps) {
             <div className="flex items-center gap-2">
               <span className="font-medium">{metric.value}</span>
               {metric.badge && (
-                <CompactBadge variant={metric.badge} size="xs">
+                <Badge variant={metric.badge}>
                   {metric.badge === "success" ? "✓" : "!"}
-                </CompactBadge>
+                </Badge>
               )}
             </div>
           </div>

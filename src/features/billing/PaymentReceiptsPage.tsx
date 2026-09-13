@@ -3,6 +3,7 @@ import { useQuery, useMutation } from "convex/react";
 import { api } from "@convex/_generated/api";
 import type { Id } from "@convex/_generated/dataModel";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { EmptyState } from "@/components/primitives";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -174,10 +175,11 @@ const PaymentReceiptsPage = () => {
               <p className="text-muted-foreground">Loading payments...</p>
             </div>
           ) : filtered.length === 0 ? (
-            <div className="text-center py-4">
-              <Receipt className="h-12 w-12 mx-auto mb-3 opacity-30" />
-              <p className="text-muted-foreground">{search || statusFilter !== "all" ? "No matching payments" : "No payments recorded yet"}</p>
-            </div>
+            <EmptyState
+              icon={Receipt}
+              title={search || statusFilter !== "all" ? "No matching payments" : "No payments recorded yet"}
+              description="Recorded payments and receipts will appear here."
+            />
           ) : (
             <div className="overflow-x-auto border rounded-lg">
               <table className="w-full text-sm">

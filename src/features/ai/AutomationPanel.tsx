@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { useQuery, useMutation } from "convex/react";
 import { api } from "@convex/_generated/api";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -20,7 +20,7 @@ import {
   CheckSquare
 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { CompactBadge } from "@/components/compact";
+import { Badge } from "@/components/ui/badge";
 
 export function AutomationPanel() {
   const [showPresets, setShowPresets] = useState(false);
@@ -91,9 +91,9 @@ export function AutomationPanel() {
             <CardTitle className="section-title-compact flex items-center gap-2">
               <Zap className="h-5 w-5 text-purple-500" />
               Automation Rules
-              <CompactBadge variant="default" size="xs">
+              <Badge variant="default">
                 {rules.filter((r: any) => r.enabled).length} Active
-              </CompactBadge>
+              </Badge>
             </CardTitle>
             <Dialog open={showPresets} onOpenChange={setShowPresets}>
               <DialogTrigger asChild>
@@ -177,15 +177,15 @@ export function AutomationPanel() {
                     <div className="flex items-center gap-2 mb-1">
                       <span className="font-medium text-sm">{rule.name}</span>
                       {rule.enabled ? (
-                        <CompactBadge variant="success" size="xs">
+                        <Badge variant="success">
                           <Play className="h-3 w-3 mr-1" />
                           Active
-                        </CompactBadge>
+                        </Badge>
                       ) : (
-                        <CompactBadge variant="default" size="xs">
+                        <Badge variant="default">
                           <Pause className="h-3 w-3 mr-1" />
                           Paused
-                        </CompactBadge>
+                        </Badge>
                       )}
                     </div>
                     <p className="text-xs text-muted-foreground mb-2">
@@ -215,7 +215,7 @@ export function AutomationPanel() {
                       <div className="mt-2 text-xs text-muted-foreground">
                         Executed {rule.runCount} time{rule.runCount !== 1 ? "s" : ""}
                         {rule.lastRun && (
-                          <> — Last run {new Date(rule.lastRun).toLocaleString()}</>
+                          <> • Last run {new Date(rule.lastRun).toLocaleString()}</>
                         )}
                       </div>
                     )}

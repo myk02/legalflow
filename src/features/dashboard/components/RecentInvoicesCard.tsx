@@ -1,4 +1,4 @@
-﻿import { useMemo } from "react";
+import { useMemo } from "react";
 import { useQuery } from "convex/react";
 import { api } from "@convex/_generated/api";
 import { Link } from "react-router-dom";
@@ -49,7 +49,7 @@ export function RecentInvoicesCard() {
       </div>
       <div className="legal-panel-body flex-1">
         {recent.length === 0 ? (
-          <p className="text-sm py-4 text-center" style={{ color: "var(--color-text-secondary)" }}>
+          <p className="text-sm py-4 text-center text-text-secondary">
             No invoices yet.
           </p>
         ) : (
@@ -73,8 +73,7 @@ export function RecentInvoicesCard() {
                         <span className="block truncate max-w-[200px]">{clientName(inv.clientId)}</span>
                         {title && (
                           <span
-                            className="block text-xs truncate max-w-[200px]"
-                            style={{ color: "var(--color-text-secondary)" }}
+                            className="block text-xs truncate max-w-[200px] text-text-secondary"
                           >
                             {title}
                           </span>

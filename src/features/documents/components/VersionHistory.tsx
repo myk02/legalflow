@@ -1,4 +1,4 @@
-﻿import { useQuery, useMutation } from "convex/react";
+import { useQuery, useMutation } from "convex/react";
 import { api } from "@convex/_generated/api";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -71,15 +71,15 @@ export const VersionHistory = ({ documentId }: VersionHistoryProps) => {
     };
 
     if (!document) {
-        return <div className="text-center py-4" style={{ color: "var(--color-text-secondary)" }}>Loading...</div>;
+        return <div className="text-center py-4 text-text-secondary">Loading...</div>;
     }
 
     return (
         <div className="space-y-2">
             <div className="flex items-center justify-between">
                 <div>
-                    <h3 className="text-lg font-semibold" style={{ color: "var(--color-text-primary)" }}>Version History</h3>
-                    <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>
+                    <h3 className="text-lg font-semibold text-text-primary">Version History</h3>
+                    <p className="text-sm text-text-secondary">
                       Current version: {document.version}
                     </p>
                 </div>
@@ -87,7 +87,7 @@ export const VersionHistory = ({ documentId }: VersionHistoryProps) => {
 
             {!versions || versions.length === 0 ? (
                 <Card>
-                <CardContent className="py-4 text-center" style={{ color: "var(--color-text-secondary)" }}>
+                <CardContent className="py-4 text-center text-text-secondary">
                   <Clock className="h-12 w-12 mx-auto mb-3" style={{ opacity: 0.2, color: "var(--color-text-secondary)" }} />
                   <p>No version history yet</p>
                   <p className="text-sm mt-1">Upload a new version to see history</p>
@@ -103,21 +103,21 @@ export const VersionHistory = ({ documentId }: VersionHistoryProps) => {
                                     <div className="flex items-start justify-between gap-2">
                                         <div className="flex items-start gap-2 flex-1">
                                             <div className="h-10 w-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: "rgba(184, 149, 42, 0.1)" }}>
-                                                <FileText className="h-5 w-5" style={{ color: "var(--color-accent)" }} />
+                                                <FileText className="h-5 w-5 text-accent" />
                                             </div>
                                             <div className="flex-1 min-w-0">
                                                 <div className="flex items-center gap-2">
-                                                    <h4 className="font-medium text-sm" style={{ color: "var(--color-text-primary)" }}>Version {version.version}</h4>
+                                                    <h4 className="font-medium text-sm text-text-primary">Version {version.version}</h4>
                                                     {isCurrentVersion && (
                                                         <Badge variant="default" className="text-xs" style={{ background: "var(--color-accent)" }}>
                                                             Current
                                                         </Badge>
                                                     )}
                                                 </div>
-                                                <p className="text-xs mt-1" style={{ color: "var(--color-text-secondary)" }}>
+                                                <p className="text-xs mt-1 text-text-secondary">
                                                     {version.content || "No content URL"}
                                                 </p>
-                                                <div className="flex items-center gap-2 mt-2 text-xs" style={{ color: "var(--color-text-secondary)" }}>
+                                                <div className="flex items-center gap-2 mt-2 text-xs text-text-secondary">
                                                     <span className="flex items-center gap-1">
                                                         <Clock className="h-3 w-3" />
                                                         {format(new Date(version.createdAt), "MMM d, yyyy 'at' h:mm a")}
@@ -126,7 +126,7 @@ export const VersionHistory = ({ documentId }: VersionHistoryProps) => {
                                                     <span>{version.createdBy}</span>
                                                 </div>
                                                 {version.changes && (
-                                                    <p className="text-xs mt-2 italic" style={{ color: "var(--color-text-secondary)" }}>
+                                                    <p className="text-xs mt-2 italic text-text-secondary">
                                                         "{version.changes}"
                                                     </p>
                                                 )}

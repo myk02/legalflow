@@ -25,10 +25,20 @@ export const getInvoicesNeedingReminders = internalQuery({
     const threeDaysStart = threeDaysFromNow - 12 * 60 * 60 * 1000;
     const threeDaysEnd = threeDaysFromNow + 12 * 60 * 60 * 1000;
 
-    const allInvoices = await ctx.db.query("invoices").collect();
+    // Narrow by status first (paid/draft never need reminders), then apply
+    // the due-date window in code.
+    const [sent, overdue] = await Promise.all([
+      ctx.db
+        .query("invoices")
+        .withIndex("by_status", (q) => q.eq("status", "sent"))
+        .collect(),
+      ctx.db
+        .query("invoices")
+        .withIndex("by_status", (q) => q.eq("status", "overdue"))
+        .collect(),
+    ]);
 
-    return allInvoices.filter((invoice) => {
-      if (invoice.status === "paid" || invoice.status === "draft") return false;
+    return [...sent, ...overdue].filter((invoice) => {
       const dueDate = invoice.dueDate;
       const isDueInThreeDays = dueDate >= threeDaysStart && dueDate <= threeDaysEnd;
       const isOverdue = dueDate < now;
@@ -59,12 +69,8 @@ export const getRemindableInvoices = query({
 
           const lastReminder = await ctx.db
             .query("communicationLog")
-            .filter((q) =>
-              q.and(
-                q.eq(q.field("clientId"), invoice.clientId),
-                q.eq(q.field("type"), "payment_reminder"),
-                q.eq(q.field("subject"), `Payment Reminder - Invoice #${invoice.invoiceNumber} Due ${new Date(invoice.dueDate).toLocaleDateString()}`)
-              )
+            .withIndex("by_client_type", (q) =>
+              q.eq("clientId", invoice.clientId).eq("type", "payment_reminder")
             )
             .order("desc")
             .first();
@@ -108,7 +114,7 @@ export const sendAutomatedReminders = internalMutation({
       return { sent: 0, skipped: 0, total: 0, message: "Reminders disabled" };
     }
 
-    const invoices: any[] = await ctx.runQuery(internal.invoiceReminders.getInvoicesNeedingReminders as any);
+    const invoices = await ctx.runQuery(internal.invoiceReminders.getInvoicesNeedingReminders);
 
     let sentCount = 0;
     let skippedCount = 0;
@@ -116,19 +122,15 @@ export const sendAutomatedReminders = internalMutation({
     for (const invoice of invoices) {
       try {
         const client = await ctx.db.get(invoice.clientId);
-        if (!client || !(client as any).email) {
+        if (!client || !client.email) {
           skippedCount++;
           continue;
         }
 
         const lastReminderCheck = await ctx.db
           .query("communicationLog")
-          .filter((q) =>
-            q.and(
-              q.eq(q.field("clientId"), invoice.clientId),
-              q.eq(q.field("type"), "payment_reminder"),
-              q.eq(q.field("subject"), `Payment Reminder - Invoice #${invoice.invoiceNumber}`)
-            )
+          .withIndex("by_client_type", (q) =>
+            q.eq("clientId", invoice.clientId).eq("type", "payment_reminder")
           )
           .order("desc")
           .first();

@@ -54,7 +54,7 @@ export const PaymentReminderDialog = ({
       <DialogContent className="max-w-[95vw] sm:max-w-[650px]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Bell className="h-5 w-5" style={{ color: "var(--color-accent)" }} />
+            <Bell className="h-5 w-5 text-accent" />
             Send Payment Reminder
           </DialogTitle>
           <DialogDescription>
@@ -74,33 +74,33 @@ export const PaymentReminderDialog = ({
               </AlertDescription>
             </Alert>
           ) : (
-            <Alert style={{ backgroundColor: "rgba(26, 39, 68, 0.06)", borderColor: "var(--color-border)" }}>
-              <Info className="h-4 w-4" style={{ color: "var(--color-primary)" }} />
-              <AlertDescription style={{ color: "var(--color-text-primary)" }}>
+            <Alert className="border-border bg-muted/50">
+              <Info className="h-4 w-4 text-text-primary" />
+              <AlertDescription className="text-text-primary">
                 A professional payment reminder will be sent to the client via email.
               </AlertDescription>
             </Alert>
           )}
 
           {/* Invoice Details */}
-          <div className="p-2 rounded-lg" style={{ backgroundColor: "var(--color-bg)" }}>
-            <h3 className="font-semibold text-sm" style={{ color: "var(--color-text-primary)" }}>Invoice Details</h3>
+          <div className="p-2 rounded-lg bg-background">
+            <h3 className="font-semibold text-sm text-text-primary">Invoice Details</h3>
             <div className="grid grid-cols-2 gap-2 text-sm">
               <div>
-                <span style={{ color: "var(--color-text-secondary)" }}>Invoice Number:</span>
-                <p className="font-semibold" style={{ color: "var(--color-text-primary)" }}>{invoiceNumber}</p>
+                <span className="text-text-secondary">Invoice Number:</span>
+                <p className="font-semibold text-text-primary">{invoiceNumber}</p>
               </div>
               <div>
-                <span style={{ color: "var(--color-text-secondary)" }}>Client:</span>
-                <p className="font-semibold" style={{ color: "var(--color-text-primary)" }}>{clientName}</p>
+                <span className="text-text-secondary">Client:</span>
+                <p className="font-semibold text-text-primary">{clientName}</p>
               </div>
               <div>
-                <span style={{ color: "var(--color-text-secondary)" }}>Amount Due:</span>
-                <p className="font-semibold text-lg" style={{ color: "var(--color-text-primary)" }}>KES {amount.toLocaleString()}</p>
+                <span className="text-text-secondary">Amount Due:</span>
+                <p className="font-semibold text-lg text-text-primary">KES {amount.toLocaleString()}</p>
               </div>
               <div>
-                <span style={{ color: "var(--color-text-secondary)" }}>Due Date:</span>
-                <p className={`font-semibold ${isOverdue ? '' : ''}`} style={{ color: isOverdue ? "var(--color-danger)" : "var(--color-text-primary)" }}>
+                <span className="text-text-secondary">Due Date:</span>
+                <p className={isOverdue ? "font-semibold text-danger" : "font-semibold text-text-primary"}>
                   {new Date(dueDate).toLocaleDateString()}
                 </p>
               </div>
@@ -109,41 +109,41 @@ export const PaymentReminderDialog = ({
 
           {/* Email Content Preview */}
           <div className="space-y-2">
-            <h3 className="font-semibold text-sm" style={{ color: "var(--color-text-primary)" }}>Email Will Include:</h3>
+            <h3 className="font-semibold text-sm text-text-primary">Email Will Include:</h3>
             <div className="space-y-2 text-sm">
               <div className="flex items-start gap-2">
-                <Mail className="h-4 w-4 mt-0.5" style={{ color: "var(--color-text-secondary)" }} />
+                <Mail className="h-4 w-4 mt-0.5 text-text-secondary" />
                 <div>
-                  <p className="font-medium" style={{ color: "var(--color-text-primary)" }}>Personalized greeting with client's first name</p>
-                  <p className="text-xs" style={{ color: "var(--color-text-secondary)" }}>Professional and courteous tone</p>
+                  <p className="font-medium text-text-primary">Personalized greeting with client's first name</p>
+                  <p className="text-xs text-text-secondary">Professional and courteous tone</p>
                 </div>
               </div>
               <div className="flex items-start gap-2">
-                <Info className="h-4 w-4 mt-0.5" style={{ color: "var(--color-text-secondary)" }} />
+                <Info className="h-4 w-4 mt-0.5 text-text-secondary" />
                 <div>
-                  <p className="font-medium" style={{ color: "var(--color-text-primary)" }}>Complete invoice details and line items</p>
-                  <p className="text-xs" style={{ color: "var(--color-text-secondary)" }}>Invoice number, dates, services provided, and amounts</p>
+                  <p className="font-medium text-text-primary">Complete invoice details and line items</p>
+                  <p className="text-xs text-text-secondary">Invoice number, dates, services provided, and amounts</p>
                 </div>
               </div>
               <div className="flex items-start gap-2">
-                <CreditCard className="h-4 w-4 mt-0.5" style={{ color: "var(--color-text-secondary)" }} />
+                <CreditCard className="h-4 w-4 mt-0.5 text-text-secondary" />
                 <div>
-                  <p className="font-medium" style={{ color: "var(--color-text-primary)" }}>Online payment link</p>
-                  <p className="text-xs" style={{ color: "var(--color-text-secondary)" }}>Secure payment portal with card and M-PESA options</p>
+                  <p className="font-medium text-text-primary">Online payment link</p>
+                  <p className="text-xs text-text-secondary">Secure payment portal with card and M-PESA options</p>
                 </div>
               </div>
               <div className="flex items-start gap-2">
-                <Building2 className="h-4 w-4 mt-0.5" style={{ color: "var(--color-text-secondary)" }} />
+                <Building2 className="h-4 w-4 mt-0.5 text-text-secondary" />
                 <div>
-                  <p className="font-medium" style={{ color: "var(--color-text-primary)" }}>Bank transfer details</p>
-                  <p className="text-xs" style={{ color: "var(--color-text-secondary)" }}>Complete banking information from your settings</p>
+                  <p className="font-medium text-text-primary">Bank transfer details</p>
+                  <p className="text-xs text-text-secondary">Complete banking information from your settings</p>
                 </div>
               </div>
               <div className="flex items-start gap-2">
-                <Phone className="h-4 w-4 mt-0.5" style={{ color: "var(--color-text-secondary)" }} />
+                <Phone className="h-4 w-4 mt-0.5 text-text-secondary" />
                 <div>
-                  <p className="font-medium" style={{ color: "var(--color-text-primary)" }}>Contact information</p>
-                  <p className="text-xs" style={{ color: "var(--color-text-secondary)" }}>Billing department email and phone for questions</p>
+                  <p className="font-medium text-text-primary">Contact information</p>
+                  <p className="text-xs text-text-secondary">Billing department email and phone for questions</p>
                 </div>
               </div>
             </div>

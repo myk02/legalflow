@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { CompactBadge } from "@/components/compact";
+import { Badge } from "@/components/ui/badge";
 import { TrendingUp, TrendingDown, Minus } from "lucide-react";
 
 interface PracticeHealthScoreProps {
@@ -62,9 +62,9 @@ export function PracticeHealthScore({ data }: PracticeHealthScoreProps) {
           <div className="flex-1">
             <div className="flex items-center gap-2 mb-1">
               <h3 className="text-lg font-semibold">Practice Health Score</h3>
-              <CompactBadge variant={badge.variant} size="xs">
+              <Badge variant={badge.variant}>
                 {badge.label}
-              </CompactBadge>
+              </Badge>
             </div>
             <p className="text-sm text-muted-foreground">
               {summary.headline || "Analyzing your practice performance..."}

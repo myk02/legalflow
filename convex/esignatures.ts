@@ -1,12 +1,11 @@
 import { v } from "convex/values";
 import { mutation, query } from "./_generated/server";
-import { getAuthUserId } from "./auth";
+import { getAuthUserId, requireStaff } from "./auth";
 import { Id } from "./_generated/dataModel";
 import { internal } from "./_generated/api";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const signatureWorkflows =
-  internal["email/signatureWorkflows" as keyof typeof internal] as any;
+const signatureWorkflows = internal.email.signatureWorkflows;
 
 function generateAccessToken(): string {
   const uuid =
@@ -30,6 +29,7 @@ export const list = query({
     ),
   },
   handler: async (ctx, args) => {
+    await requireStaff(ctx);
     const userId = await getAuthUserId(ctx);
     if (!userId) return [];
 
@@ -53,6 +53,7 @@ export const list = query({
 export const getById = query({
   args: { id: v.id("signatureRequests") },
   handler: async (ctx, args) => {
+    await requireStaff(ctx);
     const userId = await getAuthUserId(ctx);
     if (!userId) return null;
     const request = await ctx.db.get(args.id);

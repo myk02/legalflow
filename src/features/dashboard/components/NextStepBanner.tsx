@@ -52,29 +52,19 @@ export function NextStepBanner({
             };
 
   return (
-    <div
-      className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border px-5 py-4"
-      style={{
-        background: "var(--color-surface)",
-        borderColor: "var(--color-border)",
-        boxShadow: "var(--shadow-card)",
-      }}
-    >
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-border bg-card px-5 py-4 shadow-card">
       <div className="flex items-start gap-2 min-w-0">
-        <span
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
-          style={{ background: "rgba(184, 149, 42, 0.12)", color: "var(--color-accent)" }}
-        >
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
           <Sparkles className="h-5 w-5" />
         </span>
         <div className="min-w-0">
-          <p className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>
+          <p className="text-sm font-semibold text-text-primary">
             Suggested next step
           </p>
-          <p className="text-sm font-medium mt-0.5" style={{ color: "var(--color-text-primary)" }}>
+          <p className="text-sm font-medium mt-0.5 text-text-primary">
             {step.title}
           </p>
-          <p className="text-xs mt-1" style={{ color: "var(--color-text-secondary)" }}>
+          <p className="text-xs mt-1 text-text-secondary">
             {step.description}
           </p>
         </div>

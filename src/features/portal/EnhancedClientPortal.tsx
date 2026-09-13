@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useUser, useClerk } from "@clerk/clerk-react";
 import { useQuery } from "convex/react";
 import { api } from "@convex/_generated/api";
@@ -39,12 +39,10 @@ export default function EnhancedClientPortal() {
   const clientName = user?.fullName || user?.firstName || "Client";
   const userImage = user?.imageUrl;
 
-  const portalData = useQuery(api.portal.getClientPortalData);
-  const portalDataEnhanced = useQuery(
-    api.portalEnhanced.getEnhancedPortalData,
-    portalData?.status === "ok" ? { clientId: portalData.client._id } : "skip"
-  );
-  const unreadMessages = portalDataEnhanced?.unreadMessages || 0;
+  // Single portal query: session-derived client + full payload
+  // (matters, documents, invoices, threads, unread count). No waterfall.
+  const portalData = useQuery(api.portal.getPortalData, {});
+  const unreadMessages = portalData?.status === "ok" ? portalData.unreadMessages : 0;
 
   // Must define all hooks before any early returns
   // Online invoice payments via Paystack (M-PESA / card) now wired.

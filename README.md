@@ -1,6 +1,13 @@
 # LegalFlow — Legal Practice Management Platform
 
+[![Live app](https://img.shields.io/badge/live-law--ten--iota.vercel.app-brightgreen)](https://law-ten-iota.vercel.app)
+![React](https://img.shields.io/badge/react-18-blue)
+![Convex](https://img.shields.io/badge/backend-convex-orange)
+![M-Pesa](https://img.shields.io/badge/payments-M--Pesa-green)
+
 A full-featured, modern legal practice management SaaS for law firms to manage cases, clients, billing, documents, scheduling, communications, reporting, and compliance — all from a single real-time web application.
+
+**Live:** [law-ten-iota.vercel.app](https://law-ten-iota.vercel.app)
 
 ## Tech Stack
 
@@ -9,7 +16,7 @@ A full-featured, modern legal practice management SaaS for law firms to manage c
 | React 18, TypeScript, Vite 7 | Convex (serverless) | Vercel (hosting) |
 | Tailwind CSS 3, shadcn/ui | Clerk (auth) | Convex Cloud |
 | Framer Motion, FullCalendar | Resend + Mailjet (email) | GitHub |
-| PWA, Vitest, Testing Library | Twilio (SMS), PayPal | Sentry (monitoring) |
+| PWA, Vitest, Testing Library | Paystack + M-Pesa (payments) | Sentry (monitoring) |
 
 ## Features
 
@@ -38,10 +45,10 @@ Signature requests with full audit trail; browser-based signature pad; status tr
 Multi-view calendar (month, week, day, list); appointments linked to matters/clients; configurable appointment types; attorney availability with buffer times; Google Calendar and Outlook Calendar two-way sync (OAuth); auto-generated video conference links; quick-add appointment creation.
 
 ### Email & Communication
-Transactional emails via Resend (invoices, receipts, appointment confirmations, client welcome, case updates, team invites); email campaigns via Mailjet (bulk with HTML templates, open/click tracking); AI-powered client email drafting (OpenRouter); Gmail OAuth integration; customizable email templates with variables; lead automation workflows.
+Transactional emails via Resend (invoices, receipts, appointment confirmations, client welcome, case updates, team invites); email campaigns via Mailjet (bulk with HTML templates, open/click tracking); AI-powered client email drafting (OpenRouter); Gmail OAuth integration; customizable email templates with variables; lead automation workflows. Nodemailer Gmail-SMTP is a deprecated fallback only.
 
-### SMS Messaging
-Two-way SMS conversations via Twilio; conversation threading with unread counts; SMS templates with variables; delivery status tracking (queued, sent, delivered, failed, read); conversation archiving.
+### SMS Messaging (planned — currently DB-only, no live gateway)
+Two-way SMS conversations schema via `smsConversations/smsMessages/smsTemplates`; UI quarantined until a real Twilio send is wired. Conversation threading with unread counts; SMS templates with variables; delivery status tracking (queued, sent, delivered, failed, read); conversation archiving.
 
 ### AI & Intelligence
 AI insights panel (deadline risks, unbilled opportunities, cash flow predictions); multi-agent AI system with activity stream, critical alerts, practice health score; matter intelligence (case strength, risk factors, recommendations); time suggestions from activity patterns; document analysis (parties, dates, clauses, risk flags); deadline calculator from court rules; client chatbot; natural language query; case outcome predictions; interactive interview agent for document drafting; AI-assisted document refinement; automation rules engine with triggers and actions.
@@ -56,7 +63,7 @@ Secure login via Clerk; dashboard with case overview and updates; case viewing w
 Role-based access (Admin, Attorney, Paralegal, Staff, Viewer); team invitations; permission management; active/invited/inactive status tracking; last active timestamps.
 
 ### Settings
-Firm profile, billing configuration (rates, currency, invoice prefix, payment terms), appearance (light/dark/system theme, accent color), notification toggles, integrations (Gmail, Google Calendar, Outlook Calendar), team management, account security (2FA, sessions, audit log), payment methods, subscription management (PayPal), data export and deletion.
+Firm profile, billing configuration (rates, currency, invoice prefix, payment terms), appearance (light/dark/system theme, accent color), notification toggles, integrations (Gmail, Google Calendar, Outlook Calendar), team management, account security (2FA, sessions, audit log), payment methods, subscription management (Paystack + M-Pesa), data export and deletion.
 
 ### Search
 Global advanced search across matters, clients, documents, invoices, tasks, messages; saved searches with filters.
@@ -112,3 +119,7 @@ Server-side variables go in Convex dashboard > Environment Variables.
 **Frontend:** Connect repo to Vercel, add `VITE_*` env vars, deploy.
 
 **Backend:** `npx convex deploy -y`
+
+---
+
+Built by [Mike Waitindi](https://mikeships.vercel.app).

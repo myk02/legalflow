@@ -47,7 +47,7 @@ export const PaymentsTab = ({
         <CardContent className="p-2">
           <div className="flex flex-col sm:flex-row gap-2">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4" style={{ color: "var(--color-text-secondary)" }} />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-text-secondary" />
               <Input
                 placeholder="Search payments..."
                 value={searchQuery}
@@ -69,8 +69,8 @@ export const PaymentsTab = ({
           <Card className="legal-panel legal-panel--static">
             <CardContent className="p-12 text-center">
               <CreditCard className="h-12 w-12 mx-auto mb-3" style={{ color: "var(--color-text-secondary)", opacity: 0.5 }} />
-              <p className="font-medium" style={{ color: "var(--color-text-secondary)" }}>No payments recorded</p>
-              <p className="text-sm mt-1" style={{ color: "var(--color-text-secondary)" }}>
+              <p className="font-medium text-text-secondary">No payments recorded</p>
+              <p className="text-sm mt-1 text-text-secondary">
                 {searchQuery 
                   ? "No payments match your search"
                   : "Record payments to track your cash flow"}
@@ -91,7 +91,7 @@ export const PaymentsTab = ({
                     <div className="flex-1 space-y-2">
                       {/* Client and Status */}
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h3 className="font-bold text-lg" style={{ color: "var(--color-text-primary)" }}>{getClientName(payment.clientId)}</h3>
+                        <h3 className="font-bold text-lg text-text-primary">{getClientName(payment.clientId)}</h3>
                         {payment.receiptSent && (
                           <Badge style={{ backgroundColor: "rgba(46, 125, 50, 0.12)", color: "var(--color-success)" }}>
                             <CheckCircle2 className="h-3 w-3 mr-1" />
@@ -101,7 +101,7 @@ export const PaymentsTab = ({
                       </div>
 
                       {/* Payment Details */}
-                      <div className="flex flex-wrap gap-2 text-sm" style={{ color: "var(--color-text-secondary)" }}>
+                      <div className="flex flex-wrap gap-2 text-sm text-text-secondary">
                         <div className="flex items-center gap-2">
                           <Calendar className="h-4 w-4" />
                           <span>{format(new Date(payment.paymentDate), "MMM d, yyyy")}</span>
@@ -121,7 +121,7 @@ export const PaymentsTab = ({
 
                       {/* Email Warning */}
                       {!client?.email && (
-                        <div className="flex items-center gap-2 text-sm" style={{ color: "var(--color-accent)" }}>
+                        <div className="flex items-center gap-2 text-sm text-accent">
                           <span>No email address on file</span>
                         </div>
                       )}
@@ -130,7 +130,7 @@ export const PaymentsTab = ({
                     {/* Amount and Actions */}
                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2">
                       <div className="text-left sm:text-right">
-                        <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>Amount</p>
+                        <p className="text-sm text-text-secondary">Amount</p>
                         <p className="text-2xl font-bold" style={{ color: "var(--color-success)" }}>
                           KES {payment.amount.toLocaleString()}
                         </p>

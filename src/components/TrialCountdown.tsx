@@ -58,7 +58,7 @@ export const TrialCountdown = () => {
       });
       setTimeout(() => window.location.reload(), 500);
     } catch (error) {
-      console.error("? Manual creation failed:", error);
+      console.error("Manual trial creation failed:", error);
       toast.error("Failed to initialize trial. Please refresh the page.");
     }
   };

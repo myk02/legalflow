@@ -1,4 +1,4 @@
-﻿import { useQuery } from "convex/react";
+import { useQuery } from "convex/react";
 import { api } from "@convex/_generated/api";
 import { useAuth } from "@clerk/clerk-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,7 +12,7 @@ import {
   Search,
   Eye
 } from "lucide-react";
-import { CompactBadge } from "@/components/compact";
+import { Badge } from "@/components/ui/badge";
 
 const activityIcons: Record<string, any> = {
   page_view: <Eye className="h-3 w-3" />,
@@ -62,10 +62,10 @@ export function ActivityStream() {
             <Activity className="h-5 w-5 text-primary animate-pulse" />
             Live Activity Stream
           </CardTitle>
-          <CompactBadge variant="success" size="xs">
+          <Badge variant="success">
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse mr-1" />
             Live
-          </CompactBadge>
+          </Badge>
         </div>
       </CardHeader>
       <CardContent>

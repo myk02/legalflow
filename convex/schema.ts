@@ -403,7 +403,8 @@ export default defineSchema({
     .index("by_user", ["userId"])
     .index("by_matterId", ["matterId"])
     .index("by_assignedTo", ["assignedTo"])
-    .index("by_status", ["status"]),
+    .index("by_status", ["status"])
+    .index("by_dueDate", ["dueDate"]),
 
   // Appointments
   appointments: defineTable({
@@ -430,7 +431,8 @@ export default defineSchema({
   })
     .index("by_user", ["userId"])
     .index("by_start", ["start"])
-    .index("by_matterId", ["matterId"]),
+    .index("by_matterId", ["matterId"])
+    .index("by_clientId", ["clientId"]),
 
   // Settings - firm-wide settings (single record)
   settings: defineTable({
@@ -478,7 +480,7 @@ export default defineSchema({
     businessDaysOnly: v.boolean(),
     sourceAct: v.optional(v.string()),
     category: v.optional(v.string()),
-  }),
+  }).index("by_jurisdiction", ["jurisdiction"]),
 
   // Deadline rules
   deadlineRules: defineTable({
@@ -563,7 +565,7 @@ export default defineSchema({
     relationship: v.optional(v.string()),
     contactInfo: v.optional(v.string()),
     addedDate: v.number(),
-  }),
+  }).index("by_client", ["clientId"]),
 
   // Compliance alerts
   complianceAlerts: defineTable({
@@ -644,19 +646,6 @@ export default defineSchema({
     .index("by_user", ["userId"])
     .index("by_matter", ["matterId"]),
 
-  // Benchmarks
-  benchmarks: defineTable({
-    practiceArea: v.optional(v.string()),
-    metricType: v.optional(v.string()),
-    value: v.number(),
-    percentile50: v.number(),
-    percentile75: v.number(),
-    percentile90: v.number(),
-    sampleSize: v.number(),
-    lastUpdated: v.number(),
-    jurisdiction: v.optional(v.string()),
-  }),
-
   // Communication log
   communicationLog: defineTable({
     clientId: v.optional(v.id("clients")),
@@ -671,7 +660,10 @@ export default defineSchema({
     automationRuleId: v.optional(v.id("automationRules")),
   })
     .index("by_matterId", ["matterId"])
-    .index("by_clientId", ["clientId"]),
+    .index("by_clientId", ["clientId"])
+    .index("by_type", ["type"])
+    .index("by_status", ["status"])
+    .index("by_client_type", ["clientId", "type"]),
 
   // Document metadata
   documentMetadata: defineTable({
@@ -1389,7 +1381,7 @@ export default defineSchema({
     maxAdvance: v.number(),
     price: v.optional(v.number()),
     createdAt: v.number(),
-  }),
+  }).index("by_active_selfsched", ["isActive", "allowSelfScheduling"]),
 
   // Communication events
   communicationEvents: defineTable({

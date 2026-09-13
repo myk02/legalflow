@@ -43,12 +43,12 @@ export function ReportViewer() {
       <LegalPageShell
         className="legal-emerald"
         title="Report"
-        description="Loading…"
+        description="Loading..."
         icon={FileText}
         back={{ label: "Reports", href: "/reports/library" }}
       >
         <div className="flex items-center justify-center py-16">
-          <RefreshCw className="h-6 w-6 animate-spin" style={{ color: "var(--color-text-secondary)" }} />
+          <RefreshCw className="h-6 w-6 animate-spin text-text-secondary" />
         </div>
       </LegalPageShell>
     );
@@ -123,7 +123,7 @@ export function ReportViewer() {
   const renderTable = () => {
     if (!data || data.length === 0) {
       return (
-        <div className="text-center py-4" style={{ color: "var(--color-text-secondary)" }}>
+        <div className="text-center py-4 text-text-secondary">
           No data to display
         </div>
       );
@@ -207,7 +207,7 @@ export function ReportViewer() {
         <CardHeader>
           <CardTitle className="text-sm font-semibold">Results</CardTitle>
           <CardDescription>
-            {rowCount} {rowCount === 1 ? "record" : "records"} · Last updated:{" "}
+            {rowCount} {rowCount === 1 ? "record" : "records"} Â· Last updated:{" "}
             {new Date(executedAt).toLocaleString()}
           </CardDescription>
         </CardHeader>

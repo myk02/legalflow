@@ -64,7 +64,7 @@ export const UpcomingDeadlinesCard = () => {
     <section className="legal-panel h-full flex flex-col">
       <header className="legal-panel-header">
         <div className="flex items-center gap-2">
-          <Calendar className="h-5 w-5" style={{ color: "var(--color-accent)" }} />
+          <Calendar className="h-5 w-5 text-accent" />
           <h2 className="legal-panel-title">Upcoming Events</h2>
         </div>
         <Link to="/calendar" className="legal-link-gold">
@@ -74,7 +74,7 @@ export const UpcomingDeadlinesCard = () => {
 
       <div className="legal-panel-body flex-1">
         {upcomingDeadlines.length === 0 ? (
-          <div className="text-center py-4" style={{ color: "var(--color-text-secondary)" }}>
+          <div className="text-center py-4 text-text-secondary">
             <Calendar className="h-10 w-10 mx-auto mb-2 opacity-25" />
             <p className="text-sm">No events in the next 7 days</p>
             <p className="text-xs mt-1">You&apos;re all caught up!</p>
@@ -90,21 +90,19 @@ export const UpcomingDeadlinesCard = () => {
                   <Icon className="h-4 w-4" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="font-semibold text-sm truncate" style={{ color: "var(--color-text-primary)" }}>
+                  <p className="font-semibold text-sm truncate text-text-primary">
                     {deadline.title}
                   </p>
                   {matterTitle && (
                     <p
-                      className="text-xs truncate flex items-center gap-1 mt-0.5"
-                      style={{ color: "var(--color-text-secondary)" }}
+                      className="text-xs truncate flex items-center gap-1 mt-0.5 text-text-secondary"
                     >
                       <Briefcase className="h-3 w-3 shrink-0" />
                       {matterTitle}
                     </p>
                   )}
                   <p
-                    className="text-xs mt-0.5 flex items-center gap-1"
-                    style={{ color: "var(--color-text-secondary)" }}
+                    className="text-xs mt-0.5 flex items-center gap-1 text-text-secondary"
                   >
                     <Clock className="h-3 w-3 shrink-0" />
                     {format(new Date(deadline.date), "MMM d, h:mm a")}

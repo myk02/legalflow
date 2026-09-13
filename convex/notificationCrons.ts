@@ -20,7 +20,12 @@ export const getAppointmentsNeedingReminders = internalQuery({
     const tomorrow = now + 24 * 60 * 60 * 1000;
     const tolerance = 12 * 60 * 60 * 1000;
 
-    const allAppointments = await ctx.db.query("appointments").collect();
+    const allAppointments = await ctx.db
+      .query("appointments")
+      .withIndex("by_start", (q) =>
+        q.gte("start", tomorrow - tolerance).lte("start", tomorrow + tolerance)
+      )
+      .collect();
 
     return allAppointments.filter((apt) => {
       if (apt.reminderSent) return false;
@@ -36,7 +41,10 @@ export const getTasksDueSoon = internalQuery({
     const now = Date.now();
     const tomorrow = now + 24 * 60 * 60 * 1000;
 
-    const allTasks = await ctx.db.query("tasks").collect();
+    const allTasks = await ctx.db
+      .query("tasks")
+      .withIndex("by_dueDate", (q) => q.lte("dueDate", tomorrow))
+      .collect();
 
     return allTasks.filter((task) => {
       if (task.status === "completed") return false;
@@ -50,7 +58,10 @@ export const getOverdueTasks = internalQuery({
   args: {},
   handler: async (ctx) => {
     const now = Date.now();
-    const allTasks = await ctx.db.query("tasks").collect();
+    const allTasks = await ctx.db
+      .query("tasks")
+      .withIndex("by_dueDate", (q) => q.lte("dueDate", now))
+      .collect();
 
     return allTasks.filter((task) => {
       if (task.status === "completed") return false;

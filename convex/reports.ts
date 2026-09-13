@@ -1,6 +1,7 @@
 import { query } from "./_generated/server";
 import { v } from "convex/values";
 import { requireStaff, getAuthUserId } from "./auth";
+import { getBillingTotals } from "./lib/billingTotals";
 
 const getPeriodDates = (period: "month" | "quarter" | "year") => {
   const now = new Date();
@@ -25,9 +26,8 @@ export const getDashboardStats = query({
     await requireStaff(ctx);
     const userId = await getAuthUserId(ctx);
     if (!userId) throw new Error("Unauthorized");
+    const { invoices, timeEntries, sent, overdue } = await getBillingTotals(ctx, userId);
     const matters = await ctx.db.query("matters").withIndex("by_user", (q) => q.eq("userId", userId)).collect();
-    const invoices = await ctx.db.query("invoices").withIndex("by_user", (q) => q.eq("userId", userId)).collect();
-    const timeEntries = await ctx.db.query("timeEntries").withIndex("by_user", (q) => q.eq("userId", userId)).collect();
 
     // Active Cases
     const activeMatters = matters.filter(m => m.status !== "closed" && m.status !== "settled");
@@ -43,10 +43,8 @@ export const getDashboardStats = query({
       .filter(t => t.date >= monthStart)
       .reduce((sum, t) => sum + t.duration, 0);
 
-    // Outstanding Invoices
-    const outstandingAmount = invoices
-      .filter(i => i.status === "sent" || i.status === "overdue")
-      .reduce((sum, i) => sum + i.total, 0);
+    // Outstanding Invoices (same source as billingSummary.get)
+    const outstandingAmount = sent + overdue;
 
     return {
       activeCases: activeMatters.length,

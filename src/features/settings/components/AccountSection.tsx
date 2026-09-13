@@ -49,7 +49,7 @@ export const AccountSection = () => {
   const TableRow = ({ label, children }: { label: string; children: React.ReactNode }) => (
     <tr className="border-b border-[var(--color-border)] last:border-b-0">
       <td className="py-3 px-4 w-1/3 align-top">
-        <label className="text-sm font-medium" style={{ color: "var(--color-text-primary)" }}>{label}</label>
+        <label className="text-sm font-medium text-text-primary">{label}</label>
       </td>
       <td className="py-3 px-4">{children}</td>
     </tr>
@@ -63,8 +63,8 @@ export const AccountSection = () => {
       <div className="legal-panel legal-panel--static overflow-hidden">
         <div className="legal-panel-header">
           <div>
-            <h3 className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>Your account</h3>
-            <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>Profile information from your sign-in provider</p>
+            <h3 className="text-sm font-semibold text-text-primary">Your account</h3>
+            <p className="text-xs mt-0.5 text-text-secondary">Profile information from your sign-in provider</p>
           </div>
         </div>
         <div className="legal-panel-body pt-0">
@@ -77,8 +77,8 @@ export const AccountSection = () => {
                     <AvatarFallback>{initials}</AvatarFallback>
                   </Avatar>
                   <div className="min-w-0">
-                    <p className="font-medium truncate" style={{ color: "var(--color-text-primary)" }}>{user?.fullName ?? "User"}</p>
-                    <p className="text-sm truncate" style={{ color: "var(--color-text-secondary)" }}>{user?.primaryEmailAddress?.emailAddress}</p>
+                    <p className="font-medium truncate text-text-primary">{user?.fullName ?? "User"}</p>
+                    <p className="text-sm truncate text-text-secondary">{user?.primaryEmailAddress?.emailAddress}</p>
                   </div>
                   <Button type="button" onClick={() => openUserProfile()} className="ml-auto shrink-0">
                     <User className="h-4 w-4 mr-2" />
@@ -89,7 +89,7 @@ export const AccountSection = () => {
               </TableRow>
               <TableRow label="Password & 2FA">
                 <div className="space-y-3">
-                  <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>Change your password or enable 2FA in the Clerk account portal.</p>
+                  <p className="text-sm text-text-secondary">Change your password or enable 2FA in the Clerk account portal.</p>
                   <Button variant="outline" type="button" onClick={() => openUserProfile()}>
                     <Key className="h-4 w-4 mr-2" />
                     Manage password & 2FA
@@ -104,26 +104,26 @@ export const AccountSection = () => {
       <div className="legal-panel legal-panel--static overflow-hidden">
         <div className="legal-panel-header">
           <div>
-            <h3 className="text-sm font-semibold flex items-center gap-3" style={{ color: "var(--color-text-primary)" }}>
-              <Monitor className="h-4 w-4" style={{ color: "var(--color-text-secondary)" }} />
+            <h3 className="text-sm font-semibold flex items-center gap-3 text-text-primary">
+              <Monitor className="h-4 w-4 text-text-secondary" />
               Active sessions
             </h3>
-            <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>Devices where you are currently signed in to LegalFlow.</p>
+            <p className="text-xs mt-0.5 text-text-secondary">Devices where you are currently signed in to LegalFlow.</p>
           </div>
         </div>
         <div className="legal-panel-body pt-0">
           {sessions === undefined ? (
-            <p className="text-sm py-2" style={{ color: "var(--color-text-secondary)" }}>Loading sessions...</p>
+            <p className="text-sm py-2 text-text-secondary">Loading sessions...</p>
           ) : sessions.length === 0 ? (
-            <p className="text-sm py-2" style={{ color: "var(--color-text-secondary)" }}>No session data available.</p>
+            <p className="text-sm py-2 text-text-secondary">No session data available.</p>
           ) : (
             <table className="w-full">
               <tbody>
                 {sessions.map((session) => (
                   <tr key={session._id} className="border-b border-[var(--color-border)] last:border-b-0">
                     <td className="py-3 px-4">
-                      <p className="text-sm font-medium truncate" style={{ color: "var(--color-text-primary)" }}>{session.device}</p>
-                      <p className="text-xs" style={{ color: "var(--color-text-secondary)" }}>{session.isCurrent ? "This device" : session.location || "Other device"}</p>
+                      <p className="text-sm font-medium truncate text-text-primary">{session.device}</p>
+                      <p className="text-xs text-text-secondary">{session.isCurrent ? "This device" : session.location || "Other device"}</p>
                     </td>
                     <td className="py-3 px-4 w-24 text-right">
                       {session.isCurrent && <Badge variant="secondary">Current</Badge>}

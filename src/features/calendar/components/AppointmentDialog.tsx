@@ -180,7 +180,7 @@ export const AppointmentDialog = ({
           <DialogTitle className="text-xl">
             {editingAppointment ? "Edit appointment" : "New appointment"}
           </DialogTitle>
-          <DialogDescription className="text-sm" style={{ color: "var(--color-text-secondary)" }}>
+          <DialogDescription className="text-sm text-text-secondary">
             {editingAppointment
               ? "Update the details and save your changes."
               : "Schedule an appointment with a client or team member."}

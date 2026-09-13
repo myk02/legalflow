@@ -1,4 +1,4 @@
-﻿import { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useQuery } from "convex/react";
 import { api } from "@convex/_generated/api";
 import type { Doc } from "@convex/_generated/dataModel";
@@ -131,8 +131,8 @@ export default function EnhancedClientList() {
 
           {filteredClients.length === 0 ? (
             <motion.section variants={itemVariants} className="legal-panel legal-panel--static legal-empty">
-              <Users className="h-10 w-10 mx-auto mb-2 opacity-25" style={{ color: "var(--color-accent)" }} />
-              <p className="font-medium" style={{ color: "var(--color-text-primary)" }}>
+              <Users className="h-10 w-10 mx-auto mb-2 opacity-25 text-accent" />
+              <p className="font-medium text-text-primary">
                 No clients yet
               </p>
               <Button className="legal-btn-primary border-0 mt-4" asChild>
@@ -193,7 +193,7 @@ function ClientRow({
       </span>
       <span className="flex items-center gap-2 shrink-0">
         <span className={`cl-health cl-health--${healthSlug(health)}`}>{health}</span>
-        <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" style={{ color: "var(--color-accent)" }} />
+        <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 text-accent" />
       </span>
     </Link>
   );

@@ -37,7 +37,7 @@ import {
   CheckCircle2,
   AlertCircle,
 } from "lucide-react";
-import { TEMPLATE_CATEGORIES, VARIABLE_TYPES } from "@/pages/document-automation/types";
+import { TEMPLATE_CATEGORIES, VARIABLE_TYPES } from "@/features/documents/types";
 
 function extractVariableNames(template: string): string[] {
   const names = new Set<string>();

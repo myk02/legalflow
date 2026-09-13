@@ -9,13 +9,10 @@
 
 import { action, internalAction } from "../_generated/server";
 import { v } from "convex/values";
-import { api, internal } from "../_generated/api";
+import { api } from "../_generated/api";
 import type { Id } from "../_generated/dataModel";
 import { emailService } from "./service";
 import { emailConfig } from "./config";
-
-// Type-safe access to communications namespace
-const communications = internal["communications" as keyof typeof internal] as any;
 
 const isValidEmail = (email: string) => /.+@.+\..+/.test(email);
 

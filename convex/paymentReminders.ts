@@ -25,11 +25,8 @@ export const getReminderHistory = query({
     
     const reminders = await ctx.db
       .query("communicationLog")
-      .filter((q) =>
-        q.and(
-          q.eq(q.field("clientId"), invoice.clientId),
-          q.eq(q.field("type"), "payment_reminder")
-        )
+      .withIndex("by_client_type", (q) =>
+        q.eq("clientId", invoice.clientId).eq("type", "payment_reminder")
       )
       .order("desc")
       .collect();
@@ -54,7 +51,7 @@ export const getRemindersByDateRange = query({
     
     const reminders = await ctx.db
       .query("communicationLog")
-      .filter((q) => q.eq(q.field("type"), "payment_reminder"))
+      .withIndex("by_type", (q) => q.eq("type", "payment_reminder"))
       .collect();
     
     return reminders.filter(
@@ -76,7 +73,7 @@ export const getReminderStats = query({
     
     const allReminders = await ctx.db
       .query("communicationLog")
-      .filter((q) => q.eq(q.field("type"), "payment_reminder"))
+      .withIndex("by_type", (q) => q.eq("type", "payment_reminder"))
       .collect();
     
     const last30Days = allReminders.filter(r => r.sentDate >= thirtyDaysAgo);
