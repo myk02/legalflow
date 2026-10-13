@@ -22,15 +22,24 @@ const PrivacyPolicy = () => {
           </div>
 
           <h1 className="text-3xl md:text-4xl font-bold mb-2 tracking-tight">Privacy Policy</h1>
-          <p className="text-sm text-muted-foreground mb-10">
+          <p className="text-sm text-muted-foreground mb-6">
             Last updated: May 26, 2026
           </p>
+
+          <div className="mb-10 rounded-lg border border-border bg-muted/50 p-4">
+            <p className="text-sm font-semibold mb-2">In short</p>
+            <ul className="text-sm text-muted-foreground space-y-1">
+              <li>· Your data stays yours. We only use it to run the service.</li>
+              <li>· Encrypted, access-controlled, never sold.</li>
+              <li>· Export or delete anytime. Contact: wrootmike@gmail.com</li>
+            </ul>
+          </div>
 
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-semibold mb-3 text-foreground">1. Introduction</h2>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                LegalFlow ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our legal practice management platform.
+                This policy covers how LegalFlow collects, uses, and protects your information.
               </p>
             </section>
 

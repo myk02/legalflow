@@ -27,47 +27,49 @@ const Accessibility = () => {
             <span className="text-sm text-muted-foreground">LegalFlow</span>
           </div>
 
-          <h1 className="text-3xl md:text-4xl font-bold mb-2 tracking-tight">Accessibility Statement</h1>
-          <p className="text-sm text-muted-foreground mb-10">Last updated: June 2026</p>
+          <h1 className="text-3xl md:text-4xl font-bold mb-2 tracking-tight">Accessibility</h1>
+          <p className="text-sm text-muted-foreground mb-6">Last updated: June 2026</p>
+
+          <div className="mb-8 rounded-lg border border-border bg-muted/50 p-4">
+            <p className="text-sm font-semibold mb-1">In short</p>
+            <p className="text-sm text-muted-foreground">WCAG 2.1 AA target. Keyboard + screen-reader friendly. Issues? wrootmike@gmail.com</p>
+          </div>
 
           <div className="space-y-8 text-sm leading-relaxed text-muted-foreground">
             <section>
               <h2 className="text-lg font-semibold text-foreground mb-3">Our Commitment</h2>
               <p>
-                LegalFlow is committed to ensuring digital accessibility for all users, including people with disabilities. We are continually improving the user experience for everyone and applying the relevant accessibility standards.
+                Accessible to all, including people with disabilities. We keep improving.
               </p>
             </section>
 
             <section>
               <h2 className="text-lg font-semibold text-foreground mb-3">Standards</h2>
               <p>
-                We aim to conform to the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA, published by the World Wide Web Consortium (W3C). These guidelines define how to make web content more accessible to people with disabilities.
+                We target WCAG 2.1 Level AA.
               </p>
             </section>
 
             <section>
               <h2 className="text-lg font-semibold text-foreground mb-3">What We're Doing</h2>
               <ul className="list-disc pl-5 space-y-2">
-                <li>Ensuring sufficient color contrast across all UI elements</li>
-                <li>Providing keyboard navigation for all interactive components</li>
-                <li>Using semantic HTML and ARIA labels for screen reader compatibility</li>
-                <li>Supporting browser zoom up to 200% without loss of functionality</li>
-                <li>Offering both light and dark mode to reduce visual strain</li>
-                <li>Testing with assistive technologies including screen readers</li>
+                <li>Good contrast, keyboard access, screen-reader labels</li>
+                <li>200% zoom support, light + dark mode</li>
+                <li>Tested with assistive tech</li>
               </ul>
             </section>
 
             <section>
               <h2 className="text-lg font-semibold text-foreground mb-3">Ongoing Efforts</h2>
               <p>
-                Accessibility is not a one-time project. We conduct regular audits using automated tools and manual testing. Our development team receives ongoing training on accessible design and development practices.
+                Regular audits and team training. Accessibility is continuous.
               </p>
             </section>
 
             <section>
               <h2 className="text-lg font-semibold text-foreground mb-3">Feedback</h2>
               <p>
-                We welcome your feedback on the accessibility of LegalFlow. If you encounter any barriers or have suggestions for improvement, please contact us:
+                Found a barrier? Tell us:
               </p>
               <ul className="list-disc pl-5 mt-2 space-y-1">
                 <li>Email: <a href="mailto:wrootmike@gmail.com" className="text-accent hover:underline">wrootmike@gmail.com</a></li>

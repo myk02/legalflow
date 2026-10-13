@@ -5,39 +5,39 @@ import { ArrowLeft, Calendar, User } from "lucide-react";
 const articles = [
   {
     slug: "legal-practice-management-kenya-2026",
-    title: "The State of Legal Practice Management in Kenya (2026)",
-    excerpt: "How Kenyan law firms are adopting technology to streamline operations, improve client service, and stay competitive in an evolving legal landscape.",
+    title: "Legal Practice Management in Kenya (2026)",
+    excerpt: "How firms use tech to cut admin and serve clients faster.",
     author: "LegalFlow Team",
     date: "2026-06-15",
-    category: "Industry Insights",
-    readTime: "5 min read",
+    category: "Insights",
+    readTime: "3 min",
   },
   {
     slug: "why-kenyan-law-firms-need-cloud-based-practice-management",
-    title: "Why Kenyan Law Firms Are Moving to Cloud-Based Practice Management",
-    excerpt: "From automated billing to secure client portals, discover why cloud-based software is becoming essential for modern Kenyan law practices.",
+    title: "Why Firms Move to the Cloud",
+    excerpt: "Access anywhere. Better security. Lower cost.",
     author: "LegalFlow Team",
     date: "2026-06-10",
     category: "Technology",
-    readTime: "6 min read",
+    readTime: "3 min",
   },
   {
     slug: "guide-to-law-firm-billing-kenya",
-    title: "A Complete Guide to Law Firm Billing in Kenya",
-    excerpt: "Master time tracking, invoicing, and payment collection for your Kenyan law firm. Tips on KES billing, retainer management, and reducing outstanding invoices.",
+    title: "Law Firm Billing in Kenya",
+    excerpt: "Track time, invoice in KES, get paid faster.",
     author: "LegalFlow Team",
     date: "2026-06-05",
     category: "Billing",
-    readTime: "8 min read",
+    readTime: "4 min",
   },
   {
     slug: "client-portal-best-practices",
-    title: "Client Portal Best Practices for Small to Mid-Size Law Firms",
-    excerpt: "How secure client portals improve communication, reduce administrative overhead, and increase client satisfaction in legal practices.",
+    title: "Client Portals That Work",
+    excerpt: "Fewer calls. Happier clients. Secure sharing.",
     author: "LegalFlow Team",
     date: "2026-05-28",
-    category: "Client Experience",
-    readTime: "4 min read",
+    category: "Clients",
+    readTime: "2 min",
   },
 ];
 
@@ -54,8 +54,8 @@ export default function Blog() {
           <ArrowLeft className="h-4 w-4" /> Back to home
         </Link>
 
-        <h1 className="mb-2 text-3xl font-bold tracking-tight">LegalFlow Blog</h1>
-        <p className="mb-10 text-muted-foreground">Insights and best practices for Kenyan legal professionals.</p>
+        <h1 className="mb-2 text-3xl font-bold tracking-tight">Blog</h1>
+        <p className="mb-10 text-muted-foreground">Short reads for busy lawyers.</p>
 
         <div className="space-y-8">
           {articles.map((a) => (

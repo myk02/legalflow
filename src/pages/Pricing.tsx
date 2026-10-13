@@ -9,7 +9,7 @@ const PLANS = [
     name: "LegalFlow Pro",
     monthly: { price: "KES 1,500", period: "/month" },
     annual: { price: "KES 12,000", period: "/year (KES 1,000/mo)" },
-    description: "Everything a Kenyan law firm needs to run efficiently.",
+    description: "Everything your firm needs. Nothing it doesn't.",
     popular: true,
     features: [
       "Unlimited matters & clients",
@@ -27,12 +27,12 @@ const PLANS = [
 ];
 
 const FAQ_ITEMS = [
-  { q: "Can I cancel anytime?", a: "Yes. There are no long-term contracts. You can cancel your subscription at any time from your account settings." },
-  { q: "What happens when my trial ends?", a: "If you don't subscribe, your account will be limited to read-only access. Your data is always preserved." },
-  { q: "How do I pay?", a: "Payments are handled securely by Paystack. We accept Visa/Mastercard and M-Pesa in Kenyan Shillings." },
-  { q: "Do you offer refunds?", a: "We offer a 7-day money-back guarantee after your first payment. Contact support if you're not satisfied." },
-  { q: "Can I add team members?", a: "Yes. LegalFlow Pro includes team collaboration. Additional team members can be invited from your settings." },
-  { q: "Is there a discount for annual billing?", a: "Yes — annual billing is KES 12,000/year, which works out to KES 1,000/month instead of KES 1,500. That's a saving of KES 6,000 (33%)." },
+  { q: "Can I cancel anytime?", a: "Yes. No contracts. Cancel in settings." },
+  { q: "What happens when my trial ends?", a: "Read-only access. Your data stays." },
+  { q: "How do I pay?", a: "Paystack. M-Pesa or card, in KES." },
+  { q: "Do you offer refunds?", a: "7-day money-back on your first payment." },
+  { q: "Can I add team members?", a: "Yes. Invite them from settings." },
+  { q: "Annual discount?", a: "Yes. KES 12,000/yr = KES 1,000/mo. Save KES 6,000." },
 ];
 
 const Pricing = () => {
@@ -90,7 +90,7 @@ const Pricing = () => {
                 One plan. Everything included.
               </h1>
               <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-                No tiers, no hidden fees, no surprises. Just one complete plan for your firm.
+                One complete plan. No tiers.
               </p>
             </div>
 
@@ -222,9 +222,9 @@ const Pricing = () => {
 
         <section className="py-16">
           <div className="mx-auto max-w-2xl px-6 text-center">
-            <h2 className="mb-4 text-2xl font-semibold tracking-tight">Still have questions?</h2>
+            <h2 className="mb-4 text-2xl font-semibold tracking-tight">Questions?</h2>
             <p className="mb-8 text-muted-foreground">
-              Reach out and we'll help you decide if LegalFlow is right for your firm.
+              Call or email. We'll answer.
             </p>
             <div className="flex flex-col items-center gap-2 sm:flex-row sm:justify-center">
               <a

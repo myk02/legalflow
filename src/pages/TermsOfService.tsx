@@ -22,22 +22,31 @@ const TermsOfService = () => {
           </div>
 
           <h1 className="text-3xl md:text-4xl font-bold mb-2 tracking-tight">Terms of Service</h1>
-          <p className="text-sm text-muted-foreground mb-10">
+          <p className="text-sm text-muted-foreground mb-6">
             Last updated: May 26, 2026
           </p>
+
+          <div className="mb-10 rounded-lg border border-border bg-muted/50 p-4">
+            <p className="text-sm font-semibold mb-2">In short</p>
+            <ul className="text-sm text-muted-foreground space-y-1">
+              <li>· 14-day trial, then KES 1,500/mo or KES 12,000/yr. Cancel anytime.</li>
+              <li>· Your data stays yours. Export anytime.</li>
+              <li>· 7-day money-back on first payment. Governed by Kenyan law.</li>
+            </ul>
+          </div>
 
           <div className="space-y-10">
             <section>
               <h2 className="text-lg font-semibold mb-3 text-foreground">1. Acceptance of Terms</h2>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                By accessing or using LegalFlow ("the Service"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, you may not use the Service. These Terms apply to all users, including law firms, legal professionals, and their staff.
+                By using LegalFlow you agree to these Terms.
               </p>
             </section>
 
             <section>
               <h2 className="text-lg font-semibold mb-3 text-foreground">2. Description of Service</h2>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                LegalFlow is a legal practice management platform that provides tools for case management, client relationship management, document automation, billing, calendaring, and related legal practice functions. The Service is designed to assist legal professionals in managing their practice more efficiently.
+                Practice management for matters, clients, documents, billing, and calendar.
               </p>
             </section>
 

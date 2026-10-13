@@ -21,20 +21,20 @@ const DEMO_EMAIL = "wrootmike@gmail.com";
 
 const agenda = [
   {
-    title: "Walkthrough of your practice areas",
-    detail: "We tailor the session to the conveyancing, litigation, or commercial work your firm actually handles.",
+    title: "Your practice areas",
+    detail: "Tailored to the work you do.",
   },
   {
-    title: "Setup & migration planning",
-    detail: "How your existing clients, matters, and documents move across — and how long it takes.",
+    title: "Setup & migration",
+    detail: "How your data moves across, and how long it takes.",
   },
   {
-    title: "Pricing & team onboarding",
-    detail: "Straight answers on cost, seats, billing cycles, and rollout for your team.",
+    title: "Pricing & onboarding",
+    detail: "Cost, seats, rollout. Straight answers.",
   },
   {
-    title: "Open Q&A",
-    detail: "Ask anything. No scripts, no pressure — just the product.",
+    title: "Q&A",
+    detail: "Ask anything. No pressure.",
   },
 ];
 
@@ -188,8 +188,7 @@ const Demo = () => {
                 See LegalFlow <em className="italic text-accent">in action.</em>
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
-                Book a free walkthrough tailored to your practice. We&rsquo;ll show you intake,
-                matters, billing, and client communication working together — at your pace.
+                A free walkthrough, at your pace. Intake, matters, billing, clients.
               </p>
             </Reveal>
 
@@ -233,7 +232,7 @@ const Demo = () => {
               </ol>
 
               <div className="mt-10 border border-border bg-muted/40 p-6">
-                <h3 className="text-sm font-semibold">Prefer to talk first?</h3>
+                <h3 className="text-sm font-semibold">Talk first?</h3>
                 <div className="mt-4 space-y-3 text-sm">
                   <a
                     href="tel:0792618156"
@@ -251,7 +250,7 @@ const Demo = () => {
                   </a>
                   <p className="flex items-center gap-2.5 pt-1 text-xs text-muted-foreground">
                     <Clock className="h-4 w-4 shrink-0 text-accent" aria-hidden />
-                    We usually reply within one business day.
+                    We reply within one business day.
                   </p>
                 </div>
               </div>
@@ -263,7 +262,7 @@ const Demo = () => {
                 <div className="border-b border-border px-6 py-5 md:px-8">
                   <h2 className="text-lg font-semibold">Request a demo</h2>
                   <p className="mt-0.5 text-sm text-muted-foreground">
-                    Tell us a little about your firm and we&rsquo;ll set things up.
+                    A few details. We'll set it up.
                   </p>
                 </div>
 
@@ -354,8 +353,7 @@ const Demo = () => {
                     </button>
                     <p className="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-muted-foreground">
                       <ShieldCheck className="mt-px h-3.5 w-3.5 shrink-0 text-accent" aria-hidden />
-                      This opens your email client with the details pre-filled. We only use your
-                      information to respond to this request.
+                      Opens your email app. We only use this to reply.
                     </p>
                     {submitted && (
                       <p role="status" className="mt-3 border border-border bg-muted/40 px-3 py-2 text-xs text-foreground">

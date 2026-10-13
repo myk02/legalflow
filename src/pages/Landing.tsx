@@ -35,7 +35,7 @@ import { CardBrandLogos, MpesaLogo } from "@/components/ui/paymentLogos";
 
 /* ---------------------------------- data --------------------------------- */
 
-const navItems = [
+const navItems: { label: string; id: string }[] = [
   { label: "Features", id: "features" },
   { label: "Why LegalFlow", id: "why" },
   { label: "How it works", id: "workflow" },
@@ -44,32 +44,32 @@ const navItems = [
 ];
 
 const features = [
-  { icon: Users, title: "Intake & CRM", desc: "Capture leads from web, phone or referral. Track pipeline, conflicts, and follow-ups without a spreadsheet." },
-  { icon: Gavel, title: "Matters", desc: "One workspace per matter. Parties, tasks, deadlines and files stay connected and searchable." },
-  { icon: Clock, title: "Time & billing", desc: "Log time on desktop or mobile. Generate KES invoices, send via link, collect by M-Pesa or card." },
-  { icon: FileText, title: "Documents & e-sign", desc: "Templates to final drafts. Version history, sharing controls, and audited e-signatures." },
-  { icon: MessageSquare, title: "Client portal", desc: "Clients see progress, download documents and sign — no more status-update calls." },
-  { icon: BarChart3, title: "Reports", desc: "Work in progress, collections and realisation. Clear answers for partners." },
+  { icon: Users, title: "Intake & CRM", desc: "Leads, conflicts, follow-ups. No spreadsheets." },
+  { icon: Gavel, title: "Matters", desc: "Parties, tasks, deadlines, files. One place." },
+  { icon: Clock, title: "Time & billing", desc: "Log time. Invoice in KES. Collect via M-Pesa or card." },
+  { icon: FileText, title: "Documents & e-sign", desc: "Templates to signed drafts. Versioned, audited." },
+  { icon: MessageSquare, title: "Client portal", desc: "Clients track progress and sign. Fewer calls." },
+  { icon: BarChart3, title: "Reports", desc: "Work, collections, realisation. Clear numbers." },
 ];
 
 const comparison = [
-  { before: "Client details buried in WhatsApp threads and notebooks", after: "Every client and matter in one searchable workspace" },
-  { before: "Court dates tracked by memory and sticky notes", after: "Deadlines and hearings on one calendar, with reminders" },
-  { before: "Invoices drafted by hand, chased by phone", after: "Invoices in KES from templates, tracked to payment" },
-  { before: "Files scattered across downloads and email attachments", after: "Documents templated, versioned, and e-signed in place" },
+  { before: "Client details lost in chats and notebooks", after: "Every client and matter, searchable" },
+  { before: "Court dates on memory and sticky notes", after: "One calendar with reminders" },
+  { before: "Invoices by hand, chased by phone", after: "KES invoices, tracked to payment" },
+  { before: "Files scattered across email", after: "Templated, versioned, e-signed" },
 ];
 
 const workflowSteps = [
-  { n: "01", title: "Configure your firm", desc: "Profile, practice areas and users. Takes minutes." },
-  { n: "02", title: "Open matters", desc: "Add the client, create the matter, bring the context." },
-  { n: "03", title: "Run the calendar", desc: "Deadlines and hearings in one view, with reminders." },
-  { n: "04", title: "Bill & collect", desc: "Send the invoice. Get paid by M-Pesa or card." },
+  { n: "01", title: "Set up", desc: "Profile, areas, users. Minutes." },
+  { n: "02", title: "Open matters", desc: "Client, matter, context. Done." },
+  { n: "03", title: "Run calendar", desc: "Deadlines and hearings, reminded." },
+  { n: "04", title: "Bill & collect", desc: "Invoice. Paid via M-Pesa or card." },
 ];
 
 const securityItems = [
-  { icon: Lock, title: "Role-based access", desc: "People see only what they need to see." },
-  { icon: ShieldCheck, title: "Encrypted & audited", desc: "Encrypted in transit. Every action recorded." },
-  { icon: Scale, title: "Built for Kenya", desc: "KES-native, KRA-friendly, local workflows." },
+  { icon: Lock, title: "Role-based access", desc: "See only what you need." },
+  { icon: ShieldCheck, title: "Encrypted & audited", desc: "Encrypted. Every action logged." },
+  { icon: Scale, title: "Built for Kenya", desc: "KES-native. KRA-friendly." },
 ];
 
 const pricingPlan = {
@@ -90,11 +90,11 @@ const pricingPlan = {
 };
 
 const faqs = [
-  { q: "Who is LegalFlow for?", a: "Solo advocates and small to mid-sized firms in Kenya that want one system for intake, matters, documents, billing and client communication." },
-  { q: "Can we try before subscribing?", a: "Yes. Start a 14-day trial with full access. No card required." },
-  { q: "Will it replace spreadsheets and email threads?", a: "That is the aim. Client records, tasks, deadlines, documents and billing move out of disconnected tools into one workspace." },
-  { q: "Does the whole team share one workspace?", a: "Yes. Invite colleagues, assign work, and control visibility by role." },
-  { q: "How do we pay?", a: "Via Paystack in KES — M-Pesa, Visa and Mastercard. Invoices are VAT-inclusive." },
+  { q: "Who is it for?", a: "Solo and small to mid-sized Kenyan firms. One system for intake, matters, billing, and clients." },
+  { q: "Can we try first?", a: "Yes. 14-day trial, full access. No card." },
+  { q: "Does it replace spreadsheets?", a: "Yes. Records, tasks, deadlines, documents, and billing in one workspace." },
+  { q: "One workspace for the team?", a: "Yes. Invite colleagues, assign work, control access by role." },
+  { q: "How do we pay?", a: "Paystack in KES — M-Pesa, Visa, Mastercard. VAT-inclusive." },
 ];
 
 /* ------------------------------- primitives ------------------------------ */
@@ -211,17 +211,11 @@ export default function Landing() {
           </button>
 
           <nav className="hidden items-center gap-6 md:flex" aria-label="Main">
-            {navItems.map((item) =>
-              item.href ? (
-                <Link key={item.id} to={item.href} className="text-sm text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100">
-                  {item.label}
-                </Link>
-              ) : (
-                <button key={item.id} type="button" onClick={() => scrollTo(item.id)} className="text-sm text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100">
-                  {item.label}
-                </button>
-              )
-            )}
+            {navItems.map((item) => (
+              <button key={item.id} type="button" onClick={() => scrollTo(item.id)} className="text-sm text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100">
+                {item.label}
+              </button>
+            ))}
           </nav>
 
           <div className="flex items-center gap-2">
@@ -262,13 +256,9 @@ export default function Landing() {
               className="border-t border-zinc-200 bg-white px-6 py-4 dark:border-zinc-800 dark:bg-zinc-950 md:hidden"
             >
               <nav className="flex flex-col gap-1">
-                {navItems.map((item) =>
-                  item.href ? (
-                    <Link key={item.id} to={item.href} className="py-2 text-sm text-zinc-600 dark:text-zinc-400">{item.label}</Link>
-                  ) : (
-                    <button key={item.id} type="button" onClick={() => scrollTo(item.id)} className="py-2 text-left text-sm text-zinc-600 dark:text-zinc-400">{item.label}</button>
-                  )
-                )}
+                {navItems.map((item) => (
+                  <button key={item.id} type="button" onClick={() => scrollTo(item.id)} className="py-2 text-left text-sm text-zinc-600 dark:text-zinc-400">{item.label}</button>
+                ))}
               </nav>
               <div className="mt-4 flex flex-col gap-2 border-t border-zinc-200 pt-4 dark:border-zinc-800">
                 <SignedOut>
@@ -296,7 +286,7 @@ export default function Landing() {
                 <span className="font-serif italic font-medium text-amber-700 dark:text-amber-400">More law.</span>
               </h1>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-                Intake, matters, billing, documents and clients in one calm workspace. From first enquiry to final receipt — without the spreadsheet spiral.
+                Intake to receipt in one workspace. No spreadsheet spiral.
               </p>
 
               <div className="mt-6 flex flex-wrap gap-3">
@@ -352,7 +342,7 @@ export default function Landing() {
 
         {/* features */}
         <section id="features" className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
-          <SectionHead kicker="Platform" title="Run the firm without leaving it" desc="Six workspaces that share the same client, matter and time records. No double entry." />
+          <SectionHead kicker="Platform" title="Run the firm without leaving it" desc="Six workspaces. One shared record. No double entry." />
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((f, i) => (
               <Reveal key={f.title} delay={i * 0.04}>
@@ -371,7 +361,7 @@ export default function Landing() {
         {/* why */}
         <section id="why" className="border-y border-zinc-200 bg-white py-16 dark:border-zinc-800 dark:bg-zinc-900 lg:py-20">
           <div className="mx-auto max-w-6xl px-6">
-            <SectionHead kicker="Why LegalFlow" title="Two ways to run the same day" desc="Most firms have the effort. LegalFlow removes the gaps between tools." />
+            <SectionHead kicker="Why LegalFlow" title="Two ways to run the same day" desc="Same effort. Fewer gaps." />
             <div className="mt-10 grid gap-6 lg:grid-cols-2">
               <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-6 dark:border-zinc-800 dark:bg-zinc-950">
                 <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">Without LegalFlow</p>
@@ -401,7 +391,7 @@ export default function Landing() {
 
         {/* workflow */}
         <section id="workflow" className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
-          <SectionHead kicker="How it works" title="From intake to payment" desc="Start with one matter. Let the workspace earn trust." />
+          <SectionHead kicker="How it works" title="From intake to payment" desc="Start with one matter." />
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {workflowSteps.map((s) => (
               <li key={s.n} className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
@@ -418,7 +408,7 @@ export default function Landing() {
           <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 md:flex-row md:items-center md:justify-between">
             <div className="max-w-md">
               <h3 className="font-serif text-lg font-semibold">Client data, guarded</h3>
-              <p className="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">The same care you apply in practice, applied in software.</p>
+              <p className="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">Practice-grade care, in software.</p>
             </div>
             <div className="grid flex-1 gap-3 sm:grid-cols-3 lg:max-w-2xl">
               {securityItems.map((it) => (
@@ -434,7 +424,7 @@ export default function Landing() {
 
         {/* pricing */}
         <section id="pricing" className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
-          <SectionHead kicker="Pricing" title="One plan. Everything included." desc="No tiers or hidden fees. Try free for 14 days, then decide." align="center" />
+          <SectionHead kicker="Pricing" title="One plan. Everything included." desc="14-day trial. Then decide." align="center" />
           <div className="mx-auto mt-10 max-w-md">
             <div className="rounded-xl border border-zinc-900 bg-white p-6 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
               <div className="flex items-start justify-between gap-4">
@@ -504,8 +494,8 @@ export default function Landing() {
         <section className="border-y border-zinc-200 bg-zinc-900 py-12 text-white dark:border-zinc-800">
           <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 md:flex-row md:items-center">
             <div>
-              <h2 className="font-serif text-2xl font-semibold">Ready when your firm is</h2>
-              <p className="mt-1 text-sm text-zinc-400">Start free. Bring one matter and see the difference.</p>
+              <h2 className="font-serif text-2xl font-semibold">Ready when you are</h2>
+              <p className="mt-1 text-sm text-zinc-400">Start free. Bring one matter.</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <PrimaryCta className="bg-white !text-zinc-900 hover:!bg-zinc-100 dark:bg-white" />
@@ -551,7 +541,7 @@ export default function Landing() {
               <span className="text-sm font-semibold">LegalFlow</span>
             </div>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-              Practice management for Kenyan law firms — matters, documents, billing and clients in one calm workspace.
+              Matters, documents, billing, clients. One workspace.
             </p>
           </div>
           <div>
@@ -559,11 +549,7 @@ export default function Landing() {
             <ul className="mt-3 space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
               {navItems.map((item) => (
                 <li key={item.id}>
-                  {item.href ? (
-                    <Link to={item.href} className="hover:text-zinc-900 dark:hover:text-zinc-100">{item.label}</Link>
-                  ) : (
-                    <button type="button" onClick={() => scrollTo(item.id)} className="hover:text-zinc-900 dark:hover:text-zinc-100">{item.label}</button>
-                  )}
+                  <button type="button" onClick={() => scrollTo(item.id)} className="hover:text-zinc-900 dark:hover:text-zinc-100">{item.label}</button>
                 </li>
               ))}
             </ul>
