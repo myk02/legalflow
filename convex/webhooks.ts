@@ -128,20 +128,6 @@ export const remove = mutation({
 /**
  * Webhook type for type safety
  */
-interface WebhookDoc {
-  _id: Id<"webhooks">;
-  _creationTime?: number;
-  name?: string;
-  url?: string;
-  events: string[];
-  secret?: string;
-  isActive: boolean;
-  lastTriggered?: number;
-  failureCount: number;
-  userId?: string;
-  createdAt: number;
-}
-
 interface WebhookResult {
   webhookId: Id<"webhooks">;
   success: boolean;
@@ -179,7 +165,7 @@ export const triggerWebhooks = action({
 
         // Proper HMAC-SHA256 signature over "timestamp.body" so receivers
         // can verify authenticity and reject replays.
-        let headers: Record<string, string> = {
+        const headers: Record<string, string> = {
           "Content-Type": "application/json",
           "X-Webhook-Event": args.event,
           "X-Webhook-Timestamp": timestamp.toString(),
@@ -195,10 +181,16 @@ export const triggerWebhooks = action({
 
         if (!webhook.url) continue;
 
-        const response = await fetch(webhook.url, {
+        // Revalidate at send time as older records may predate URL validation.
+        const target = assertSafeWebhookUrl(webhook.url);
+
+        const response = await fetch(target, {
           method: "POST",
           headers,
           body: payload,
+          // Do not allow a public webhook to redirect the server into a
+          // private network or an unrelated destination.
+          redirect: "manual",
         });
 
         if (response.ok) {

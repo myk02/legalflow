@@ -344,7 +344,7 @@ export default function Landing() {
         </section>
 
         {/* features */}
-        <section id="features" className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
+        <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-16 lg:py-20">
           <SectionHead kicker="Platform" title="Run the firm without leaving it" desc="Six workspaces. One shared record. No double entry." />
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((f, i) => (
@@ -362,7 +362,7 @@ export default function Landing() {
         </section>
 
         {/* why */}
-        <section id="why" className="border-y border-zinc-200 bg-white py-16 dark:border-zinc-800 dark:bg-zinc-900 lg:py-20">
+        <section id="why" className="scroll-mt-20 border-y border-zinc-200 bg-white py-16 dark:border-zinc-800 dark:bg-zinc-900 lg:py-20">
           <div className="mx-auto max-w-6xl px-6">
             <SectionHead kicker="Why LegalFlow" title="Two ways to run the same day" desc="Same effort. Fewer gaps." />
             <div className="mt-10 grid gap-6 lg:grid-cols-2">
@@ -393,7 +393,7 @@ export default function Landing() {
         </section>
 
         {/* workflow */}
-        <section id="workflow" className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
+        <section id="workflow" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-16 lg:py-20">
           <SectionHead kicker="How it works" title="From intake to payment" desc="Start with one matter." />
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {workflowSteps.map((s) => (
@@ -426,7 +426,7 @@ export default function Landing() {
         </section>
 
         {/* pricing */}
-        <section id="pricing" className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
+        <section id="pricing" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-16 lg:py-20">
           <SectionHead kicker="Pricing" title="One plan. Everything included." desc="14-day trial. Then decide." align="center" />
           <div className="mx-auto mt-10 max-w-md">
             <div className="rounded-xl border border-zinc-900 bg-white p-6 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
@@ -443,9 +443,10 @@ export default function Landing() {
                 <span className="rounded-full border border-zinc-200 px-2 py-1 text-xs font-medium dark:border-zinc-700">14-day trial</span>
               </div>
 
-              <div className="mt-6 flex gap-1 rounded-lg border border-zinc-200 bg-zinc-100 p-1 dark:border-zinc-800 dark:bg-zinc-800">
+              <div role="group" aria-label="Billing frequency" className="mt-6 flex gap-1 rounded-lg border border-zinc-200 bg-zinc-100 p-1 dark:border-zinc-800 dark:bg-zinc-800">
                 <button
                   type="button"
+                  aria-pressed={!annual}
                   onClick={() => setAnnual(false)}
                   className={cn("flex-1 rounded-md py-1.5 text-sm font-medium", !annual ? "bg-white shadow-sm dark:bg-zinc-700" : "text-zinc-500")}
                 >
@@ -453,6 +454,7 @@ export default function Landing() {
                 </button>
                 <button
                   type="button"
+                  aria-pressed={annual}
                   onClick={() => setAnnual(true)}
                   className={cn("flex-1 rounded-md py-1.5 text-sm font-medium", annual ? "bg-white shadow-sm dark:bg-zinc-700" : "text-zinc-500")}
                 >
@@ -514,7 +516,7 @@ export default function Landing() {
         </section>
 
         {/* faq */}
-        <section id="faq" className="mx-auto max-w-2xl px-6 py-16 lg:py-20">
+        <section id="faq" className="mx-auto max-w-2xl scroll-mt-20 px-6 py-16 lg:py-20">
           <SectionHead kicker="FAQ" title="Answers, plainly" align="center" />
           <Accordion.Root type="single" collapsible className="mt-8 space-y-2">
             {faqs.map((f, i) => (
