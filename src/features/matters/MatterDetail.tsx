@@ -797,7 +797,7 @@ function StatusHistoryCard({
                 <span className="absolute -left-[5px] mt-1 h-2.5 w-2.5 rounded-full bg-primary/60" />
                 <p className="text-xs font-medium capitalize">
                   {(h.previousStatus || "created").replace(/[_-]/g, " ")}
-                  <span className="mx-1 text-muted-foreground">?</span>
+                  <span className="mx-1 text-muted-foreground" aria-hidden>→</span>
                   {(h.newStatus || "").replace(/[_-]/g, " ")}
                 </p>
                 <p className="text-xs text-muted-foreground">

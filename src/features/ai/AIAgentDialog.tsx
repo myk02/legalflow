@@ -127,7 +127,7 @@ export function AIAgentDialog({ open, onOpenChange }: AIAgentDialogProps) {
               <div className="p-2 border-b bg-gradient-to-r from-indigo-50 to-blue-50 dark:from-indigo-950/20 dark:to-blue-950/20">
                 <div className="mb-2">
                   <h3 className="text-sm font-semibold flex items-center gap-2">
-                    ? Automated Workflows
+                    Automated Workflows
                     <span className="text-xs text-muted-foreground font-normal">
                       Let AI handle routine tasks
                     </span>

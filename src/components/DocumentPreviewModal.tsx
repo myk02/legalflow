@@ -24,6 +24,8 @@ import {
   ExternalLink,
   Brain,
   FileText,
+  FileSpreadsheet,
+  FileImage,
   History,
   Loader2,
 } from "lucide-react";
@@ -140,12 +142,12 @@ export const DocumentPreviewModal = ({
   };
 
   const getFileIcon = (fileType: string) => {
-    if (fileType.includes("pdf")) return "??";
-    if (fileType.includes("word") || fileType.includes("document")) return "??";
-    if (fileType.includes("excel") || fileType.includes("sheet")) return "??";
-    if (fileType.includes("image")) return "???";
-    return "??";
+    if (fileType.includes("excel") || fileType.includes("sheet")) return FileSpreadsheet;
+    if (fileType.includes("image")) return FileImage;
+    return FileText;
   };
+
+  const FileIcon = getFileIcon(document.fileType);
 
   const isPDF = document.fileType.includes("pdf");
   const isImage = document.fileType.includes("image");
@@ -156,7 +158,7 @@ export const DocumentPreviewModal = ({
         <DialogHeader>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="text-3xl">{getFileIcon(document.fileType)}</span>
+              <FileIcon className="h-7 w-7 shrink-0 text-muted-foreground" aria-hidden />
               <div>
                 <DialogTitle className="text-xl">{document.fileName}</DialogTitle>
                 <p className="text-sm text-muted-foreground mt-1">

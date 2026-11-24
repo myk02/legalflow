@@ -140,9 +140,9 @@ export function GuidedDocumentEmailDialog({
 
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <span className={step === "recipient" ? "text-foreground" : ""}>1. Recipient</span>
-          <span>?</span>
+          <span aria-hidden>→</span>
           <span className={step === "details" ? "text-foreground" : ""}>2. Details</span>
-          <span>?</span>
+          <span aria-hidden>→</span>
           <span className={step === "preview" ? "text-foreground" : ""}>3. Preview</span>
         </div>
 

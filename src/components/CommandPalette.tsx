@@ -223,7 +223,7 @@ const CommandPalette = () => {
         {/* Favorites */}
         {userPrefs?.favorites && userPrefs.favorites.length > 0 && (
           <>
-            <CommandGroup heading="? Favorites" className="[&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:text-muted-foreground">
+            <CommandGroup heading="Favorites" className="[&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:text-muted-foreground">
               {userPrefs.favorites.slice(0, 5).map((favorite) => {
                 const icon = favorite.itemType === "matter" ? Briefcase : favorite.itemType === "client" ? Users : History;
                 const Icon = icon;
@@ -254,7 +254,7 @@ const CommandPalette = () => {
         {/* Recent Items */}
         {userPrefs?.recentItems && userPrefs.recentItems.length > 0 && (
           <>
-            <CommandGroup heading="?? Recent" className="[&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:text-muted-foreground">
+            <CommandGroup heading="Recent" className="[&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:text-muted-foreground">
               {userPrefs.recentItems.slice(0, 5).map((item) => {
                 const icon = item.itemType === "matter" ? Briefcase : item.itemType === "client" ? Users : History;
                 const Icon = icon;

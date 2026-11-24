@@ -20,6 +20,7 @@ import {
   DialogDescription,
   DialogFooter,
 } from "@/components/ui/dialog";
+import { Link } from "react-router-dom";
 import { FileText, Send, CheckCircle, Search, Calendar, DollarSign, Download, Bell, CreditCard, Building2, Smartphone, AlertCircle, Loader2 } from "lucide-react";
 import { format } from "date-fns";
 import { Doc, Id } from "@convex/_generated/dataModel";
@@ -172,7 +173,7 @@ export const InvoicesTab = ({
               <div className="flex-1">
                 <p className="font-medium text-text-primary">No payment methods configured</p>
                 <p className="text-sm mt-1 text-text-secondary">
-                  Set up payment methods in <a href="/settings/subscription" className="underline text-accent">Settings ? Subscription & billing</a> so clients can see payment instructions on invoices.
+                  Set up payment methods in <Link to="/settings/subscription" className="underline text-accent">Settings → Subscription &amp; billing</Link> so clients can see payment instructions on invoices.
                 </p>
               </div>
             </div>
@@ -382,7 +383,7 @@ export const InvoicesTab = ({
                 Configure payment methods in Settings first.
               </p>
               <Button asChild>
-                <a href="/settings/subscription">Go to Settings</a>
+                <Link to="/settings/subscription">Go to Settings</Link>
               </Button>
             </div>
           ) : (

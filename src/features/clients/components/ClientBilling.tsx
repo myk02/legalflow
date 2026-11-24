@@ -150,9 +150,9 @@ export const ClientBilling = ({ clientId }: ClientBillingProps) => {
                             <CardDescription>All invoices for this client</CardDescription>
                         </div>
                         <Button size="sm" asChild>
-                            <Link to={`/billing/new?clientId=${clientId}`}>
+                            <Link to={`/billing?tab=unbilled&clientId=${clientId}`}>
                                 <Plus className="h-4 w-4 mr-2" />
-                                New Invoice
+                                Bill time
                             </Link>
                         </Button>
                     </div>
@@ -215,7 +215,7 @@ export const ClientBilling = ({ clientId }: ClientBillingProps) => {
                                 <CardDescription>{unbilledTime.length} entries totaling ${unbilledAmount.toLocaleString()}</CardDescription>
                             </div>
                             <Button size="sm" variant="outline" asChild>
-                                <Link to={`/billing/new?clientId=${clientId}`}>
+                                <Link to={`/billing?tab=unbilled&clientId=${clientId}`}>
                                     Create Invoice
                                 </Link>
                             </Button>

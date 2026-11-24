@@ -20,6 +20,7 @@ interface UnbilledTimeTabProps {
   getClientName: (clientId: string) => string;
   getMatterTitle: (matterId: string) => string;
   onCreateInvoice: (selectedIds: string[], total: number) => void;
+  initialClientId?: string | null;
 }
 
 export const UnbilledTimeTab = ({
@@ -29,8 +30,9 @@ export const UnbilledTimeTab = ({
   getClientName,
   getMatterTitle,
   onCreateInvoice,
+  initialClientId,
 }: UnbilledTimeTabProps) => {
-  const [selectedClient, setSelectedClient] = useState<string>("");
+  const [selectedClient, setSelectedClient] = useState<string>(initialClientId ?? "");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedEntries, setSelectedEntries] = useState<Set<string>>(new Set());
 

@@ -163,12 +163,12 @@ export const IntegrationsSection = () => {
                               </p>
                               <ol className="list-decimal pl-4 space-y-0.5">
                                 <li>
-                                  Google Cloud Console ? APIs &amp; Services ? Credentials ? copy
+                                  Google Cloud Console → APIs &amp; Services → Credentials → copy
                                   your OAuth client's secret (or reset it)
                                 </li>
                                 <li>
-                                  Clerk Dashboard ? Configure ? SSO Connections ? Google ? paste
-                                  the matching Client ID + secret ? Save
+                                  Clerk Dashboard → Configure → SSO Connections → Google → paste
+                                  the matching Client ID + secret → Save
                                 </li>
                                 <li>Re-link Google above, then Connect Gmail</li>
                               </ol>

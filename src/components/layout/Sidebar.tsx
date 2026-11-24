@@ -125,6 +125,7 @@ export const Sidebar = ({
               <TooltipTrigger asChild>
                 <Link
                   to={item.path}
+                  aria-current={isActive ? "page" : undefined}
                   className={`legal-sidebar-nav-link group relative ${
                     isActive ? "legal-sidebar-nav-link--active" : ""
                   }`}
@@ -172,7 +173,7 @@ export const Sidebar = ({
           </div>
           {!sidebarCollapsed && (
             <div className="min-w-0">
-              <span className="legal-sidebar-logo">LegalSuite</span>
+              <span className="legal-sidebar-logo">LegalFlow</span>
               {firmName && (
                 <p className="text-xs truncate" style={{ color: 'var(--color-sidebar-text)' }}>{firmName}</p>
               )}
@@ -185,6 +186,7 @@ export const Sidebar = ({
           className="h-8 w-8 hover:bg-accent/10"
           style={{ color: 'var(--color-sidebar-text)' }}
           onClick={onToggleSidebar}
+          aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
           <ChevronLeft
             className={`h-4 w-4 transition-transform duration-300 ${

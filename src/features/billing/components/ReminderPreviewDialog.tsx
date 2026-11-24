@@ -80,7 +80,7 @@ export const ReminderPreviewDialog = ({
       <DialogContent className="max-w-[90vw] sm:max-w-[700px] max-h-[90vh]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            ?? Email Preview - Invoice #{invoice.invoiceNumber}
+            Email Preview - Invoice #{invoice.invoiceNumber}
           </DialogTitle>
         </DialogHeader>
 
@@ -101,7 +101,7 @@ export const ReminderPreviewDialog = ({
               {/* Header Section */}
               <div className="bg-gradient-to-r from-purple-600 to-blue-600 text-white p-2 rounded-t-lg text-center mb-6">
                 <h1 className="text-2xl font-bold">
-                  {isOverdue ? "?? Payment Overdue" : "? Payment Reminder"}
+                  {isOverdue ? "Payment Overdue" : "Payment Reminder"}
                 </h1>
                 <p className="mt-2 opacity-95">{firmName}</p>
               </div>
@@ -114,7 +114,7 @@ export const ReminderPreviewDialog = ({
                 {isOverdue ? (
                   <div className="bg-red-50 dark:bg-red-950/30 border-l-4 border-red-500 p-2 rounded">
                     <p className="font-semibold text-red-900 dark:text-red-200">
-                      ?? This invoice is {daysOverdue} day{daysOverdue !== 1 ? "s" : ""} overdue
+                      This invoice is {daysOverdue} day{daysOverdue !== 1 ? "s" : ""} overdue
                     </p>
                     <p className="text-sm text-red-800 dark:text-red-300 mt-2">
                       Please submit payment as soon as possible to avoid late fees.
@@ -123,7 +123,7 @@ export const ReminderPreviewDialog = ({
                 ) : (
                   <div className="bg-blue-50 dark:bg-blue-950/30 border-l-4 border-blue-500 p-2 rounded">
                     <p className="font-semibold text-blue-900 dark:text-blue-200">
-                      ? This invoice is due in {daysUntilDue} day{daysUntilDue !== 1 ? "s" : ""}
+                      This invoice is due in {daysUntilDue} day{daysUntilDue !== 1 ? "s" : ""}
                     </p>
                     <p className="text-sm text-blue-800 dark:text-blue-300 mt-2">
                       Please arrange payment to avoid any delays.
@@ -199,7 +199,7 @@ export const ReminderPreviewDialog = ({
                 {/* Payment Button */}
                 <div className="text-center my-6">
                   <div className="inline-block bg-gradient-to-r from-purple-600 to-blue-600 text-white px-8 py-3 rounded-lg font-semibold shadow-lg">
-                    ?? Pay Now Online
+                    Pay Now Online
                   </div>
                   <p className="text-xs text-gray-500 mt-2">Click the button above to pay securely online</p>
                 </div>
@@ -210,7 +210,7 @@ export const ReminderPreviewDialog = ({
                   
                   <div className="space-y-2">
                     <div>
-                      <p className="font-semibold text-sm mb-2">?? Online Payment</p>
+                      <p className="font-semibold text-sm mb-2">Online Payment</p>
                       <ul className="text-sm text-gray-600 dark:text-gray-500 space-y-1 ml-4 list-disc">
                         <li>Credit Card (Visa, Mastercard, Amex)</li>
                         <li>M-PESA</li>
@@ -219,7 +219,7 @@ export const ReminderPreviewDialog = ({
                     </div>
 
                     <div>
-                      <p className="font-semibold text-sm mb-2">?? Bank Transfer</p>
+                      <p className="font-semibold text-sm mb-2">Bank Transfer</p>
                       <div className="bg-white dark:bg-gray-900 border rounded p-2 text-xs font-mono">
                         <p><strong>Bank Name:</strong> {settings?.bankName || "[Bank Name]"}</p>
                         <p><strong>Account Name:</strong> {firmName}</p>
@@ -228,12 +228,12 @@ export const ReminderPreviewDialog = ({
                         <p><strong>Reference:</strong> Invoice #{invoice.invoiceNumber}</p>
                       </div>
                       <p className="text-xs text-red-600 mt-2 italic">
-                        ?? Please include invoice number in transfer reference
+                        Please include invoice number in transfer reference
                       </p>
                     </div>
 
                     <div>
-                      <p className="font-semibold text-sm mb-2">?? Check Payment</p>
+                      <p className="font-semibold text-sm mb-2">Check Payment</p>
                       <p className="text-sm text-gray-600 dark:text-gray-500">
                         Make checks payable to: <strong>{firmName}</strong><br />
                         Mail to: {settings?.firmAddress || "[Firm Address]"}
@@ -245,16 +245,16 @@ export const ReminderPreviewDialog = ({
                 {/* Contact Info */}
                 <div className="bg-blue-50 dark:bg-blue-950/30 border-l-4 border-blue-500 rounded p-2">
                   <h3 className="font-semibold text-blue-900 dark:text-blue-200 mb-2">
-                    ? Questions About This Invoice?
+                    Questions About This Invoice
                   </h3>
                   <p className="text-sm text-blue-800 dark:text-blue-300 mb-3">
                     If you have already submitted payment, please disregard this reminder. 
                     If you have any questions or need to discuss payment arrangements, please contact us:
                   </p>
                   <ul className="text-sm text-blue-800 dark:text-blue-300 space-y-1">
-                    <li>?? Email: {firmEmail}</li>
-                    <li>?? Phone: {firmPhone}</li>
-                    <li>?? Business Hours: Monday - Friday, 9:00 AM - 5:00 PM</li>
+                    <li>Email: {firmEmail}</li>
+                    <li>Phone: {firmPhone}</li>
+                    <li>Business Hours: Monday - Friday, 9:00 AM - 5:00 PM</li>
                   </ul>
                 </div>
 
@@ -285,7 +285,7 @@ export const ReminderPreviewDialog = ({
             {/* Preview Notice */}
             <div className="bg-yellow-50 dark:bg-yellow-950/30 border border-yellow-200 dark:border-yellow-800 rounded-lg p-2">
               <p className="text-sm text-yellow-800 dark:text-yellow-200">
-                <strong>?? Note:</strong> This is a preview of how the email will appear. The actual email will be sent via Gmail 
+                <strong>Note:</strong> This is a preview of how the email will appear. The actual email will be sent via Gmail 
                 with proper formatting and styling.
               </p>
             </div>

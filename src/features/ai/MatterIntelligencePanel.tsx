@@ -155,7 +155,7 @@ export const MatterIntelligencePanel = ({ matterId }: MatterIntelligencePanelPro
                 <ul className="space-y-1">
                   {analysis.recommendations.map((rec: string, idx: number) => (
                     <li key={idx} className="text-xs text-muted-foreground flex items-start gap-2">
-                      <span className="text-purple-500">?</span>
+                      <span className="text-purple-500" aria-hidden>•</span>
                       <span>{rec}</span>
                     </li>
                   ))}

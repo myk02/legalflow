@@ -200,7 +200,7 @@ export function AutomationPanel() {
                           {rule.trigger.type.replace(/_/g, " ")}
                         </span>
                       </div>
-                      <div className="text-muted-foreground">?</div>
+                      <div className="text-muted-foreground" aria-hidden>→</div>
                       <div className="flex gap-1">
                         {rule.actions.map((action: any, i: number) => (
                           <Badge key={i} variant="secondary" className="text-xs">

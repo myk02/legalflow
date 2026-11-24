@@ -79,7 +79,7 @@ export const ReceiptPreviewDialog = ({
       <DialogContent className="max-w-[90vw] sm:max-w-[700px] max-h-[90vh]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            ?? Receipt Preview - {receiptNumber}
+            Receipt Preview - {receiptNumber}
           </DialogTitle>
         </DialogHeader>
 
@@ -99,7 +99,7 @@ export const ReceiptPreviewDialog = ({
             <div className="border rounded-lg p-2 bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-950/20 dark:to-emerald-950/20">
               {/* Header Section */}
               <div className="bg-gradient-to-r from-green-600 to-emerald-600 text-white p-2 rounded-t-lg text-center mb-6">
-                <h1 className="text-2xl font-bold">? Payment Received - Thank You!</h1>
+                <h1 className="text-2xl font-bold">Payment Received - Thank You!</h1>
                 <p className="mt-2 opacity-95">{firmName}</p>
               </div>
 
@@ -179,7 +179,7 @@ export const ReceiptPreviewDialog = ({
                 {isPaidInFull ? (
                   <div className="bg-green-50 dark:bg-green-950/30 border-l-4 border-green-500 rounded p-2">
                     <p className="font-semibold text-green-900 dark:text-green-200">
-                      ? Your account is paid in full. Thank you!
+                      Your account is paid in full. Thank you!
                     </p>
                   </div>
                 ) : remainingBalance > 0 ? (
@@ -255,15 +255,15 @@ export const ReceiptPreviewDialog = ({
                 {/* Contact Info */}
                 <div className="bg-blue-50 dark:bg-blue-950/30 border-l-4 border-blue-500 rounded p-2">
                   <h3 className="font-semibold text-blue-900 dark:text-blue-200 mb-2">
-                    ? Questions About This Payment?
+                    Questions About This Payment
                   </h3>
                   <p className="text-sm text-blue-800 dark:text-blue-300 mb-3">
                     If you have any questions about this payment or your account, please contact us:
                   </p>
                   <ul className="text-sm text-blue-800 dark:text-blue-300 space-y-1">
-                    <li>?? Email: {firmEmail}</li>
-                    <li>?? Phone: {firmPhone}</li>
-                    <li>?? Address: {firmAddress}</li>
+                    <li>Email: {firmEmail}</li>
+                    <li>Phone: {firmPhone}</li>
+                    <li>Address: {firmAddress}</li>
                   </ul>
                 </div>
 
@@ -293,7 +293,7 @@ export const ReceiptPreviewDialog = ({
             {/* Preview Notice */}
             <div className="bg-yellow-50 dark:bg-yellow-950/30 border border-yellow-200 dark:border-yellow-800 rounded-lg p-2">
               <p className="text-sm text-yellow-800 dark:text-yellow-200">
-                <strong>?? Note:</strong> This is a preview of how the email will appear. The actual email will be sent via Gmail 
+                <strong>Note:</strong> This is a preview of how the email will appear. The actual email will be sent via Gmail 
                 with proper formatting and styling.
               </p>
             </div>

@@ -222,7 +222,7 @@ export default function Landing() {
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label="Toggle theme"
+              aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
               className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
             >
               {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
@@ -241,6 +241,8 @@ export default function Landing() {
               onClick={() => setMobileOpen((v) => !v)}
               className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 md:hidden"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+              aria-controls="landing-mobile-menu"
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -250,6 +252,7 @@ export default function Landing() {
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
+              id="landing-mobile-menu"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
@@ -301,7 +304,7 @@ export default function Landing() {
 
               {/* subtle trust */}
               <div className="mt-8 flex items-center gap-3 border-t border-zinc-100 pt-6 text-xs text-zinc-500 dark:border-zinc-800">
-                <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5" /> POPIA-aware</span>
+                <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5" aria-hidden /> Kenya DPA 2019 aware</span>
                 <span className="h-3 w-px bg-zinc-200 dark:bg-zinc-800" aria-hidden />
                 <span>Encrypted</span>
                 <span className="h-3 w-px bg-zinc-200 dark:bg-zinc-800" aria-hidden />
@@ -348,7 +351,7 @@ export default function Landing() {
               <Reveal key={f.title} delay={i * 0.04}>
                 <div className="h-full rounded-xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
                   <span className="mb-4 flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-                    <f.icon className="h-4.5 w-4.5" aria-hidden />
+                    <f.icon className="h-5 w-5" aria-hidden />
                   </span>
                   <h3 className="text-sm font-semibold">{f.title}</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{f.desc}</p>

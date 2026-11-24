@@ -48,6 +48,7 @@ function parseBillingTab(tab: string | null): BillingTab {
 const BillingPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const activeTab = parseBillingTab(searchParams.get("tab"));
+  const clientFilterId = searchParams.get("clientId");
   const bucketFilterParam = searchParams.get("aging");
   const bucketFilter =
     bucketFilterParam === "current" ||
@@ -237,12 +238,14 @@ const BillingPage = () => {
                 <TabsContent value="unbilled" asChild>
                   <motion.div variants={itemVariants}>
                     <UnbilledTimeTab
+                      key={clientFilterId ?? "all"}
                       entries={unbilledEntries || []}
                       clients={clients || []}
                       matters={matters || []}
                       getClientName={getClientName}
                       getMatterTitle={getMatterTitle}
                       onCreateInvoice={handleCreateInvoiceFromTime}
+                      initialClientId={clientFilterId}
                     />
                   </motion.div>
                 </TabsContent>

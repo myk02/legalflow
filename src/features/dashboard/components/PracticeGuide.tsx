@@ -67,7 +67,7 @@ export function PracticeGuide() {
         <div>
           <h2 className="legal-panel-title">Explore your practice</h2>
           <p className="text-xs mt-0.5 text-text-secondary">
-            Jump to any area of LegalSuite — same sections as the sidebar
+            Jump to any area of LegalFlow — same sections as the sidebar
           </p>
         </div>
       </header>

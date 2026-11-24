@@ -433,6 +433,11 @@
 }
 
 
+/* Landing page — keep anchored sections clear of the sticky header */
+.landing-scope section[id] {
+  scroll-margin-top: 5rem;
+}
+
 /* Landing page — restore radii (overrides strict square-corner system for marketing pages) */
 .landing-scope *, .landing-scope *::before, .landing-scope *::after {
   border-radius: revert !important;

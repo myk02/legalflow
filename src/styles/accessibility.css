@@ -58,22 +58,19 @@ textarea:focus-visible,
   outline-offset: 2px;
 }
 
-/* Minimum touch target size (44x44px for WCAG 2.1) */
+/* Minimum touch target size (44x44px for WCAG 2.1)
+   Scoped to controls and navigation links — applying min-width/min-height to
+   every <a> blew up inline links inside paragraphs on touch devices. */
 @media (pointer: coarse) {
   button,
-  a,
   [role="button"],
+  nav a,
+  a[role="button"],
   input[type="checkbox"],
   input[type="radio"],
   select {
     min-height: 44px;
     min-width: 44px;
-  }
-  
-  /* Ensure proper padding for text buttons */
-  button:not(.icon-only),
-  a:not(.icon-only) {
-    padding: 12px 16px;
   }
 }
 
@@ -200,37 +197,8 @@ th {
   font-weight: 600;
 }
 
-/* ARIA live regions */
-[role="status"],
-[role="alert"],
-[aria-live] {
-  position: absolute;
-  left: -10000px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-
-[role="alert"][aria-live="assertive"]:not(:empty) {
-  position: static;
-  width: auto;
-  height: auto;
-}
-
-/* Modal/Dialog accessibility */
-[role="dialog"],
-[role="alertdialog"] {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 50;
-}
-
-/* Ensure adequate spacing for readability */
-* + * {
-  margin-top: 0;
-}
+/* ARIA live regions must stay visible: Radix toasts use role="status" and
+   alerts use role="alert". Visually-hidden helpers live in .sr-only instead. */
 
 /* Better button states */
 button:hover:not(:disabled),

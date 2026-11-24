@@ -112,6 +112,7 @@ const MobileNav = ({ items, allItems = [] }: MobileNavProps) => {
               <Link
                 key={item.path}
                 to={item.path}
+                aria-current={isActive ? "page" : undefined}
                 onClick={() => setMenuOpen(false)}
                 className={cn(
                   "flex items-center gap-2 px-4 py-3 rounded-lg transition-all duration-200 group",
@@ -158,6 +159,7 @@ const MobileNav = ({ items, allItems = [] }: MobileNavProps) => {
               <Link
                 key={item.path}
                 to={item.path}
+                aria-current={isActive ? "page" : undefined}
                 className={cn(
                   "flex flex-col items-center justify-center gap-0.5 transition-all duration-200 touch-manipulation relative group rounded-lg",
                   "min-h-[44px]",

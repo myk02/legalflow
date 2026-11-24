@@ -211,9 +211,9 @@ export function GuidedEmailComposerDialog({
 
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <span className={step === "recipients" ? "text-foreground" : ""}>1. Recipient</span>
-          <span>?</span>
+          <span aria-hidden>→</span>
           <span className={step === "compose" ? "text-foreground" : ""}>2. Compose</span>
-          <span>?</span>
+          <span aria-hidden>→</span>
           <span className={step === "preview" ? "text-foreground" : ""}>3. Preview</span>
         </div>
 

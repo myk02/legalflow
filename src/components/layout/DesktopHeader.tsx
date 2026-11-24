@@ -33,7 +33,7 @@ const PAGE_TITLES: Record<string, string> = {
 function getPageTitle(pathname: string): string {
   if (PAGE_TITLES[pathname]) return PAGE_TITLES[pathname];
   const base = "/" + pathname.split("/").filter(Boolean)[0];
-  return PAGE_TITLES[base] ?? "LegalSuite";
+  return PAGE_TITLES[base] ?? "LegalFlow";
 }
 
 export const DesktopHeader = ({ onToggleSidebar, sidebarCollapsed }: DesktopHeaderProps) => {

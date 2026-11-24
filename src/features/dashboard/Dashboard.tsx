@@ -122,7 +122,7 @@ export default function Dashboard() {
       items.push({ id: `lead-${l._id}`, title: l.name || "New lead", meta: [l.practiceArea, l.source].filter(Boolean).join(" · ") || "Intake", badge: "NEW", tone: "gold", to: "/intake" });
     });
     (signatures ?? []).filter((s) => ["pending", "sent", "viewed"].includes(s.status)).slice(0, 3).forEach((s) => {
-      items.push({ id: `sig-${s._id}`, title: s.documentName, meta: `Signature · ${s.recipientName}`, badge: "SENT", tone: "blue", to: "/signing" });
+      items.push({ id: `sig-${s._id}`, title: s.documentName, meta: `Signature · ${s.recipientName}`, badge: "SENT", tone: "blue", to: "/esignatures" });
     });
     [...invoices].sort((a, b) => (b.issueDate ?? 0) - (a.issueDate ?? 0)).slice(0, 4).forEach((inv) => {
       const badgeMap: Record<string, { badge: string; tone: FeedTone }> = {

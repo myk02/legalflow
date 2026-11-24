@@ -363,7 +363,7 @@ export const DocumentMetadataViewer = ({ documentId, onAnalyze }: DocumentMetada
         {metadata.reviewedBy && (
           <div className="mt-4 p-2 bg-muted rounded-lg">
             <p className="text-sm text-muted-foreground">
-              ? Reviewed by {metadata.reviewedBy} on {format(new Date(metadata.reviewedAt!), "MMM d, yyyy")}
+              Reviewed by {metadata.reviewedBy} on {format(new Date(metadata.reviewedAt!), "MMM d, yyyy")}
             </p>
           </div>
         )}

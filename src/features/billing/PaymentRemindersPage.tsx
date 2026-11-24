@@ -106,7 +106,7 @@ const PaymentRemindersPage = () => {
           <AlertCircle className="h-4 w-4" />
           <AlertTitle>Automated Reminders Disabled</AlertTitle>
           <AlertDescription>
-            Enable automatic reminders in Settings ? Billing for invoices due in 3 days or overdue.
+            Enable automatic reminders in Settings → Billing for invoices due in 3 days or overdue.
           </AlertDescription>
         </Alert>
       )}

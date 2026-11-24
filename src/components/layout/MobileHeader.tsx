@@ -54,6 +54,7 @@ export const MobileHeader = ({
       <Link
         key={item.path}
         to={item.path}
+        aria-current={isActive ? "page" : undefined}
         onClick={() => setMobileMenuOpen(false)}
         className={`flex items-center gap-2 px-3 py-2.5 rounded-md text-sm transition-all ${
           isActive
@@ -72,7 +73,7 @@ export const MobileHeader = ({
       <div className="flex items-center gap-2">
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="h-9 w-9 -ml-2">
+            <Button variant="ghost" size="icon" className="h-9 w-9 -ml-2" aria-label="Open navigation menu">
               <Menu className="h-5 w-5" />
             </Button>
           </SheetTrigger>
@@ -81,7 +82,7 @@ export const MobileHeader = ({
               <div className="h-7 w-7 rounded bg-foreground flex items-center justify-center text-background">
                 <Scale className="h-3.5 w-3.5" />
               </div>
-              <span className="text-base logo-text font-semibold">legalflow</span>
+              <span className="text-base logo-text font-semibold">LegalFlow</span>
             </div>
             <ScrollArea className="flex-1 h-[calc(100%-3.5rem-4rem)]">
               <div className="p-2 space-y-2">
@@ -114,12 +115,12 @@ export const MobileHeader = ({
           </SheetContent>
         </Sheet>
         
-        <span className="text-base logo-text font-semibold">legalflow</span>
+        <span className="text-base logo-text font-semibold">LegalFlow</span>
       </div>
 
       <div className="flex items-center gap-2 shrink-0">
         <GlobalTimer compact />
-        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => navigate("/search")}>
+        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => navigate("/search")} aria-label="Search">
           <Search className="h-4 w-4" />
         </Button>
         <AccountMenu avatarClassName="h-7 w-7" buttonClassName="h-8 w-8" />
