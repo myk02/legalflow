@@ -200,33 +200,21 @@ th {
 /* ARIA live regions must stay visible: Radix toasts use role="status" and
    alerts use role="alert". Visually-hidden helpers live in .sr-only instead. */
 
-/* Better button states */
-button:hover:not(:disabled),
-a:hover:not([aria-disabled="true"]) {
-  opacity: 0.9;
-}
-
-button:active:not(:disabled),
-a:active:not([aria-disabled="true"]) {
-  transform: scale(0.98);
-}
-
 /* Ensure icons don't interfere with screen readers */
 [aria-hidden="true"] {
   pointer-events: none;
 }
 
-/* Better form validation feedback */
-input:invalid:not(:focus),
-select:invalid:not(:focus),
-textarea:invalid:not(:focus) {
-  border-color: hsl(var(--destructive));
-}
-
-input:valid:not(:placeholder-shown),
-select:valid:not(:placeholder-shown),
-textarea:valid:not(:placeholder-shown) {
-  border-color: hsl(142 76% 36%);
+/* Show native validation only after the user has interacted with a field.
+   Required fields start invalid by design; coloring them before interaction
+   makes every untouched form look broken. Explicit aria-invalid/.error states
+   above remain available for validation managed by the application. */
+@supports selector(input:user-invalid) {
+  input:user-invalid:not(:focus),
+  select:user-invalid:not(:focus),
+  textarea:user-invalid:not(:focus) {
+    border-color: hsl(var(--destructive));
+  }
 }
 
 /* Ensure tooltips are accessible */
