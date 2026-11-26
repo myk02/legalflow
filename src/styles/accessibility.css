@@ -205,17 +205,8 @@ th {
   pointer-events: none;
 }
 
-/* Show native validation only after the user has interacted with a field.
-   Required fields start invalid by design; coloring them before interaction
-   makes every untouched form look broken. Explicit aria-invalid/.error states
-   above remain available for validation managed by the application. */
-@supports selector(input:user-invalid) {
-  input:user-invalid:not(:focus),
-  select:user-invalid:not(:focus),
-  textarea:user-invalid:not(:focus) {
-    border-color: hsl(var(--destructive));
-  }
-}
+/* Native required fields start invalid before the user touches them. Avoid
+   global :invalid coloring; forms set .error or aria-invalid after validation. */
 
 /* Ensure tooltips are accessible */
 [role="tooltip"] {
