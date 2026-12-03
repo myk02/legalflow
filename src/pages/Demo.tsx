@@ -181,14 +181,14 @@ const Demo = () => {
       <main className="flex-1">
         {/* ------------------------------- hero ------------------------------ */}
         <section className="border-b border-border bg-muted/30">
-          <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
+          <div className="mx-auto max-w-6xl px-6 py-10 md:py-14">
             <Reveal>
               <p className="mb-3 text-sm font-medium text-accent">Schedule a demo</p>
               <h1 className="max-w-2xl font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-balance sm:text-5xl">
                 See LegalFlow <em className="italic text-accent">in action.</em>
               </h1>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
-                A free walkthrough, at your pace. Intake, matters, billing, clients.
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
+                A free walkthrough. Intake to payment.
               </p>
             </Reveal>
 
@@ -205,16 +205,16 @@ const Demo = () => {
         </section>
 
         {/* --------------------------- main content -------------------------- */}
-        <section className="py-16 md:py-20">
-          <div className="mx-auto grid max-w-6xl gap-14 px-6 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+        <section className="py-10 md:py-14">
+          <div className="mx-auto grid max-w-6xl gap-8 px-6 lg:grid-cols-[1fr_1.1fr] lg:gap-10">
             {/* left: what to expect */}
             <Reveal delay={0.08}>
               <h2 className="font-serif text-2xl font-semibold tracking-tight">
-                What to expect
+                Agenda
               </h2>
-              <ol className="mt-8">
+              <ol className="mt-6">
                 {agenda.map((item, index) => (
-                  <li key={item.title} className="flex gap-5 border-t border-border py-6 first:border-t-0 first:pt-0 lg:first:pt-6">
+                  <li key={item.title} className="flex gap-4 border-t border-border py-4 first:border-t-0 first:pt-0 lg:first:pt-4">
                     <span
                       className="mt-0.5 w-7 shrink-0 font-mono text-sm font-semibold tabular-nums text-accent"
                       aria-hidden
@@ -231,7 +231,7 @@ const Demo = () => {
                 ))}
               </ol>
 
-              <div className="mt-10 border border-border bg-muted/40 p-6">
+              <div className="mt-8 rounded-xl border border-border bg-muted/40 p-5">
                 <h3 className="text-sm font-semibold">Talk first?</h3>
                 <div className="mt-4 space-y-3 text-sm">
                   <a
@@ -250,7 +250,7 @@ const Demo = () => {
                   </a>
                   <p className="flex items-center gap-2.5 pt-1 text-xs text-muted-foreground">
                     <Clock className="h-4 w-4 shrink-0 text-accent" aria-hidden />
-                    We reply within one business day.
+                    Reply within one business day.
                   </p>
                 </div>
               </div>
@@ -258,11 +258,11 @@ const Demo = () => {
 
             {/* right: request form */}
             <Reveal delay={0.16}>
-              <div className="border border-border bg-card shadow-sm">
-                <div className="border-b border-border px-6 py-5 md:px-8">
+              <div className="rounded-2xl border border-border bg-card shadow-sm">
+                <div className="border-b border-border px-6 py-4 md:px-8">
                   <h2 className="text-lg font-semibold">Request a demo</h2>
                   <p className="mt-0.5 text-sm text-muted-foreground">
-                    A few details. We'll set it up.
+                    A few details.
                   </p>
                 </div>
 

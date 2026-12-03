@@ -1,7 +1,7 @@
 import { SignInButton, SignedOut, SignedIn } from "@clerk/clerk-react";
 import { Link, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { Check, Scale, HelpCircle, Shield, RefreshCw, Lock, Zap, Star, ArrowRight, Mail, Phone } from "lucide-react";
+import { Check, Scale, Shield, RefreshCw, Lock, Zap, ArrowRight, Mail, Phone } from "lucide-react";
 import { useState } from "react";
 
 const PLANS = [
@@ -9,30 +9,24 @@ const PLANS = [
     name: "LegalFlow Pro",
     monthly: { price: "KES 1,500", period: "/month" },
     annual: { price: "KES 12,000", period: "/year (KES 1,000/mo)" },
-    description: "Everything your firm needs. Nothing it doesn't.",
+    description: "All features.",
     popular: true,
     features: [
       "Unlimited matters & clients",
       "Time tracking & invoicing",
-      "Document management & templates",
-      "Client portal access",
-      "Team collaboration tools",
-      "AI-powered email drafting",
-      "Automatic conflict checks at intake",
-      "Priority support",
-      "Easy data export",
-      "14-day free trial included",
+      "Documents, templates & e-sign",
+      "Client portal & team access",
+      "Conflict checks at intake",
+      "M-Pesa, cards & reports",
     ],
   },
 ];
 
 const FAQ_ITEMS = [
-  { q: "Can I cancel anytime?", a: "Yes. No contracts. Cancel in settings." },
-  { q: "What happens when my trial ends?", a: "Read-only access. Your data stays." },
-  { q: "How do I pay?", a: "Paystack. M-Pesa or card, in KES." },
-  { q: "Do you offer refunds?", a: "7-day money-back on your first payment." },
-  { q: "Can I add team members?", a: "Yes. Invite them from settings." },
-  { q: "Annual discount?", a: "Yes. KES 12,000/yr = KES 1,000/mo. Save KES 6,000." },
+  { q: "Can I cancel anytime?", a: "Yes. No contracts." },
+  { q: "What happens when my trial ends?", a: "Read-only access. Data stays." },
+  { q: "How do I pay?", a: "M-Pesa or card via Paystack, in KES." },
+  { q: "Team members?", a: "Yes. Invite from settings." },
 ];
 
 const Pricing = () => {
@@ -45,7 +39,7 @@ const Pricing = () => {
         <title>Pricing — LegalFlow | KES 1,500/month for Kenyan Law Firms</title>
         <meta name="description" content="LegalFlow Pro at KES 1,500/month or KES 12,000/year. Unlimited matters, time tracking, invoicing, document management, client portal, and team tools for Kenyan law firms." />
         <meta property="og:title" content="Pricing — LegalFlow Practice Management" />
-        <meta property="og:description" content="Simple, transparent pricing for Kenyan law firms. Pay via M-Pesa or card with Paystack. Start your free trial today." />
+        <meta property="og:description" content="Simple, transparent pricing for Kenyan law firms. Pay via M-Pesa or card with Paystack. Start free trial today." />
       </Helmet>
 
       <header className="border-b border-border bg-background/95 backdrop-blur-sm">
@@ -74,7 +68,7 @@ const Pricing = () => {
                 Dashboard
               </button>
               <button type="button" onClick={() => navigate("/subscribe")} className="inline-flex h-9 items-center justify-center gap-2 rounded-md bg-foreground px-4 text-xs font-medium text-background hover:bg-foreground/90">
-                Manage subscription
+                Manage plan
               </button>
             </SignedIn>
           </nav>
@@ -82,28 +76,17 @@ const Pricing = () => {
       </header>
 
       <main>
-        <section className="py-16 md:py-24">
+        <section className="py-10 md:py-14">
           <div className="mx-auto max-w-6xl px-6">
-            <div className="mb-12 text-center">
-              <p className="mb-3 text-sm font-medium text-accent">Simple pricing</p>
-              <h1 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-                One plan. Everything included.
+            <div className="mb-8 text-center">
+              <p className="mb-2 text-sm font-medium text-accent">Pricing</p>
+              <h1 className="text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
+                One plan.
               </h1>
-              <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-                One complete plan. No tiers.
-              </p>
             </div>
 
             <div className="mx-auto max-w-lg">
               <div className="relative rounded-xl border-2 border-accent/30 bg-card shadow-lg">
-                {PLANS[0].popular && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">
-                      <Star className="h-3 w-3" />
-                      Most popular
-                    </span>
-                  </div>
-                )}
                 <div className="border-b border-border bg-accent/5 px-6 py-5">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
@@ -143,14 +126,12 @@ const Pricing = () => {
                     </button>
                   </div>
                   <div className="mb-4 flex items-end gap-2">
-                    <span className="text-4xl font-bold">{annual ? PLANS[0].annual.price : PLANS[0].monthly.price}</span>
+                    <span className="text-3xl font-bold">{annual ? PLANS[0].annual.price : PLANS[0].monthly.price}</span>
                     <span className="mb-1 text-muted-foreground">{annual ? PLANS[0].annual.period : PLANS[0].monthly.period}</span>
                   </div>
-                  <p className="mb-6 text-sm text-muted-foreground">
-                    VAT inclusive &bull; Pay via M-Pesa or card &bull; Cancel anytime
-                  </p>
+                  <p className="mb-4 text-xs text-muted-foreground">VAT inclusive &middot; M-Pesa or card</p>
 
-                  <div className="mb-6 space-y-2">
+                  <div className="mb-4 space-y-2">
                     {PLANS[0].features.map((feature) => (
                       <div key={feature} className="flex items-start gap-2.5 text-sm">
                         <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
@@ -162,26 +143,26 @@ const Pricing = () => {
                   <SignedOut>
                     <SignInButton mode="modal">
                       <button type="button" className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-foreground px-5 text-sm font-medium text-background transition-colors hover:bg-foreground/90">
-                        Start your free trial
+                        Start free trial
                         <ArrowRight className="h-4 w-4" />
                       </button>
                     </SignInButton>
                   </SignedOut>
                   <SignedIn>
                     <button type="button" onClick={() => navigate("/subscribe")} className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-foreground px-5 text-sm font-medium text-background transition-colors hover:bg-foreground/90">
-                      Subscribe now
+                      Subscribe
                       <ArrowRight className="h-4 w-4" />
                     </button>
                   </SignedIn>
 
                   <p className="mt-3 text-center text-xs text-muted-foreground">
-                    No credit card required. Start your 14-day free trial.
+                    14 days. No card.
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="mx-auto mt-8 flex max-w-lg items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground flex-wrap">
+            <div className="mx-auto mt-6 flex max-w-lg flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
               <div className="flex items-center gap-1.5">
                 <Shield className="h-4 w-4 text-accent" />
                 <span>Secure payments</span>
@@ -198,20 +179,17 @@ const Pricing = () => {
           </div>
         </section>
 
-        <section className="border-t border-border bg-muted/30 py-16">
+        <section className="border-t border-border bg-muted/30 py-10">
           <div className="mx-auto max-w-2xl px-6">
-            <h2 className="mb-8 text-center text-2xl font-semibold tracking-tight">
-              <HelpCircle className="mr-2 inline h-5 w-5 text-accent" />
-              Frequently asked questions
-            </h2>
+            <h2 className="mb-5 text-center text-xl font-semibold tracking-tight">FAQ</h2>
             <div className="space-y-2">
               {FAQ_ITEMS.map((item) => (
                 <details key={item.q} className="group rounded-lg border border-border bg-card">
-                  <summary className="flex cursor-pointer items-center justify-between px-5 py-4 text-sm font-medium">
+                  <summary className="flex cursor-pointer items-center justify-between px-4 py-3 text-sm font-medium">
                     {item.q}
                     <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
                   </summary>
-                  <div className="border-t border-border px-5 py-4 text-sm text-muted-foreground">
+                  <div className="border-t border-border px-4 py-3 text-sm text-muted-foreground">
                     {item.a}
                   </div>
                 </details>
@@ -220,11 +198,11 @@ const Pricing = () => {
           </div>
         </section>
 
-        <section className="py-16">
+        <section className="py-10">
           <div className="mx-auto max-w-2xl px-6 text-center">
-            <h2 className="mb-4 text-2xl font-semibold tracking-tight">Questions?</h2>
-            <p className="mb-8 text-muted-foreground">
-              Call or email. We'll answer.
+            <h2 className="mb-3 text-xl font-semibold tracking-tight">Questions?</h2>
+            <p className="mb-6 text-muted-foreground">
+              Call or email.
             </p>
             <div className="flex flex-col items-center gap-2 sm:flex-row sm:justify-center">
               <a

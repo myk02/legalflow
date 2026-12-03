@@ -192,7 +192,7 @@ export default function Subscribe() {
           <div className="h-px bg-[linear-gradient(90deg,transparent,color-mix(in_srgb,var(--color-accent)_60%,transparent),transparent)]" />
         </div>
 
-        <main className="relative mx-auto max-w-lg px-4 pb-16 pt-12">
+        <main className="relative mx-auto max-w-lg px-4 pb-10 pt-8">
           {isAlreadySubscribed ? (
             <motion.div
               initial={{ opacity: 0, y: 18 }}
@@ -233,7 +233,7 @@ export default function Subscribe() {
               animate="show"
             >
               {/* Hero */}
-              <motion.div variants={itemVariants} className="mb-10 text-center">
+              <motion.div variants={itemVariants} className="mb-8 text-center">
                 <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-2xl border border-[color-mix(in_srgb,var(--color-accent)_35%,var(--color-border))] bg-[var(--color-accent-subtle)] shadow-[0_8px_28px_-10px_color-mix(in_srgb,var(--color-accent)_55%,transparent)]">
                   <Sparkles className="h-5 w-5 text-[var(--color-accent)]" />
                 </div>
@@ -241,7 +241,7 @@ export default function Subscribe() {
                   Upgrade to Pro
                 </h1>
                 <p className="mt-2.5 text-[15px] text-[var(--color-text-secondary)]">
-                  One plan, everything included.
+                  One plan, everything.
                 </p>
                 <div className="mx-auto mt-6 flex w-24 items-center gap-1.5">
                   <span className="h-px flex-1 bg-[linear-gradient(90deg,transparent,var(--color-accent))]" />

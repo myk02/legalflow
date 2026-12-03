@@ -22,19 +22,19 @@ export const FirmProfileCard = () => {
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
             <h3 className="text-lg font-semibold text-text-primary">
-              Firm Profile
+              Firm
             </h3>
             <Button size="sm" variant="outline" asChild>
               <Link to={settingsPath("firm")}>
                 <Settings className="h-4 w-4 mr-2" />
-                Complete firm profile
+                Add
               </Link>
             </Button>
           </div>
         </CardHeader>
         <CardContent>
           <p className="text-sm text-text-secondary">
-            Add your firm's name, contact details, and practice areas to personalize your dashboard.
+            Add firm details.
           </p>
         </CardContent>
       </Card>
@@ -59,7 +59,7 @@ export const FirmProfileCard = () => {
       <CardContent className="space-y-2">
         {settings.firmName && (
           <div className="flex items-start gap-2">
-            <Building2 className="h-5 w-5 mt-0.5 shrink-0 text-accent" />
+            <Building2 className="h-4 w-4 mt-0.5 shrink-0 text-accent" />
             <div>
               <p className="text-sm font-medium text-text-primary">{settings.firmName}</p>
             </div>
@@ -68,7 +68,7 @@ export const FirmProfileCard = () => {
 
         {settings.firmEmail && (
           <div className="flex items-start gap-2">
-            <Mail className="h-5 w-5 mt-0.5 shrink-0 text-text-secondary" />
+            <Mail className="h-4 w-4 mt-0.5 shrink-0 text-text-secondary" />
             <a href={`mailto:${settings.firmEmail}`} className="text-sm hover:underline text-text-secondary">
               {settings.firmEmail}
             </a>
@@ -77,7 +77,7 @@ export const FirmProfileCard = () => {
 
         {settings.firmPhone && (
           <div className="flex items-start gap-2">
-            <Phone className="h-5 w-5 mt-0.5 shrink-0 text-text-secondary" />
+            <Phone className="h-4 w-4 mt-0.5 shrink-0 text-text-secondary" />
             <a href={`tel:${settings.firmPhone}`} className="text-sm hover:underline text-text-secondary">
               {settings.firmPhone}
             </a>
@@ -86,7 +86,7 @@ export const FirmProfileCard = () => {
 
         {settings.firmWebsite && (
           <div className="flex items-start gap-2">
-            <Globe className="h-5 w-5 mt-0.5 shrink-0 text-text-secondary" />
+            <Globe className="h-4 w-4 mt-0.5 shrink-0 text-text-secondary" />
             <a href={settings.firmWebsite} target="_blank" rel="noopener noreferrer" className="text-sm hover:underline text-text-secondary">
               {settings.firmWebsite}
             </a>
@@ -95,14 +95,14 @@ export const FirmProfileCard = () => {
 
         {settings.firmAddress && (
           <div className="flex items-start gap-2">
-            <MapPin className="h-5 w-5 mt-0.5 shrink-0 text-text-secondary" />
+            <MapPin className="h-4 w-4 mt-0.5 shrink-0 text-text-secondary" />
             <p className="text-sm text-text-secondary">{settings.firmAddress}</p>
           </div>
         )}
 
         {settings.practiceAreas && settings.practiceAreas.length > 0 && (
           <div className="flex items-start gap-2">
-            <Briefcase className="h-5 w-5 mt-0.5 shrink-0 text-text-secondary" />
+            <Briefcase className="h-4 w-4 mt-0.5 shrink-0 text-text-secondary" />
             <div className="flex flex-wrap gap-2">
               {settings.practiceAreas.map((area) => (
                 <span

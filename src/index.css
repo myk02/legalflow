@@ -304,17 +304,17 @@
 
   .auto-grid {
     display: grid;
-    gap: 1.5rem;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   }
 
   .dashboard-grid {
     display: grid;
-    gap: 20px;
+    gap: 16px;
   }
 
   .stat-card {
-    @apply legal-card p-6;
+    @apply legal-card p-5;
   }
 
   .stat-label {

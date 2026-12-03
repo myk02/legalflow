@@ -86,7 +86,7 @@ const InviteAcceptPage = () => {
         <Card className="max-w-md w-full">
           <CardHeader className="text-center">
             <CheckCircle2 className="h-12 w-12 mx-auto text-green-500 mb-4" />
-            <CardTitle>Welcome to the Team!</CardTitle>
+            <CardTitle>You're in.</CardTitle>
             <CardDescription>
               You have successfully joined the firm. You can now access the dashboard.
             </CardDescription>
@@ -130,7 +130,7 @@ const InviteAcceptPage = () => {
             <LogIn className="h-12 w-12 mx-auto mb-4 text-accent" />
             <CardTitle>Sign In to Accept Invitation</CardTitle>
             <CardDescription>
-              You have been invited to join a firm as <strong>{inviteInfo.email}</strong> with the role of <strong>{inviteInfo.role}</strong>.
+              Join as <strong>{inviteInfo.email}</strong> · <strong>{inviteInfo.role}</strong>.
               Please sign in or create an account to accept.
             </CardDescription>
           </CardHeader>
@@ -153,7 +153,7 @@ const InviteAcceptPage = () => {
           <CheckCircle2 className="h-12 w-12 mx-auto mb-4 text-accent" />
           <CardTitle>Accept Invitation</CardTitle>
           <CardDescription>
-            You have been invited to join the firm as <strong>{inviteInfo.email}</strong> with the role of <strong>{inviteInfo.role}</strong>.
+            Join as <strong>{inviteInfo.email}</strong> · <strong>{inviteInfo.role}</strong>.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-2">
