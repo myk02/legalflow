@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useMutation, useQuery } from "convex/react";
 import { api } from "@convex/_generated/api";
+import { useUser } from "@clerk/clerk-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,9 +14,15 @@ import { Scale, ArrowRight, Check, Loader2, Users } from "lucide-react";
 const OnboardingFlow = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { user } = useUser();
   const settings = useQuery(api.settings.get);
   const updateFirmProfile = useMutation(api.settings.updateFirmProfile);
   const inviteMember = useMutation(api.team.inviteMember);
+  const trialStatus = useQuery(
+    api.trial.getTrialStatus,
+    user?.id ? { clerkId: user.id } : "skip"
+  );
+  const isPreparingAccount = !user || trialStatus === undefined || trialStatus === null;
 
   const [step, setStep] = useState(1);
   const [isSaving, setIsSaving] = useState(false);
@@ -53,7 +60,20 @@ const OnboardingFlow = () => {
 
   const handleSave = async () => {
     const email = firm.email.trim();
-    const website = firm.website.trim();
+    const rawWebsite = firm.website.trim();
+    const website =
+      rawWebsite && !/^https?:\/\//i.test(rawWebsite)
+        ? `https://${rawWebsite}`
+        : rawWebsite;
+
+    if (isPreparingAccount) {
+      toast({
+        title: "Setting up your account",
+        description: "This takes a moment. Please try again shortly.",
+        variant: "destructive",
+      });
+      return;
+    }
 
     if (!firm.name.trim() || !firm.email.trim()) {
       toast({
@@ -71,13 +91,18 @@ const OnboardingFlow = () => {
       });
       return;
     }
-    if (website && !/^https?:\/\/.+\..+/.test(website)) {
-      toast({
-        title: "Invalid website URL",
-        description: "Include the full URL, for example https://yourfirm.com.",
-        variant: "destructive",
-      });
-      return;
+    if (website) {
+      try {
+        const parsed = new URL(website);
+        if (!parsed.hostname.includes(".")) throw new Error("Invalid host");
+      } catch {
+        toast({
+          title: "Invalid website URL",
+          description: "Enter a valid website, for example yourfirm.com.",
+          variant: "destructive",
+        });
+        return;
+      }
     }
 
     setIsSaving(true);
@@ -118,9 +143,13 @@ const OnboardingFlow = () => {
       }, 1000);
     } catch (error) {
       console.error("Failed to save profile:", error);
+      const message = error instanceof Error ? error.message : "";
+      const accessExpired = message.includes("Access expired");
       toast({
-        title: "Could not save profile",
-        description: "Please try again.",
+        title: accessExpired ? "Subscription required" : "Could not save profile",
+        description: accessExpired
+          ? "Your trial has ended. Subscribe to continue, then finish setup."
+          : "Please try again.",
         variant: "destructive",
       });
     } finally {

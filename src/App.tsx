@@ -218,7 +218,14 @@ const AppWithClerk = () => {
                             </Suspense>
                           } />
 
-                          <Route path="/onboarding" element={<OnboardingFlow />} />
+                          <Route
+                            path="/onboarding"
+                            element={
+                              <TrialGuard>
+                                <OnboardingFlow />
+                              </TrialGuard>
+                            }
+                          />
 
                           <Route path="/base" element={<Navigate to="/" replace />} />
 
