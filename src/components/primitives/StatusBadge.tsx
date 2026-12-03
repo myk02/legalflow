@@ -58,6 +58,7 @@ export function StatusBadge({ status, className }: StatusBadgeProps) {
   const variant = statusVariantMap[key] ?? "outline";
   return (
     <Badge variant={variant} className={className ? cn(className) : undefined}>
+      <span className="h-1.5 w-1.5 rounded-full bg-current opacity-70" aria-hidden />
       {formatStatus(status)}
     </Badge>
   );

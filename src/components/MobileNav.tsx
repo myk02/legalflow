@@ -17,21 +17,6 @@ interface MobileNavProps {
   allItems?: MobileNavItem[]; // All navigation items including secondary
 }
 
-const getColorValue = (colorClass?: string) => {
-  const colorMap: Record<string, string> = {
-    'text-blue-500': '#3b82f6',
-    'text-purple-500': '#a855f7',
-    'text-amber-500': '#f59e0b',
-    'text-green-500': '#22c55e',
-    'text-cyan-500': '#06b6d4',
-    'text-emerald-500': '#10b981',
-    'text-orange-500': '#f97316',
-    'text-indigo-500': '#6366f1',
-    'text-slate-400': '#94a3b8',
-  };
-  return colorMap[colorClass || ''] || '#94a3b8';
-};
-
 const MobileNav = ({ items, allItems = [] }: MobileNavProps) => {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -91,7 +76,7 @@ const MobileNav = ({ items, allItems = [] }: MobileNavProps) => {
           <button
             type="button"
             aria-label="Close menu"
-            className="h-8 w-8 flex items-center justify-center rounded-md hover:bg-accent"
+            className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-muted"
             onClick={() => {
               setMenuOpen(false);
               moreButtonRef.current?.focus();
@@ -106,7 +91,6 @@ const MobileNav = ({ items, allItems = [] }: MobileNavProps) => {
           {secondaryItems.map((item) => {
             const Icon = item.icon;
             const isActive = isActiveRoute(item.path);
-            const color = getColorValue(item.color);
 
             return (
               <Link
@@ -118,17 +102,16 @@ const MobileNav = ({ items, allItems = [] }: MobileNavProps) => {
                   "flex items-center gap-2 px-4 py-3 rounded-lg transition-all duration-200 group",
                   "min-h-[44px]",
                   isActive 
-                    ? "bg-accent text-foreground" 
-                    : "text-muted-foreground hover:bg-accent/50 hover:text-foreground active:scale-98"
+                    ? "bg-accent/15 text-foreground font-semibold" 
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground active:scale-95"
                 )}
                 style={{ fontFamily: "inherit" }}
               >
                 <Icon 
-                  className="h-5 w-5 transition-all duration-200 flex-shrink-0" 
-                  style={{
-                    color: color,
-                    opacity: isActive ? 1 : 0.7
-                  }}
+                  className={cn(
+                    "h-5 w-5 flex-shrink-0 transition-all duration-200",
+                    isActive ? "text-accent" : "text-muted-foreground"
+                  )}
                 />
                 <span className="flex-1 text-sm font-medium">{item.label}</span>
                 {isActive && <ChevronRight className="h-4 w-4 text-muted-foreground" />}
@@ -139,9 +122,9 @@ const MobileNav = ({ items, allItems = [] }: MobileNavProps) => {
       </div>
 
       {/* Bottom Navigation Bar */}
-      <nav className="lg:hidden fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur-lg border-t border-border shadow-lg z-50">
+      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-background/95 shadow-[0_-4px_20px_rgba(16,24,40,0.08)] backdrop-blur-xl">
         <div 
-          className="grid h-14 px-1"
+          className="grid h-[60px] px-1.5"
           style={{ 
             gridTemplateColumns: hasSecondaryItems 
               ? `repeat(${primaryItems.length}, minmax(0, 1fr)) 56px`
@@ -153,7 +136,6 @@ const MobileNav = ({ items, allItems = [] }: MobileNavProps) => {
           {primaryItems.map((item) => {
             const Icon = item.icon;
             const isActive = isActiveRoute(item.path);
-            const color = getColorValue(item.color);
             
             return (
               <Link
@@ -171,22 +153,20 @@ const MobileNav = ({ items, allItems = [] }: MobileNavProps) => {
                 {/* Active indicator bar */}
                 {isActive && (
                   <div 
-                    className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-b-full"
-                    style={{ backgroundColor: color }}
+                    className="absolute left-1/2 top-0 h-0.5 w-8 -translate-x-1/2 rounded-b-full bg-accent"
                   />
                 )}
                 
                 {/* Icon */}
                 <div className={cn(
-                  "relative transition-transform duration-200",
-                  isActive && "scale-105"
+                  "relative flex items-center justify-center rounded-lg px-2.5 py-0.5 transition-all duration-200",
+                  isActive && "scale-105 bg-accent/15"
                 )}>
                   <Icon 
-                    className="h-5 w-5 transition-all duration-200" 
-                    style={{
-                      color: color,
-                      opacity: isActive ? 1 : 0.65
-                    }}
+                    className={cn(
+                      "h-5 w-5 transition-all duration-200",
+                      isActive ? "text-accent" : "text-muted-foreground"
+                    )}
                   />
                 </div>
                 

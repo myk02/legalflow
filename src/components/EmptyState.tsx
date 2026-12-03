@@ -15,14 +15,14 @@ interface EmptyStateProps {
 
 const EmptyState = ({ icon: Icon, title, description, action, className }: EmptyStateProps) => {
   return (
-    <div className={cn("flex flex-col items-center justify-center py-12 text-center", className)}>
-      <div className="bg-muted p-2 mb-4">
-        <Icon className="h-8 w-8 text-muted-foreground" />
+    <div className={cn("flex flex-col items-center justify-center px-6 py-14 text-center", className)}>
+      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-accent/15 bg-accent/10">
+        <Icon className="h-6 w-6 text-accent" />
       </div>
-      <h3 className="text-lg font-semibold text-foreground mb-2">{title}</h3>
-      <p className="text-sm text-muted-foreground mb-6 max-w-md">{description}</p>
+      <h3 className="mb-1.5 text-base font-semibold text-foreground">{title}</h3>
+      <p className="mb-6 max-w-md text-sm text-muted-foreground">{description}</p>
       {action && (
-        <Button onClick={action.onClick}>
+        <Button onClick={action.onClick} className="shadow-soft">
           {action.label}
         </Button>
       )}

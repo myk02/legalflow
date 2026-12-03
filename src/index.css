@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@300..800&display=swap');
+
 @import './styles/mobile.css';
 @import './styles/compact.css';
 @import './styles/accessibility.css';
@@ -5,13 +7,12 @@
 @import './styles/dashboard.css';
 @import './styles/matters.css';
 
-/* LegalFlow Design System
-   - Clean SaaS aesthetic with warm gold accents
-   - DM Sans for UI, Playfair Display for landing hero
-   - Dark theme with premium card shadows
-*/
-
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Outfit:wght@300..800&display=swap');
+/* =============================================================================
+   LegalFlow Design System — "Champagne Ink"
+   - Warm, editorial, premium legal SaaS
+   - DM Sans for UI, Fraunces/Playfair for display, JetBrains Mono for figures
+   - Soft layered surfaces, gold accent, deep ink primary
+   ============================================================================= */
 
 @tailwind base;
 @tailwind components;
@@ -19,133 +20,133 @@
 
 @layer base {
   :root {
-    --brand: 42 54% 55%;
-    --brand-light: 42 54% 65%;
-    --brand-dark: 42 54% 45%;
+    --brand: 42 62% 47%;
+    --brand-light: 42 68% 60%;
+    --brand-dark: 42 62% 38%;
 
-    --color-accent: #C8A951;
-    --color-accent-light: #D9BE6B;
-    --color-accent-subtle: rgba(200, 169, 81, 0.12);
+    --color-accent: #c69a32;
+    --color-accent-light: #d9b45a;
+    --color-accent-subtle: rgba(198, 154, 50, 0.12);
 
-    --color-primary: #0a0a0a;
-    --color-bg: #f5f5f5;
+    --color-primary: #1b2130;
+    --color-bg: #f6f5f1;
     --color-surface: #ffffff;
-    --color-text-primary: #0a0a0a;
-    --color-text-secondary: #52525b;
-    --color-border: #e4e4e7;
-    --color-success: #16a34a;
-    --color-warning: #d97706;
+    --color-text-primary: #14181f;
+    --color-text-secondary: #5b6472;
+    --color-border: #e6e4de;
+    --color-success: #178a52;
+    --color-warning: #b7791f;
     --color-danger: #dc2626;
     --color-info: #2563eb;
     --color-sidebar-bg: #ffffff;
-    --color-sidebar-text: #71717a;
-    --color-sidebar-active: #0a0a0a;
+    --color-sidebar-text: #5b6472;
+    --color-sidebar-active: #14181f;
 
-    --background: 0 0% 96%;
-    --foreground: 0 0% 4%;
+    --background: 40 22% 96%;
+    --foreground: 222 22% 10%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 9%;
+    --card-foreground: 222 22% 10%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 96%;
-    --secondary: 0 0% 92%;
-    --secondary-foreground: 0 0% 30%;
-    --muted: 0 0% 92%;
-    --muted-foreground: 0 0% 46%;
-    --accent: 42 54% 55%;
-    --accent-foreground: 0 0% 4%;
+    --popover-foreground: 222 22% 10%;
+    --primary: 222 30% 14%;
+    --primary-foreground: 40 30% 97%;
+    --secondary: 220 16% 94%;
+    --secondary-foreground: 222 16% 30%;
+    --muted: 220 16% 94%;
+    --muted-foreground: 220 10% 44%;
+    --accent: 42 62% 47%;
+    --accent-foreground: 222 40% 10%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-    --border: 0 0% 85%;
-    --input: 0 0% 85%;
-    --ring: 42 54% 55%;
-    --radius: 0.5rem;
-    --success: 142 70% 45%;
+    --border: 40 10% 88%;
+    --input: 40 10% 86%;
+    --ring: 42 62% 47%;
+    --radius: 0.75rem;
+    --success: 152 68% 33%;
     --success-foreground: 0 0% 100%;
-    --warning: 38 92% 50%;
+    --warning: 35 82% 42%;
     --warning-foreground: 0 0% 100%;
-    --danger: 0 72% 55%;
+    --danger: 0 72% 51%;
     --danger-foreground: 0 0% 100%;
-    --info: 221 83% 60%;
+    --info: 221 83% 55%;
     --info-foreground: 0 0% 100%;
-    --metric-positive: 142 70% 45%;
-    --metric-negative: 0 72% 55%;
-    --metric-neutral: 0 0% 60%;
+    --metric-positive: 152 68% 33%;
+    --metric-negative: 0 72% 51%;
+    --metric-neutral: 220 10% 55%;
 
     --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 0 0% 9%;
-    --sidebar-primary: 0 0% 9%;
+    --sidebar-foreground: 222 22% 12%;
+    --sidebar-primary: 222 30% 14%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 0 0% 95%;
-    --sidebar-accent-foreground: 0 0% 9%;
-    --sidebar-border: 0 0% 85%;
-    --sidebar-ring: 0 0% 9%;
+    --sidebar-accent: 42 60% 95%;
+    --sidebar-accent-foreground: 222 30% 14%;
+    --sidebar-border: 40 10% 90%;
+    --sidebar-ring: 42 62% 47%;
   }
 
   .dark {
-    --brand: 42 54% 55%;
-    --brand-light: 42 54% 65%;
-    --brand-dark: 42 54% 45%;
+    --brand: 42 64% 58%;
+    --brand-light: 42 70% 68%;
+    --brand-dark: 42 64% 48%;
 
-    --color-accent: #C8A951;
-    --color-accent-light: #D9BE6B;
-    --color-accent-subtle: rgba(200, 169, 81, 0.12);
+    --color-accent: #d9b45a;
+    --color-accent-light: #e7c97e;
+    --color-accent-subtle: rgba(217, 180, 90, 0.14);
 
-    --color-primary: #ededed;
-    --color-bg: #0a0a0a;
-    --color-surface: #0f0f0f;
-    --color-text-primary: #ededed;
-    --color-text-secondary: #a1a1aa;
-    --color-border: #262626;
-    --color-success: #22c55e;
-    --color-warning: #f59e0b;
-    --color-danger: #ef4444;
-    --color-info: #3b82f6;
-    --color-sidebar-bg: #0a0a0a;
-    --color-sidebar-text: #71717a;
-    --color-sidebar-active: #ededed;
+    --color-primary: #e8eaf0;
+    --color-bg: #0e1117;
+    --color-surface: #141922;
+    --color-text-primary: #eceef4;
+    --color-text-secondary: #9aa4b5;
+    --color-border: #242a37;
+    --color-success: #34d399;
+    --color-warning: #fbbf24;
+    --color-danger: #f87171;
+    --color-info: #60a5fa;
+    --color-sidebar-bg: #0d1017;
+    --color-sidebar-text: #9aa4b5;
+    --color-sidebar-active: #f4f6fb;
 
-    --background: 0 0% 4%;
-    --foreground: 0 0% 93%;
-    --card: 0 0% 6%;
-    --card-foreground: 0 0% 93%;
-    --popover: 0 0% 6%;
-    --popover-foreground: 0 0% 93%;
-    --primary: 0 0% 93%;
-    --primary-foreground: 0 0% 4%;
-    --secondary: 0 0% 12%;
-    --secondary-foreground: 240 5% 65%;
-    --muted: 0 0% 12%;
-    --muted-foreground: 240 4% 46%;
-    --accent: 42 54% 55%;
-    --accent-foreground: 0 0% 4%;
-    --destructive: 0 72% 55%;
+    --background: 224 28% 7%;
+    --foreground: 40 20% 93%;
+    --card: 224 22% 10%;
+    --card-foreground: 40 20% 93%;
+    --popover: 224 22% 11%;
+    --popover-foreground: 40 20% 93%;
+    --primary: 40 24% 95%;
+    --primary-foreground: 224 30% 8%;
+    --secondary: 224 16% 16%;
+    --secondary-foreground: 40 12% 72%;
+    --muted: 224 16% 15%;
+    --muted-foreground: 220 10% 58%;
+    --accent: 42 64% 58%;
+    --accent-foreground: 224 40% 8%;
+    --destructive: 0 72% 56%;
     --destructive-foreground: 0 0% 100%;
-    --border: 0 0% 15%;
-    --input: 0 0% 15%;
-    --ring: 42 54% 55%;
-    --radius: 0.5rem;
-    --success: 142 70% 45%;
+    --border: 224 14% 20%;
+    --input: 224 14% 22%;
+    --ring: 42 64% 58%;
+    --radius: 0.75rem;
+    --success: 152 55% 46%;
     --success-foreground: 0 0% 100%;
-    --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 100%;
-    --danger: 0 72% 55%;
+    --warning: 35 92% 58%;
+    --warning-foreground: 224 30% 8%;
+    --danger: 0 72% 60%;
     --danger-foreground: 0 0% 100%;
-    --info: 221 83% 60%;
+    --info: 221 83% 64%;
     --info-foreground: 0 0% 100%;
-    --metric-positive: 142 70% 45%;
-    --metric-negative: 0 72% 55%;
-    --metric-neutral: 0 0% 60%;
+    --metric-positive: 152 55% 46%;
+    --metric-negative: 0 72% 60%;
+    --metric-neutral: 220 10% 60%;
 
-    --sidebar-background: 0 0% 4%;
-    --sidebar-foreground: 0 0% 93%;
-    --sidebar-primary: 0 0% 93%;
-    --sidebar-primary-foreground: 0 0% 4%;
-    --sidebar-accent: 0 0% 10%;
-    --sidebar-accent-foreground: 0 0% 93%;
-    --sidebar-border: 0 0% 12%;
-    --sidebar-ring: 0 0% 93%;
+    --sidebar-background: 224 30% 9%;
+    --sidebar-foreground: 40 20% 92%;
+    --sidebar-primary: 40 24% 95%;
+    --sidebar-primary-foreground: 224 30% 8%;
+    --sidebar-accent: 224 20% 16%;
+    --sidebar-accent-foreground: 40 20% 95%;
+    --sidebar-border: 224 14% 18%;
+    --sidebar-ring: 42 64% 58%;
   }
 }
 
@@ -154,47 +155,45 @@
     @apply border-border;
   }
 
-  /* Square corners everywhere — override all rounded utilities */
-  /* DESIGN SYSTEM DECISION: LegalFlow uses a strict square-corner (minimal)
-     aesthetic. This intentionally neutralizes every rounded-* utility.
-     Do NOT remove this rule unless redesigning the whole product. */
-  *,
-  *::before,
-  *::after {
-    border-radius: 0 !important;
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
   }
 
   body {
     @apply bg-background text-foreground antialiased;
     font-family: "DM Sans", system-ui, sans-serif;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background-color: hsl(var(--background));
+    background-image: radial-gradient(60rem 40rem at 100% -10%, hsl(var(--accent) / 0.06), transparent 60%);
+    background-attachment: fixed;
   }
 
-  /* DM Sans throughout the app — clean, modern SaaS */
   h1, h2, h3, h4, h5, h6, p, span, div, li, a, label, input, textarea, button {
     font-family: "DM Sans", system-ui, sans-serif;
   }
 
   h1 {
-    font-size: 1.75rem;
+    font-size: 1.875rem;
     font-weight: 700;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
   }
 
   h2 {
-    font-size: 1.375rem;
-    font-weight: 600;
+    font-size: 1.5rem;
+    font-weight: 650;
     letter-spacing: -0.025em;
+    line-height: 1.25;
   }
 
   h3 {
-    font-size: 1.125rem;
+    font-size: 1.175rem;
     font-weight: 600;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
   }
 
   h4 {
@@ -202,8 +201,18 @@
     font-weight: 600;
   }
 
+  ::selection {
+    background: hsl(var(--accent) / 0.28);
+    color: hsl(var(--foreground));
+  }
+
+  .font-display {
+    font-family: "Fraunces", "Playfair Display", Georgia, serif;
+    font-optical-sizing: auto;
+  }
+
   .text-label {
-    @apply text-xs font-medium uppercase tracking-wider text-text-secondary;
+    @apply text-xs font-semibold uppercase tracking-wider text-text-secondary;
   }
 
   .text-value {
@@ -220,26 +229,57 @@
     text-wrap: balance;
   }
 
-  /* Legal SaaS Icon Styles */
+  /* Gold gradient text used for headlines/emphasis */
+  .lf-gradient-text {
+    background-image: linear-gradient(120deg, hsl(var(--accent)) 10%, #e3c477 55%, hsl(var(--accent)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Soft raised surface */
+  .lf-surface {
+    @apply rounded-2xl border border-border bg-card shadow-card;
+  }
+
+  .lf-surface-hover {
+    @apply transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover;
+  }
+
+  .glass {
+    background: hsl(var(--card) / 0.72);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ring-focus {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  /* Legal SaaS icon styles */
   .icon-box {
-    @apply p-2.5 rounded-none flex items-center justify-center transition-all duration-200;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    @apply flex items-center justify-center rounded-xl p-2.5 transition-all duration-200;
+    background: hsl(var(--accent) / 0.1);
+    border: 1px solid hsl(var(--accent) / 0.16);
+    color: hsl(var(--accent));
   }
   .icon-box:hover {
     @apply scale-105;
-    background: rgba(255, 255, 255, 0.1);
+    background: hsl(var(--accent) / 0.16);
   }
 
+  .icon-success { color: var(--color-success); }
+  .icon-warning { color: var(--color-warning); }
+  .icon-danger { color: var(--color-danger); }
+  .icon-info { color: var(--color-info); }
 
-
-  /* Status icons */
-  .icon-success { color: #4ade80; }
-  .icon-warning { color: #fbbf24; }
-  .icon-danger { color: #f87171; }
-  .icon-info { color: #60a5fa; }
-
-  /* Icon hover effect */
   .icon-hover {
     @apply transition-all duration-200;
   }
@@ -253,16 +293,15 @@
     font-feature-settings: "tnum" on, "lnum" on;
   }
 
-  /* Legal SaaS Card Styles */
+  /* Cards */
   .legal-card {
-    @apply rounded-none border border-border bg-card shadow-card backdrop-blur-sm transition-shadow duration-200 hover:shadow-hover;
-  }
-  
-  .legal-card-hover {
-    @apply hover:shadow-card-hover transition-shadow duration-200;
+    @apply rounded-2xl border border-border bg-card shadow-card backdrop-blur-sm transition-all duration-300 hover:shadow-card-hover;
   }
 
-  /* Grid utilities */
+  .legal-card-hover {
+    @apply transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover;
+  }
+
   .auto-grid {
     display: grid;
     gap: 1.5rem;
@@ -274,7 +313,6 @@
     gap: 20px;
   }
 
-  /* Stat card specific styles */
   .stat-card {
     @apply legal-card p-6;
   }
@@ -284,124 +322,120 @@
   }
 
   .stat-value {
-    @apply text-[1.8rem] font-bold text-text-primary;
+    @apply text-[1.9rem] font-bold text-text-primary;
   }
 
   .stat-trend {
-    @apply text-sm font-medium mt-1 flex items-center gap-1;
+    @apply mt-1 flex items-center gap-1 text-sm font-medium;
   }
 
   .stat-icon {
-    @apply text-accent absolute top-4 right-4 h-5 w-5;
+    @apply absolute right-5 top-5 h-5 w-5 text-accent;
   }
 
-  /* Sidebar styles */
+  /* Sidebar nav (legacy helpers still referenced by a few pages) */
   .sidebar-nav-item {
-    @apply flex items-center gap-3 px-4 py-3 text-sm font-medium transition-all duration-200;
+    @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200;
   }
-  
-  .sidebar-nav-item:hover, 
+
+  .sidebar-nav-item:hover,
   .sidebar-nav-item.active {
     @apply bg-accent/10 text-sidebar-active;
   }
-  
+
   .sidebar-nav-item.active {
-    @apply border-l-4 border-accent;
+    @apply font-semibold;
   }
 
-  /* Header styles */
+  /* Header */
   .header-nav {
-    @apply h-16 border-b border-border/50 bg-background/95 backdrop-blur-sm;
+    @apply h-16 border-b border-border/60 bg-background/80 backdrop-blur-xl;
   }
-  
+
   .header-search {
     @apply relative flex-1 max-w-xl;
   }
-  
+
   .header-search input {
-    @apply w-full px-4 py-2 rounded-none border border-border/30 bg-background/50 text-text-primary placeholder-text-secondary focus:outline-none focus:ring-2 focus:ring-accent/20;
+    @apply w-full rounded-xl border border-border bg-card px-4 py-2 text-text-primary placeholder-text-secondary focus:outline-none focus:ring-2 focus:ring-accent/25;
   }
-  
+
   .header-search .search-icon {
-    @apply absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-text-secondary opacity-50;
+    @apply absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary opacity-60;
   }
 
-  /* Button styles */
+  /* Buttons */
   .btn-primary {
-    @apply bg-accent hover:bg-accent-light text-primary-foreground font-medium px-4 py-2 rounded-none transition-colors duration-200;
-  }
-  
-  .btn-secondary {
-    @apply border border-accent/20 hover:border-accent/30 bg-transparent hover:bg-accent/5 text-accent font-medium px-4 py-2 rounded-none transition-colors duration-200;
-  }
-  
-  .btn-icon {
-    @apply p-2 rounded-none hover:bg-accent/10 transition-colors duration-200;
+    @apply rounded-xl bg-accent px-4 py-2 font-semibold text-accent-foreground transition-colors duration-200 hover:bg-accent-light;
   }
 
-  /* Badge styles */
-  .badge {
-    @apply inline-flex items-center px-2.5 py-0.5 rounded-none text-xs font-medium;
+  .btn-secondary {
+    @apply rounded-xl border border-accent/25 bg-transparent px-4 py-2 font-medium text-accent transition-colors duration-200 hover:border-accent/40 hover:bg-accent/5;
   }
-  
+
+  .btn-icon {
+    @apply rounded-xl p-2 transition-colors duration-200 hover:bg-accent/10;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+
   .badge-success {
     @apply bg-success/10 text-success;
   }
-  
+
   .badge-warning {
     @apply bg-warning/10 text-warning;
   }
-  
+
   .badge-danger {
     @apply bg-danger/10 text-danger;
   }
 
-  /* Table styles */
+  /* Tables */
   .table {
     @apply w-full border-separate border-spacing-0;
   }
-  
+
   .table-header {
-    @apply px-6 py-3 text-left text-label font-medium bg-transparent;
+    @apply bg-transparent px-6 py-3 text-left text-label font-medium;
   }
-  
+
   .table-row {
-    @apply px-6 py-4 border-t border-border/50 hover:bg-muted transition-background duration-200;
+    @apply border-t border-border/60 px-6 py-4 transition-colors duration-200 hover:bg-muted;
   }
-  
+
   .table-cell {
     @apply px-6 py-4 text-text-primary;
   }
 
-  /* Chart container */
   .chart-container {
     @apply h-[300px] w-full;
   }
 
-  /* Mobile optimizations */
   @media (max-width: 640px) {
     .container {
       padding-left: 1rem;
       padding-right: 1rem;
     }
-    
+
     .dashboard-grid {
       grid-template-columns: 1fr;
     }
-    
+
     .stat-grid {
       grid-template-columns: repeat(2, 1fr);
     }
   }
 
-  /* Touch targets for mobile */
   @media (max-width: 768px) {
     button, a, [role="button"] {
       min-height: 44px;
     }
   }
 
-  /* iOS Safe Area Support */
   @supports (padding: max(0px)) {
     .safe-area-bottom {
       padding-bottom: max(1rem, env(safe-area-inset-bottom));
@@ -412,7 +446,6 @@
     }
   }
 
-  /* Reduced Motion Support */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -423,7 +456,6 @@
     }
   }
 
-  /* Print Styles */
   @media print {
     .legal-card {
       border: 1px solid #000;
@@ -432,25 +464,10 @@
   }
 }
 
-
 /* Landing page — keep anchored sections clear of the sticky header */
 .landing-scope section[id] {
   scroll-margin-top: 5rem;
 }
-
-/* Landing page — restore radii (overrides strict square-corner system for marketing pages) */
-.landing-scope *, .landing-scope *::before, .landing-scope *::after {
-  border-radius: revert !important;
-}
-.landing-scope .rounded-none { border-radius: 0 !important; }
-.landing-scope .rounded-sm { border-radius: 0.125rem !important; }
-.landing-scope .rounded { border-radius: 0.25rem !important; }
-.landing-scope .rounded-md { border-radius: 0.375rem !important; }
-.landing-scope .rounded-lg { border-radius: 0.5rem !important; }
-.landing-scope .rounded-xl { border-radius: 0.75rem !important; }
-.landing-scope .rounded-2xl { border-radius: 1rem !important; }
-.landing-scope .rounded-3xl { border-radius: 1.5rem !important; }
-.landing-scope .rounded-full { border-radius: 9999px !important; }
 
 /* Slim scrollbars for template thumbnails */
 .thumbnail-scroll {

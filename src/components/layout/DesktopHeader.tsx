@@ -81,15 +81,16 @@ export const DesktopHeader = ({ onToggleSidebar, sidebarCollapsed }: DesktopHead
         <TrialBadge />
         <button
           type="button"
-          className="relative p-2 rounded-full hover:bg-[var(--color-bg)] transition-colors"
+          className="relative rounded-lg p-2 transition-colors hover:bg-muted"
           aria-label="Notifications"
           onClick={() => navigate("/settings/notifications")}
         >
           <Bell className="h-5 w-5 text-text-secondary" />
+          <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-accent ring-2 ring-background" />
         </button>
-        <div className="h-8 w-px bg-[var(--color-border)]" />
+        <div className="h-7 w-px bg-border" />
         <div className="flex items-center gap-2">
-          <AccountMenu avatarClassName="h-9 w-9 ring-2 ring-[var(--color-border)]" />
+          <AccountMenu avatarClassName="h-9 w-9 ring-2 ring-accent/30" />
           <div className="hidden lg:block min-w-0 max-w-[140px]">
             <p className="text-sm font-medium truncate text-text-primary">
               {displayName}

@@ -7,9 +7,19 @@ import { useClients } from "@/hooks/useClients";
 import { useInvoices } from "@/hooks/useBilling";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { StatCard } from "@/components/primitives";
 import { format, startOfWeek, endOfWeek, addDays, startOfDay } from "date-fns";
-import { Timer, Plus } from "lucide-react";
+import {
+  Timer,
+  Plus,
+  Briefcase,
+  Wallet,
+  Gavel,
+  Sparkles,
+  ArrowUpRight,
+  ArrowDownRight,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
 import { OverdueTasksAlert } from "@/features/dashboard/components/OverdueTasksAlert";
 import { PracticeGuide } from "@/features/dashboard/components/PracticeGuide";
 import { useTrialCountdown } from "@/hooks/useTrialCountdown";
@@ -27,6 +37,14 @@ interface FeedItem {
   tone: FeedTone;
   to: string;
 }
+
+const feedToneClass: Record<FeedTone, string> = {
+  gold: "bg-accent/12 text-accent",
+  green: "bg-success/12 text-success",
+  blue: "bg-info/12 text-info",
+  red: "bg-danger/12 text-danger",
+  gray: "bg-muted text-muted-foreground",
+};
 
 const compactKES = (n: number) => {
   if (n >= 1_000_000) return `KES ${(n / 1_000_000).toFixed(1).replace(/\.0$/, "")}m`;
@@ -150,123 +168,216 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       {isTrialActive && !trialStatus?.hasActiveSubscription && (
-        <Card className="border-amber-200 bg-amber-50/60 dark:border-amber-900/40 dark:bg-amber-950/20">
-          <CardContent className="flex items-center justify-between gap-3 p-3">
-            <div className="flex items-center gap-2">
-              <Timer className="h-4 w-4 text-amber-600" />
-              <p className="text-sm">
-                <span className="font-medium">Trial active</span>
-                <span className="ml-2 text-zinc-600 dark:text-zinc-400">
-                  {getDisplayDaysRemainingFromParts(countdown)} day{getDisplayDaysRemainingFromParts(countdown) === 1 ? "" : "s"} remaining
-                </span>
-              </p>
-            </div>
-            <Button size="sm" className="bg-zinc-900 text-white hover:bg-black dark:bg-white dark:text-zinc-900" asChild>
-              <Link to="/subscribe">Upgrade</Link>
-            </Button>
-          </CardContent>
-        </Card>
+        <div className="flex flex-col gap-3 rounded-2xl border border-warning/25 bg-warning/[0.07] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-warning/15 text-warning">
+              <Timer className="h-4 w-4" />
+            </span>
+            <p className="text-sm">
+              <span className="font-semibold text-foreground">Trial active</span>
+              <span className="ml-2 text-muted-foreground">
+                {getDisplayDaysRemainingFromParts(countdown)} day{getDisplayDaysRemainingFromParts(countdown) === 1 ? "" : "s"} remaining
+              </span>
+            </p>
+          </div>
+          <Button size="sm" asChild>
+            <Link to="/subscribe">Upgrade</Link>
+          </Button>
+        </div>
       )}
 
       {trialStatus?.inGracePeriod && !trialStatus?.hasActiveSubscription && (
-        <Card className="border-amber-200 bg-amber-50/60 dark:border-amber-900/40 dark:bg-amber-950/20">
-          <CardContent className="flex items-center justify-between gap-3 p-3">
-            <div className="flex items-center gap-2">
-              <Timer className="h-4 w-4 text-amber-600" />
-              <p className="text-sm">
-                <span className="font-medium">Grace period</span>
-                <span className="ml-2 text-zinc-600 dark:text-zinc-400">Subscribe to keep full access. Data preserved.</span>
-              </p>
-            </div>
-            <Button size="sm" className="bg-zinc-900 text-white hover:bg-black dark:bg-white dark:text-zinc-900" asChild>
-              <Link to="/subscribe">Subscribe</Link>
-            </Button>
-          </CardContent>
-        </Card>
+        <div className="flex flex-col gap-3 rounded-2xl border border-warning/25 bg-warning/[0.07] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-warning/15 text-warning">
+              <Timer className="h-4 w-4" />
+            </span>
+            <p className="text-sm">
+              <span className="font-semibold text-foreground">Grace period</span>
+              <span className="ml-2 text-muted-foreground">Subscribe to keep full access. Data preserved.</span>
+            </p>
+          </div>
+          <Button size="sm" asChild>
+            <Link to="/subscribe">Subscribe</Link>
+          </Button>
+        </div>
       )}
 
       <OverdueTasksAlert />
 
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="font-serif text-2xl font-semibold tracking-tight">
-          {getGreeting()}, <span className="font-normal italic text-zinc-600 dark:text-zinc-400">{firstName}</span>
-        </h1>
-        <div className="flex gap-2">
-          <Button size="sm" className="bg-zinc-900 hover:bg-black dark:bg-white dark:text-zinc-900" asChild>
-            <Link to="/clients/new">
-              <Plus className="mr-1.5 h-4 w-4" /> New Client
-            </Link>
-          </Button>
-          <Button size="sm" variant="outline" asChild>
-            <Link to="/matters/new">
-              <Plus className="mr-1.5 h-4 w-4" /> New Matter
-            </Link>
-          </Button>
+      <section className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card via-card to-accent/[0.06] p-6 shadow-card sm:p-7">
+        <div className="pointer-events-none absolute -right-16 -top-24 h-56 w-56 rounded-full bg-accent/10 blur-3xl" aria-hidden />
+        <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
+              <Sparkles className="h-3.5 w-3.5" /> Workspace overview
+            </p>
+            <h1 className="mt-2 font-display text-[1.9rem] font-semibold leading-tight tracking-tight text-foreground sm:text-[2.15rem]">
+              {getGreeting()},{" "}
+              <span className="italic text-accent">{firstName}</span>
+            </h1>
+            <p className="mt-2 text-sm text-muted-foreground">
+              {format(new Date(), "EEEE, d MMMM yyyy")} · {activeMatters} active matter{activeMatters === 1 ? "" : "s"} in motion
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button asChild className="shadow-soft">
+              <Link to="/clients/new">
+                <Plus className="h-4 w-4" /> New Client
+              </Link>
+            </Button>
+            <Button variant="outline" asChild>
+              <Link to="/matters/new">
+                <Plus className="h-4 w-4" /> New Matter
+              </Link>
+            </Button>
+          </div>
         </div>
-      </header>
+      </section>
 
-      <section className="lf-stats">
-        <Link to="/matters" className="lf-stat">
-          <span className="lf-stat-label">Active Matters</span>
-          <span className="lf-stat-value">{activeMatters}</span>
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <Link to="/matters" className="block focus-visible:outline-none">
+          <StatCard
+            icon={Briefcase}
+            label="Active matters"
+            value={activeMatters}
+            subtext={matters.length > activeMatters ? `${matters.length - activeMatters} closed` : "Across your practice"}
+            tone="accent"
+          />
         </Link>
-        <Link to="/billing?tab=invoices" className="lf-stat">
-          <span className="lf-stat-label">Unpaid</span>
-          <span className="lf-stat-value">{compactKES(outstandingAmount)}</span>
+        <Link to="/billing?tab=invoices" className="block focus-visible:outline-none">
+          <StatCard
+            icon={Wallet}
+            label="Outstanding"
+            value={compactKES(outstandingAmount)}
+            subtext={`${unpaidInvoices.length} unpaid invoice${unpaidInvoices.length === 1 ? "" : "s"}`}
+            tone="danger"
+          />
         </Link>
-        <Link to="/calendar" className="lf-stat">
-          <span className="lf-stat-label">Hearings</span>
-          <span className="lf-stat-value">
-            {hearingsThisWeek}
-            <span className="lf-stat-suffix">this week</span>
-          </span>
+        <Link to="/calendar" className="block focus-visible:outline-none">
+          <StatCard
+            icon={Gavel}
+            label="Hearings this week"
+            value={hearingsThisWeek}
+            subtext="Scheduled in your calendar"
+            tone="info"
+          />
         </Link>
       </section>
 
-      <section className="lf-panel">
-        <header className="lf-panel-head">
-          <span className="lf-panel-label">Collections — last 7 months</span>
-          {collectionDelta !== null && (
-            <span className={`lf-delta ${collectionDelta < 0 ? "lf-delta--down" : ""}`}>
-              {collectionDelta >= 0 ? "+" : ""}{collectionDelta}%
-            </span>
-          )}
-        </header>
-        <div className="lf-chart" role="img" aria-label="Monthly collections">
-          {collections.map((c, idx) => (
-            <div key={`${c.label}-${idx}`} className="lf-bar-col">
-              <div
-                className={`lf-bar ${idx === collections.length - 1 ? "lf-bar--active" : ""}`}
-                style={{ height: `${maxCollection > 0 ? Math.max(8, (c.total / maxCollection) * 100) : 8}%` }}
-                title={`${c.label}: ${compactKES(c.total)}`}
-              />
-              <span className="lf-bar-label">{c.label}</span>
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
+        <div className="space-y-6 xl:col-span-2">
+          <section className="rounded-2xl border border-border bg-card p-5 shadow-card sm:p-6">
+            <header className="mb-6 flex items-center justify-between gap-3">
+              <div>
+                <h2 className="text-[15px] font-semibold tracking-tight text-foreground">Collections</h2>
+                <p className="mt-0.5 text-xs text-muted-foreground">Payments received over the last 7 months</p>
+              </div>
+              {collectionDelta !== null && (
+                <span
+                  className={cn(
+                    "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold",
+                    collectionDelta < 0 ? "bg-danger/10 text-danger" : "bg-success/10 text-success"
+                  )}
+                >
+                  {collectionDelta < 0 ? <ArrowDownRight className="h-3.5 w-3.5" /> : <ArrowUpRight className="h-3.5 w-3.5" />}
+                  {collectionDelta >= 0 ? "+" : ""}{collectionDelta}%
+                </span>
+              )}
+            </header>
+            <div className="flex h-56 items-end gap-2 sm:gap-3" role="img" aria-label="Monthly collections">
+              {collections.map((c, idx) => {
+                const isCurrent = idx === collections.length - 1;
+                const height = maxCollection > 0 ? Math.max(6, (c.total / maxCollection) * 100) : 6;
+                return (
+                  <div key={`${c.label}-${idx}`} className="group flex flex-1 flex-col items-center gap-2">
+                    <div className="relative flex w-full flex-1 items-end">
+                      <div
+                        className={cn(
+                          "w-full rounded-t-lg transition-all duration-500",
+                          isCurrent
+                            ? "bg-gradient-to-t from-accent to-accent-light shadow-gold"
+                            : "bg-accent/20 group-hover:bg-accent/35"
+                        )}
+                        style={{ height: `${height}%` }}
+                        title={`${c.label}: ${compactKES(c.total)}`}
+                      />
+                    </div>
+                    <span
+                      className={cn(
+                        "text-[11px] font-medium",
+                        isCurrent ? "font-semibold text-foreground" : "text-muted-foreground"
+                      )}
+                    >
+                      {c.label}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
-          ))}
+            <div className="mt-5 flex items-center justify-between border-t border-border/60 pt-4 text-xs">
+              <span className="text-muted-foreground">This month</span>
+              <span className="font-semibold tabular-nums text-foreground">{compactKES(currMonthTotal)}</span>
+            </div>
+          </section>
+
+          <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-card">
+            <header className="flex items-center justify-between border-b border-border/60 px-5 py-4">
+              <div>
+                <h2 className="text-[15px] font-semibold tracking-tight text-foreground">Recent activity</h2>
+                <p className="mt-0.5 text-xs text-muted-foreground">What needs your attention</p>
+              </div>
+              <Link
+                to="/calendar"
+                className="text-xs font-semibold text-accent transition-colors hover:text-accent-light"
+              >
+                View all
+              </Link>
+            </header>
+            {feed.length === 0 ? (
+              <div className="px-5 py-12 text-center text-sm text-muted-foreground">
+                Nothing needs your attention right now.
+              </div>
+            ) : (
+              <ul className="divide-y divide-border/60">
+                {feed.map((item) => (
+                  <li key={item.id}>
+                    <Link
+                      to={item.to}
+                      className="group flex items-center gap-3 px-5 py-3.5 transition-colors hover:bg-muted/60"
+                    >
+                      <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl border border-accent/15 bg-accent/10 text-xs font-semibold text-accent">
+                        {initialsOf(item.title)}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-medium text-foreground group-hover:text-accent">
+                          {item.title}
+                        </span>
+                        <span className="block truncate text-xs text-muted-foreground">{item.meta}</span>
+                      </span>
+                      <span
+                        className={cn(
+                          "flex-shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide",
+                          feedToneClass[item.tone]
+                        )}
+                      >
+                        {item.badge}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
         </div>
-      </section>
 
-      <section className="lf-feed" aria-label="Recent activity">
-        {feed.length === 0 ? (
-          <div className="lf-feed-empty">Nothing needs your attention right now.</div>
-        ) : (
-          feed.map((item) => (
-            <Link key={item.id} to={item.to} className="lf-feed-row">
-              <span className="lf-avatar" aria-hidden>{initialsOf(item.title)}</span>
-              <span className="lf-feed-text">
-                <span className="lf-feed-title">{item.title}</span>
-                <span className="lf-feed-meta">{item.meta}</span>
-              </span>
-              <span className={`lf-pill lf-pill--${item.tone}`}>{item.badge}</span>
-            </Link>
-          ))
-        )}
-      </section>
-
-      <PracticeGuide />
-      <FirmProfileCard />
+        <div className="space-y-6">
+          <PracticeGuide />
+          <FirmProfileCard />
+        </div>
+      </div>
     </div>
   );
 }

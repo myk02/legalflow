@@ -121,7 +121,7 @@ const EnhancedLayout = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans antialiased selection:bg-white/10">
+    <div className="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-accent/20">
       {/* Desktop / Tablet Layout (icon rail by default on tablets) */}
       <div className="hidden md:flex h-screen overflow-hidden">
         <Sidebar
@@ -135,7 +135,7 @@ const EnhancedLayout = () => {
         />
         <div
           className="flex-1 flex flex-col min-w-0 legal-app-main transition-[margin] duration-300 ease-in-out"
-          style={{ marginLeft: effectiveSidebarCollapsed ? 64 : 188 }}
+          style={{ marginLeft: effectiveSidebarCollapsed ? 72 : 264 }}
         >
           <DesktopHeader
             onToggleSidebar={handleToggleSidebar}

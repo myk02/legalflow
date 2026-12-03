@@ -1,7 +1,6 @@
 /*
  * LegalFlow — Clerk modal overrides
- * Minimal, editorial, square corners per design system.
- * No gradients, no AI slop — just ink, paper, and thin rules.
+ * Warm "Champagne Ink" aesthetic: soft surfaces, gold primary, rounded corners.
  */
 
 /* Backdrop — soft ink veil with subtle blur */
@@ -11,14 +10,14 @@
   position: fixed !important;
   inset: 0 !important;
   z-index: 99998 !important;
-  background: rgba(10, 10, 10, 0.52) !important;
-  backdrop-filter: blur(8px) saturate(110%) !important;
-  -webkit-backdrop-filter: blur(8px) saturate(110%) !important;
+  background: rgba(14, 17, 23, 0.5) !important;
+  backdrop-filter: blur(10px) saturate(110%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(110%) !important;
 }
 
 .dark .clerk-modal-backdrop,
 .dark .cl-modalBackdrop {
-  background: rgba(0, 0, 0, 0.62) !important;
+  background: rgba(0, 0, 0, 0.66) !important;
 }
 
 /* Content wrapper — centered, handles scroll — compact */
@@ -41,100 +40,117 @@
   }
 }
 
-/* Card — square, paper, thin rule, soft shadow — compact: 360px max */
+/* Card — paper surface, soft rule, elevated shadow */
 .clerk-card,
 .cl-card,
 .cl-cardBox,
 .cl-main {
-  border-radius: 0 !important;
+  border-radius: 1rem !important;
 }
 
 .clerk-card,
 .cl-card {
-  border: 1px solid #e4e4e7 !important;
-  background: #ffffff !important;
-  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.18), 0 1px 0 rgba(0, 0, 0, 0.04) !important;
-  max-width: 360px !important;
-  max-height: min(85dvh, 520px) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  background: hsl(var(--card)) !important;
+  color: hsl(var(--foreground)) !important;
+  box-shadow: 0 24px 60px -20px rgba(16, 24, 40, 0.28), 0 1px 0 rgba(16, 24, 40, 0.04) !important;
+  max-width: 380px !important;
+  max-height: min(86dvh, 560px) !important;
   overflow-y: auto !important;
 }
 
 .cl-cardBox {
-  max-width: 360px !important;
+  max-width: 380px !important;
 }
 
 .dark .clerk-card,
 .dark .cl-card {
-  border-color: #27272a !important;
-  background: #09090b !important;
-  box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.65) !important;
+  border-color: hsl(var(--border)) !important;
+  background: hsl(var(--card)) !important;
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.7) !important;
 }
 
-/* Ensure square corners aren't overridden by Clerk's default */
+/* Rounded controls */
 .cl-rootBox,
-.cl-card,
 .cl-header,
 .cl-main,
-.cl-footer,
+.cl-footer {
+  border-radius: 1rem !important;
+}
+
 .cl-formButtonPrimary,
 .cl-socialButtonsBlockButton,
 .cl-formFieldInput,
 .cl-otpCodeFieldInput,
 .cl-identityPreview {
-  border-radius: 0 !important;
+  border-radius: 0.75rem !important;
 }
 
-/* Header — compact */
+/* Header */
 .cl-header {
-  padding: 1.25rem 1.25rem 0 !important;
+  padding: 1.5rem 1.5rem 0 !important;
   gap: 0.5rem !important;
 }
 .cl-headerTitle {
   font-family: "Fraunces", "Playfair Display", Georgia, serif !important;
-  font-size: 18px !important;
+  font-size: 21px !important;
+  font-weight: 600 !important;
   line-height: 1.2 !important;
   letter-spacing: -0.02em !important;
 }
 .cl-headerSubtitle {
-  font-size: 12px !important;
+  font-size: 13px !important;
   line-height: 1.5 !important;
+  color: hsl(var(--muted-foreground)) !important;
 }
 .cl-main {
-  padding: 1.25rem !important;
-  gap: 0.75rem !important;
+  padding: 1.5rem !important;
+  gap: 0.85rem !important;
 }
 .cl-formFieldInput,
 .cl-otpCodeFieldInput {
-  height: 36px !important;
-  font-size: 13px !important;
+  height: 42px !important;
+  font-size: 14px !important;
+  border: 1px solid hsl(var(--input)) !important;
+  background: hsl(var(--background)) !important;
+  color: hsl(var(--foreground)) !important;
 }
 .cl-formButtonPrimary {
-  height: 36px !important;
-  font-size: 13px !important;
+  height: 42px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  background: hsl(var(--accent)) !important;
+  color: hsl(var(--accent-foreground)) !important;
+  box-shadow: 0 6px 18px -6px rgba(199, 154, 50, 0.55) !important;
+  transition: background 0.2s ease, box-shadow 0.2s ease !important;
+}
+.cl-formButtonPrimary:hover {
+  background: hsl(var(--accent) / 0.9) !important;
 }
 
-/* Inputs — crisp focus */
+/* Inputs — warm focus ring */
 .cl-formFieldInput:focus,
 .cl-otpCodeFieldInput:focus {
   outline: none !important;
-  box-shadow: 0 0 0 1px currentColor !important;
+  border-color: hsl(var(--accent) / 0.6) !important;
+  box-shadow: 0 0 0 3px hsl(var(--accent) / 0.18) !important;
 }
 
-/* Social buttons — subtle hover */
+/* Social buttons */
 .cl-socialButtonsBlockButton {
   border-width: 1px !important;
+  border-color: hsl(var(--border)) !important;
+  background: hsl(var(--card)) !important;
+  color: hsl(var(--foreground)) !important;
   font-weight: 500 !important;
+  height: 42px !important;
 }
 
 .cl-socialButtonsBlockButton:hover {
-  background: #fafafa !important;
+  background: hsl(var(--muted)) !important;
 }
 
-.dark .cl-socialButtonsBlockButton:hover {
-  background: #18181b !important;
-}
-
-/* Divider — thin, editorial */
+/* Divider */
 .cl-dividerRow {
   gap: 0.75rem !important;
 }
@@ -142,29 +158,24 @@
   font-size: 10px !important;
   letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
+  color: hsl(var(--muted-foreground)) !important;
 }
 
-/* Footer — muted, separated */
+/* Footer */
 .cl-footer {
-  border-top: 1px solid #f4f4f5 !important;
-  background: #fafafa !important;
-}
-.dark .cl-footer {
-  border-top-color: #27272a !important;
-  background: rgba(24, 24, 27, 0.5) !important;
+  border-top: 1px solid hsl(var(--border)) !important;
+  background: hsl(var(--muted) / 0.4) !important;
+  border-bottom-left-radius: 1rem !important;
+  border-bottom-right-radius: 1rem !important;
 }
 
-/* Close button — square, subtle */
+/* Close button */
 .cl-modalCloseButton,
 .clerk-modal-close {
-  border-radius: 0 !important;
-  border: 1px solid #e4e4e7 !important;
-  background: #ffffff !important;
-}
-.dark .cl-modalCloseButton,
-.dark .clerk-modal-close {
-  border-color: #27272a !important;
-  background: #09090b !important;
+  border-radius: 0.75rem !important;
+  border: 1px solid hsl(var(--border)) !important;
+  background: hsl(var(--card)) !important;
+  color: hsl(var(--foreground)) !important;
 }
 
 /* Scrollbar for modal — thin */
@@ -173,9 +184,6 @@
   width: 6px;
 }
 .clerk-modal-content::-webkit-scrollbar-thumb {
-  background: #d4d4d8;
-  border-radius: 0;
-}
-.dark .clerk-modal-content::-webkit-scrollbar-thumb {
-  background: #3f3f46;
+  background: hsl(var(--border));
+  border-radius: 9999px;
 }

@@ -1,11 +1,11 @@
 /* Legal SaaS Dashboard — visual layer only (uses tokens from index.css) */
 
 :root {
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
-  --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.5);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 2px 8px rgba(16, 24, 40, 0.06);
+  --shadow-hover: 0 12px 32px rgba(16, 24, 40, 0.10);
 }
 
 .legal-app-main {
@@ -13,27 +13,30 @@
 }
 
 .legal-main-content {
-  padding: 12px;
+  padding: 24px;
 }
 
 @media (max-width: 1023px) {
   .legal-main-content {
-    padding: 8px;
+    padding: 16px;
   }
 }
 
 /* Top navigation */
 .legal-topnav {
-  height: 42px;
-  background: var(--color-surface);
+  height: 64px;
+  background: hsl(var(--background) / 0.82);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
   border-bottom: 1px solid var(--color-border);
 }
 
 .legal-page-title {
-  font-size: 1rem;
+  font-size: 1.0625rem;
   font-weight: 700;
   color: var(--color-text-primary);
   line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 .legal-search-pill {
@@ -41,10 +44,10 @@
   align-items: center;
   gap: 0.5rem;
   width: 100%;
-  max-width: 28rem;
-  padding: 0.3125rem 0.75rem;
-  border-radius: 9999px;
-  background: var(--color-bg);
+  max-width: 30rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.75rem;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   color: var(--color-text-secondary);
   font-size: 0.875rem;
@@ -52,7 +55,8 @@
 }
 
 .legal-search-pill:hover {
-  border-color: color-mix(in srgb, var(--color-accent) 40%, var(--color-border));
+  border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 8%, transparent);
 }
 
 .legal-link-gold {
@@ -337,16 +341,17 @@
 /* Sidebar */
 .legal-sidebar {
   background: var(--color-sidebar-bg);
-  width: 188px;
+  width: 264px;
+  border-right: 1px solid var(--color-border);
 }
 
 .legal-sidebar--collapsed {
-  width: 64px;
+  width: 72px;
 }
 
 .legal-sidebar-logo {
   color: var(--color-text-primary);
-  font-size: 1rem;
+  font-size: 1.0625rem;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -355,34 +360,37 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  height: 30px;
-  padding: 0 10px;
-  border-radius: var(--radius-sm);
+  height: 42px;
+  padding: 0 0.75rem;
+  border-radius: 0.75rem;
   font-size: 0.875rem;
   color: var(--color-sidebar-text);
-  border-left: 3px solid transparent;
-  transition: background 0.2s ease, color 0.2s ease;
+  border: 1px solid transparent;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .legal-sidebar-nav-link:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--color-accent) 9%, transparent);
   color: var(--color-sidebar-active);
 }
 
 .legal-sidebar-nav-link--active {
-  background: rgba(255, 255, 255, 0.1);
+  background: color-mix(in srgb, var(--color-accent) 15%, transparent);
   color: var(--color-sidebar-active);
-  border-left-color: var(--color-accent);
-  font-weight: 500;
+  border-color: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  font-weight: 600;
 }
 
 .legal-sidebar-nav-icon {
-  color: var(--color-accent);
-  opacity: 0.85;
+  color: var(--color-sidebar-text);
+  opacity: 0.9;
   flex-shrink: 0;
+  transition: color 0.2s ease;
 }
 
-.legal-sidebar-nav-link--active .legal-sidebar-nav-icon {
+.legal-sidebar-nav-link--active .legal-sidebar-nav-icon,
+.legal-sidebar-nav-link:hover .legal-sidebar-nav-icon {
+  color: var(--color-accent);
   opacity: 1;
 }
 

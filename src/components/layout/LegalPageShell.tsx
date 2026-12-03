@@ -27,12 +27,12 @@ export function LegalPageShell({
   className,
 }: LegalPageShellProps) {
   return (
-    <div className={`legal-page space-y-2 pb-8${className ? ` ${className}` : ""}`}>
+    <div className={`legal-page space-y-5 pb-10${className ? ` ${className}` : ""}`}>
       {back && (
         <Button
           variant="ghost"
           size="sm"
-          className="h-8 px-0 -mb-2 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
+          className="-mb-3 h-8 px-0 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
           asChild
         >
           <Link to={back.href}>

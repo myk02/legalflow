@@ -18,15 +18,15 @@ interface SectionCardProps {
  */
 export function SectionCard({ title, description, action, children, className, contentClassName }: SectionCardProps) {
   return (
-    <Card className={className}>
-      <CardHeader className={cn("flex flex-row items-start justify-between gap-2 space-y-0 pb-2", !description && "pb-2")}>
+    <Card className={cn("overflow-hidden", className)}>
+      <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0 border-b border-border/50 pb-3">
         <div className="space-y-1">
-          <CardTitle className="text-sm font-semibold">{title}</CardTitle>
-          {description ? <CardDescription>{description}</CardDescription> : null}
+          <CardTitle className="text-[15px] font-semibold tracking-tight">{title}</CardTitle>
+          {description ? <CardDescription className="text-xs">{description}</CardDescription> : null}
         </div>
         {action}
       </CardHeader>
-      <CardContent className={contentClassName}>{children}</CardContent>
+      <CardContent className={cn("pt-4", contentClassName)}>{children}</CardContent>
     </Card>
   );
 }

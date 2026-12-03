@@ -56,10 +56,10 @@ export const MobileHeader = ({
         to={item.path}
         aria-current={isActive ? "page" : undefined}
         onClick={() => setMobileMenuOpen(false)}
-        className={`flex items-center gap-2 px-3 py-2.5 rounded-md text-sm transition-all ${
+        className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm transition-all ${
           isActive
-            ? "bg-accent text-foreground font-medium"
-            : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"
+            ? "bg-accent/15 text-foreground font-semibold"
+            : "text-muted-foreground hover:bg-muted hover:text-foreground"
         }`}
       >
         <Icon className="h-4 w-4 shrink-0" />
@@ -69,7 +69,7 @@ export const MobileHeader = ({
   };
 
   return (
-    <header className="h-14 border-b border-border bg-background sticky top-0 z-50 px-4 flex items-center justify-between">
+    <header className="sticky top-0 z-50 flex h-14 items-center justify-between border-b border-border bg-background/85 px-4 backdrop-blur-xl">
       <div className="flex items-center gap-2">
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
           <SheetTrigger asChild>
@@ -78,11 +78,11 @@ export const MobileHeader = ({
             </Button>
           </SheetTrigger>
           <SheetContent side="left" className="w-72 p-0 bg-background border-r border-border">
-            <div className="h-14 flex items-center gap-2 px-6 border-b border-border">
-              <div className="h-7 w-7 rounded bg-foreground flex items-center justify-center text-background">
-                <Scale className="h-3.5 w-3.5" />
+            <div className="flex h-16 items-center gap-2.5 border-b border-border px-5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-accent to-[#b8872a] shadow-gold">
+                <Scale className="h-4 w-4 text-white" />
               </div>
-              <span className="text-base logo-text font-semibold">LegalFlow</span>
+              <span className="logo-text text-base font-semibold">LegalFlow</span>
             </div>
             <ScrollArea className="flex-1 h-[calc(100%-3.5rem-4rem)]">
               <div className="p-2 space-y-2">

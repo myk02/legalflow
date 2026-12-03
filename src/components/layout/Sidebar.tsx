@@ -167,9 +167,9 @@ export const Sidebar = ({
     >
       {/* Logo */}
       <div className="h-16 flex items-center justify-between px-4 border-b" style={{ borderColor: 'hsl(var(--border))' }}>
-        <Link to="/" className="flex items-center gap-2 overflow-hidden">
-          <div className="h-9 w-9 rounded-lg flex items-center justify-center flex-shrink-0 shadow-sm" style={{ backgroundColor: 'hsl(var(--foreground))' }}>
-            <Scale className="h-5 w-5" style={{ color: 'hsl(var(--background))' }} />
+        <Link to="/" className="flex items-center gap-2.5 overflow-hidden">
+          <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-[#b8872a] shadow-gold">
+            <Scale className="h-5 w-5 text-white" />
           </div>
           {!sidebarCollapsed && (
             <div className="min-w-0">
@@ -350,7 +350,7 @@ export const Sidebar = ({
       </ScrollArea>
 
       {/* User Section */}
-      <div className="p-2 border-t" style={{ borderColor: 'hsl(var(--border))', backgroundColor: 'hsl(var(--sidebar-background))' }}>
+      <div className="border-t p-3" style={{ borderColor: 'hsl(var(--border))', backgroundColor: 'hsl(var(--sidebar-background))' }}>
         <div
           className={`flex items-center ${
             sidebarCollapsed ? "justify-center" : "justify-between"
