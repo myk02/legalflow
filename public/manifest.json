@@ -1,11 +1,11 @@
 {
-  "name": "LegalFlow - Legal Practice Management",
+  "name": "LegalFlow — Practice Management for Law Firms",
   "short_name": "LegalFlow",
-  "description": "Complete legal practice management system for modern law firms",
+  "description": "Intake, matters, billing, documents and clients in one calm workspace for Kenyan law firms.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#0a0a0a",
+  "background_color": "#0e1117",
+  "theme_color": "#0e1117",
   "orientation": "portrait-primary",
   "icons": [
     {
